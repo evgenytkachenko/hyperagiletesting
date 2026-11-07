@@ -32,6 +32,30 @@ const pillarInPractice: Record<string, string> = {
     "Decisions rest on reviewable evidence and stated uncertainty. An AI analysis, an approved draft, or a passing check alone doesn't establish correctness or readiness.",
 };
 
+const publishedSkills = [
+  {
+    title: "Agent Tool Change Regression Builder",
+    href: "https://www.agensi.io/skills/agent-tool-change-regression-builder",
+    useWhen: "A tool upgrade changes schemas, side effects, approvals, or retry rules.",
+    inputs: "Explicit old/new tool specifications and sanitized fixtures.",
+    output: "A change ledger and proposed offline regression cases for a separately authorized sandbox.",
+  },
+  {
+    title: "Change Impact Map",
+    href: "https://www.agensi.io/skills/change-impact-map",
+    useWhen: "A change needs a focused review of potential downstream exposure.",
+    inputs: "Changed component IDs and a supplied dependency graph with evidence references.",
+    output: "JSON and Markdown impact reports with evidence paths, coverage gaps, and traversal limits.",
+  },
+  {
+    title: "Test Quarantine Recovery Ledger",
+    href: "https://www.agensi.io/skills/test-quarantine-recovery-ledger",
+    useWhen: "Retry greens or stale quarantines make test evidence hard to review.",
+    inputs: "Normalized CI attempts, quarantine owners and expiry metadata, and an assessment date.",
+    output: "JSON and Markdown ledgers preserving original failures, retry observations, and review actions.",
+  },
+];
+
 const startingSteps = [
   "Select one recurring quality problem",
   "Review the current workflow and constraints",
@@ -138,6 +162,9 @@ export default function InPracticePage() {
         </p>
         <div className="mt-8 flex flex-wrap gap-4">
           <CtaButton href="#reference-architectures">Explore the Patterns</CtaButton>
+          <CtaButton href="#published-qe-skills" variant="outline-on-charcoal">
+            Explore Published QE Skills
+          </CtaButton>
         </div>
       </PageHeader>
 
@@ -175,6 +202,65 @@ export default function InPracticePage() {
           {referencePatterns.map((pattern, index) => (
             <ReferencePatternCard key={pattern.slug} pattern={pattern} index={index} />
           ))}
+        </div>
+      </Section>
+
+      <Section
+        tone="paper"
+        id="published-qe-skills"
+        ariaLabelledby="published-skills-heading"
+        className="border-b border-paper-line"
+      >
+        <h2 id="published-skills-heading" className="font-serif text-3xl font-semibold text-ink-900 sm:text-4xl">
+          Published QE Skills
+        </h2>
+        <p className="mt-5 max-w-3xl leading-relaxed text-ink-700">
+          These published skills by Evgeny Tkachenko support smaller, bounded
+          quality workflows. They are available on Agensi and can be used
+          independently of the conceptual reference architectures above.
+        </p>
+        <ul className="mt-8 grid gap-6 lg:grid-cols-3">
+          {publishedSkills.map((skill) => (
+            <li key={skill.href} className="flex flex-col rounded-lg border border-paper-line bg-white p-6">
+              <h3 className="font-serif text-xl font-semibold leading-snug text-ink-900">
+                {skill.title}
+              </h3>
+              <dl className="mt-5 space-y-4 text-sm leading-relaxed text-ink-700">
+                <div>
+                  <dt className="font-semibold text-ink-900">Use when</dt>
+                  <dd className="mt-1">{skill.useWhen}</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-ink-900">Inputs</dt>
+                  <dd className="mt-1">{skill.inputs}</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-ink-900">Output</dt>
+                  <dd className="mt-1">{skill.output}</dd>
+                </div>
+              </dl>
+              <div className="mt-auto pt-6">
+                <a
+                  href={skill.href}
+                  className={`inline-flex min-h-11 items-center ${linkClass}`}
+                  aria-label={`View skill on Agensi: ${skill.title}`}
+                >
+                  View skill on Agensi <span aria-hidden="true" className="ml-2">→</span>
+                </a>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 max-w-3xl text-sm leading-relaxed text-ink-700">
+          These skills run locally on supplied inputs. Their included examples
+          use synthetic data; verification does not establish production
+          readiness. Outputs support human review, not automatic release
+          decisions.
+        </p>
+        <div className="mt-6">
+          <CtaButton href="https://www.agensi.io/creators/evgeny-tkachenko" variant="outline" external>
+            Browse All Published Skills
+          </CtaButton>
         </div>
       </Section>
 
