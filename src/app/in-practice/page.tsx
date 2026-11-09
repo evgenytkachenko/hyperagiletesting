@@ -5,6 +5,7 @@ import { Section } from "@/components/Section";
 import { CtaButton } from "@/components/CtaButton";
 import { JsonLd } from "@/components/JsonLd";
 import { ReferencePatternCard } from "@/components/ReferencePatternCard";
+import { BrowserBugValidatorExample } from "@/components/BrowserBugValidatorExample";
 import { pillarAccents } from "@/components/PillarGrid";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { pillars } from "@/lib/content";
@@ -13,7 +14,7 @@ import { architectureLayers, referencePatterns } from "@/lib/inPractice";
 export const metadata = buildMetadata({
   title: "Hyper-Agile Quality Engineering in Practice",
   description:
-    "Explore practical reference architectures for risk-based release planning, AI-assisted test automation, and continuous quality engineering using the Hyper-Agile Quality Engineering framework.",
+    "Explore Hyper-Agile Quality Engineering reference patterns and an implemented browser-agent research project, with architecture, evaluations, recorded traces, and measured limits.",
   path: "/in-practice",
 });
 
@@ -151,22 +152,25 @@ export default function InPracticePage() {
       <PageHeader
         eyebrow="Hyper-Agile in practice"
         title="From Framework to Working Patterns"
-        intro="Release scope that is hard to justify, automation that is slow to draft, and AI assistance without project context are practical problems. These reference patterns show how Hyper-Agile Quality Engineering™ principles can address them while people keep ownership of risk and release decisions."
+        intro="Explore an implemented browser-agent research project, reference architectures, and published QE skills. These examples apply Hyper-Agile Quality Engineering™ principles while keeping evidence, uncertainty, and human ownership visible."
       >
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-mist-400">
-          The framework is not tied to these designs — the same principles
-          can be applied with different tools or much simpler systems. These
-          diagrams illustrate reference patterns. The scenarios are
-          hypothetical, and implementation choices should be adapted to
-          each organization&rsquo;s tools, risks, and constraints.
+          The research implementation below uses fictional, controlled test
+          applications and reports its measured limits. The separate reference
+          architectures are hypothetical designs, not deployed systems. Adapt
+          implementation choices to each organization&rsquo;s tools, risks, and
+          constraints.
         </p>
         <div className="mt-8 flex flex-wrap gap-4">
-          <CtaButton href="#reference-architectures">Explore the Patterns</CtaButton>
+          <CtaButton href="#browser-bug-validator">Explore the Implemented Example</CtaButton>
+          <CtaButton href="#reference-architectures" variant="outline-on-charcoal">Explore the Patterns</CtaButton>
           <CtaButton href="#published-qe-skills" variant="outline-on-charcoal">
             Explore Published QE Skills
           </CtaButton>
         </div>
       </PageHeader>
+
+      <BrowserBugValidatorExample />
 
       <Section tone="dim" id="reference-architectures" ariaLabelledby="architectures-heading">
         <h2 id="architectures-heading" className="font-serif text-3xl font-semibold text-ink-900 sm:text-4xl">
