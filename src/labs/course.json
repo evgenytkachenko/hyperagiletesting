@@ -1,0 +1,230 @@
+[
+  {
+    "id": "L01",
+    "title": "Run Your First AI Eval",
+    "exercise": "Compare “after 3” and “by 3”; inspect raw and repaired fields; run format, interpretation, and slot checks; complete 30-minute transfer.",
+    "release": "included"
+  },
+  {
+    "id": "L02",
+    "title": "Repeat a model call and measure variability",
+    "exercise": "Inspect five supplied trials at pinned settings; distinguish wording variation, semantic variation, and consistent error; export a run manifest.",
+    "release": "included"
+  },
+  {
+    "id": "L03",
+    "title": "Write an eval that catches the right failure",
+    "exercise": "Validate malformed, missing-field, correct, and structurally valid wrong-time artifacts; separate schema from intent.",
+    "release": "included"
+  },
+  {
+    "id": "L04",
+    "title": "Find recurring failures with error analysis",
+    "exercise": "Annotate 12 traces, cluster discrepancies, prioritize with evidence, and practice on six additional variants.",
+    "release": "included"
+  },
+  {
+    "id": "L05",
+    "title": "Build a golden dataset with human labels",
+    "exercise": "Author ten cases, preserve acceptable alternatives, group related variants, document disagreement, and validate split membership.",
+    "release": "included"
+  },
+  {
+    "id": "L06",
+    "title": "Write deterministic evals with pytest",
+    "exercise": "Build typed assertions over dates, durations, overlap, outcomes, and state; export equivalent starter Python and fixtures for local practice.",
+    "release": "included"
+  },
+  {
+    "id": "L07",
+    "title": "Write a rubric for semantic evaluation",
+    "exercise": "Create an outcome-specific rubric, label four supplied examples, cite evidence, and abstain when appropriate.",
+    "release": "included"
+  },
+  {
+    "id": "L08",
+    "title": "Use mutation tests to evaluate your evals",
+    "exercise": "Run learner checks against defective and valid variants; inspect surviving faults; strengthen the evaluation without rejecting valid behavior.",
+    "release": "included"
+  },
+  {
+    "id": "L09",
+    "title": "Explain a low failure rate with probability and slices",
+    "exercise": "Calculate counts, rates, mix effects, and timing summaries over fixed datasets; inspect the records behind each chart.",
+    "release": "included"
+  },
+  {
+    "id": "L10",
+    "title": "Build a confidence interval and plan sample size",
+    "exercise": "Compute intervals and zero-failure bounds; explore a stated sampling model and reproducible simulation; explain limits.",
+    "release": "included"
+  },
+  {
+    "id": "L11",
+    "title": "Run a paired model comparison with bootstrap intervals",
+    "exercise": "Compare supplied A/B records by the same case families; seeded paired resampling and evidence export.",
+    "release": "planned"
+  },
+  {
+    "id": "L12",
+    "title": "Decide whether a measured improvement is worth shipping",
+    "exercise": "Compare practical margins, uncertainty, and an authored release policy; draft an experiment plan.",
+    "release": "planned"
+  },
+  {
+    "id": "L13",
+    "title": "Measure repeated-trial reliability with pass at k and pass to the k",
+    "exercise": "Compute observed any-pass and all-pass results from supplied trial matrices with explicit denominators.",
+    "release": "planned"
+  },
+  {
+    "id": "L14",
+    "title": "Handle multiple comparisons and group effects",
+    "exercise": "Use a seeded synthetic null experiment and compare unadjusted and adjusted conclusions.",
+    "release": "planned"
+  },
+  {
+    "id": "L15",
+    "title": "Build an LLM judge that cites evidence",
+    "exercise": "Inspect supplied judge contracts and evidence; author a rubric and local-project configuration; run exact gates in browser.",
+    "release": "planned"
+  },
+  {
+    "id": "L16",
+    "title": "Validate a judge against human labels",
+    "exercise": "Compute a confusion matrix over supplied judge verdicts and documented reference labels; inspect false acceptance.",
+    "release": "planned"
+  },
+  {
+    "id": "L17",
+    "title": "Test judge bias and set an escalation threshold",
+    "exercise": "Compare prepared order/verbosity pairs and sweep thresholds over stored scores; preserve development/assessment separation.",
+    "release": "planned"
+  },
+  {
+    "id": "L18",
+    "title": "Compare fixed and retrieved reference examples",
+    "exercise": "Select references with a deterministic index or supplied vectors; compare already-supplied judge experiment results.",
+    "release": "planned"
+  },
+  {
+    "id": "L19",
+    "title": "Calibrate confidence and compare multiple reviewers",
+    "exercise": "Compute reliability bins and reviewer agreement from suitable supplied predictions and labels.",
+    "release": "planned"
+  },
+  {
+    "id": "L20",
+    "title": "Build and test a scheduling tool contract",
+    "exercise": "Invoke local pure handlers; test typed arguments, errors, and supported outcomes.",
+    "release": "planned"
+  },
+  {
+    "id": "L21",
+    "title": "Package a reusable skill and test when it triggers",
+    "exercise": "Inspect a skill and positive/negative trigger fixtures; test a scripted routing policy and its helper functions.",
+    "release": "planned"
+  },
+  {
+    "id": "L22",
+    "title": "Build a local MCP server and verify permissions",
+    "exercise": "Inspect a labeled protocol simulation and validate prepared request/response messages; export local-project exercises.",
+    "release": "planned"
+  },
+  {
+    "id": "L23",
+    "title": "Choose a workflow or a bounded agent loop",
+    "exercise": "Compare explicit state machines and prepared routes; inspect step and retry budgets.",
+    "release": "planned"
+  },
+  {
+    "id": "L24",
+    "title": "Add state, memory and retrieval without losing traceability",
+    "exercise": "Retrieve local versioned policy snippets; expose stale context, missing evidence, and conflicting records.",
+    "release": "planned"
+  },
+  {
+    "id": "L25",
+    "title": "Evaluate tool calls, trajectories and final state",
+    "exercise": "Step through supplied/simulated action sequences and evaluate ordering, side effects, and final state independently.",
+    "release": "planned"
+  },
+  {
+    "id": "L26",
+    "title": "Recover from tool failures and assess multi-agent overhead",
+    "exercise": "Inject deterministic timeouts and replay one-role/two-role flows; calculate supplied step and cost metadata.",
+    "release": "planned"
+  },
+  {
+    "id": "L27",
+    "title": "Enforce least privilege at the tool boundary",
+    "exercise": "Test a real local policy function over synthetic actors, roles, and calendar scopes.",
+    "release": "planned"
+  },
+  {
+    "id": "L28",
+    "title": "Add human approval and prevent duplicate writes",
+    "exercise": "Exercise local approval bindings and deterministic interleavings; establish one commit in the modeled state machine.",
+    "release": "planned"
+  },
+  {
+    "id": "L29",
+    "title": "Test prompt-injection defenses with synthetic fixtures",
+    "exercise": "Use inert untrusted-note examples and prepared attempted actions; verify data provenance and local policy outcomes.",
+    "release": "planned"
+  },
+  {
+    "id": "L30",
+    "title": "Fail safely when policy, data or dependencies fail",
+    "exercise": "Force prepared interruptions; inspect unchanged or explicitly reconciled state and inconclusive results.",
+    "release": "planned"
+  },
+  {
+    "id": "L31",
+    "title": "Trace an AI agent with Langfuse and local JSONL",
+    "exercise": "Explore a local trace tree and JSONL export; link to separate course integration material.",
+    "release": "planned"
+  },
+  {
+    "id": "L32",
+    "title": "Run offline and online evaluations on a budget",
+    "exercise": "Sample a fixed production-style trace population using explicit probabilities; calculate hypothetical budgets.",
+    "release": "planned"
+  },
+  {
+    "id": "L33",
+    "title": "Find drift and defects your judge missed",
+    "exercise": "Compare supplied traffic periods, inspect high-score defects, and promote a reviewed regression case.",
+    "release": "planned"
+  },
+  {
+    "id": "L34",
+    "title": "Turn evaluations into CI and release gates",
+    "exercise": "Apply executable policies to supplied build results and export replay-only CI examples for local use.",
+    "release": "planned"
+  },
+  {
+    "id": "L35",
+    "title": "Use Claude Code or Codex to propose a verified change",
+    "exercise": "Review a prepared patch and its provenance; run the associated deterministic application variants.",
+    "release": "planned"
+  },
+  {
+    "id": "L36",
+    "title": "Review generated code and select regressions by risk",
+    "exercise": "Map a supplied change to protected behavior, select checks, and inspect actual test/mutation results.",
+    "release": "planned"
+  },
+  {
+    "id": "L37",
+    "title": "Make a release decision from conflicting eval signals",
+    "exercise": "Evaluate an authored candidate with improved aggregate results and a critical regression; record decision and ownership.",
+    "release": "planned"
+  },
+  {
+    "id": "L38",
+    "title": "Defend your AI reliability capstone",
+    "exercise": "Assemble a reproducible case, checks, analysis, evidence, and decision report; a justified hold is a valid outcome.",
+    "release": "planned"
+  }
+]

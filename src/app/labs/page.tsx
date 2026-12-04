@@ -1,0 +1,37 @@
+import {JsonLd} from "@/components/JsonLd";
+import {breadcrumbJsonLd} from "@/lib/jsonld";
+import type {Metadata} from "next";
+import course from "@/labs/course.json";
+import s from "@/labs/labs.module.css";
+
+export const metadata:Metadata={
+  title:"Hyper-Agile Labs",
+  description:"An interactive AI trust engineering workbench. Inspect calendar decisions, run evals, and build evidence without a model account.",
+  alternates:{canonical:"/labs"},
+};
+export default function Labs(){
+  return <section className={s.landing}>
+    <JsonLd data={breadcrumbJsonLd([{name:"Home",path:"/"},{name:"Labs",path:"/labs"}])}/>
+    <div className={s.hero}><div><span className={s.kicker}>Practice AI trust engineering</span><h1>Hyper-Agile Labs</h1>
+    <p>When an AI feature gives a good answer, can you tell what went right? Use Trust Calendar to investigate its decisions, write your own evals, and measure what changed.</p>
+    <a className={s.primary} href="/labs/trust-calendar#L01">Start with Trust Calendar</a>
+    <p className={s.meta}>Runs in your browser. No account, model download, or API key.</p></div>
+    <aside className={s.heroTrace}><span className={s.kicker}>What you will investigate</span><h2>A usable slot. An interpretation error.</h2>
+    <div><span>Requested</span><strong>Finish by 15:00</strong></div><div><span>Model artifact</span><strong>Start at 15:00</strong></div>
+    <div><span>Calendar rule</span><strong>Correct the deadline</strong></div><p>Check the original interpretation and the computed outcome separately.</p></aside></div>
+    <h2>Choose a practice lab</h2>
+    <div className={s.libraryGrid}>{course.filter(x=>x.release==="included").map(x=><article className={s.card} key={x.id}>
+      <div><span className={s.kicker}>{x.id}</span><h3>{x.title}</h3><p>{x.exercise}</p></div>
+      <a href={"/labs/trust-calendar#"+x.id}>Open {x.id}</a>
+    </article>)}</div>
+    <p><a href="/courses">View the full 38-lesson course map</a></p>
+    <h2>From findings to a decision</h2>
+    <div className={s.libraryGrid}>{[
+      ["Risk-Based Validation Depth","Decide which incorrect interpretations, outcomes, or side effects need a stronger check."],
+      ["Continuous Quality Signals","Keep evidence linked to requirements, results, and candidate regression cases."],
+      ["Enabled Ownership","Record who owns the next decision and which evidence still needs review."],
+      ["Informed Confidence","Use the check results and their limits to explain what you can rely on."],
+    ].map(([name,description])=><article key={name} className={s.card}><h3>{name}</h3><p>{description}</p></article>)}</div>
+    <p><a href="/framework">See the Hyper-Agile framework</a> · <a href="/quality-loop">Explore the Quality Loop</a></p>
+  </section>;
+}

@@ -38,6 +38,7 @@ export const blockedTimeZones = [
 
 /** Inline script: loads gtag.js only outside the blocked regions. */
 export const googleTagLoader = `(function () {
+  if (location.pathname === "/labs" || location.pathname.indexOf("/labs/") === 0 || location.pathname === "/labs.html") return;
   var tz;
   try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
   if (!tz || ${JSON.stringify(blockedTimeZones)}.indexOf(tz) !== -1) return;

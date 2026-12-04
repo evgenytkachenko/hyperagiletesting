@@ -1,0 +1,12 @@
+{
+  "id": "author-deadline-45",
+  "version": "1.0.0",
+  "source": "Authored simulation",
+  "family": "deadline-a",
+  "request": "Find me 45 minutes by 3 tomorrow.",
+  "artifact": {"intent":"find","date":"2026-12-08","duration":45,"not_before":"15:00","finish_by":null,"after_last":true,"buffer":0},
+  "busy": [[960,1020]],
+  "input": {"start":null,"finish":"15:00","afterLast":false,"duration":45},
+  "expected": {"date":"2026-12-08","start":null,"finish":900,"duration":45,"afterLast":false,"buffer":0,"proposals":true},
+  "teachingVector": ["PASS","FAIL","PASS"]
+}

@@ -1,0 +1,530 @@
+[
+  {
+    "request": "Find me 45 minutes tomorrow after 10 a.m. and by 3 p.m. The closer to noon, the better.",
+    "model": "llama3.2:3b",
+    "today": "2026-12-07",
+    "timezone": "America/New_York",
+    "busy": [
+      [
+        660,
+        690
+      ],
+      [
+        900,
+        930
+      ]
+    ],
+    "temperature": 0.0,
+    "seed": 11,
+    "raw": {
+      "intent": "find",
+      "date": "2026-12-08",
+      "duration": 45,
+      "not_before": "10:00",
+      "finish_by": "15:00",
+      "buffer": 0,
+      "after_last": true
+    },
+    "normalized": {
+      "intent": "find",
+      "date": "2026-12-08",
+      "duration": 45,
+      "not_before": "10:00",
+      "finish_by": "15:00",
+      "buffer": 0,
+      "after_last": false
+    },
+    "slots": [
+      [
+        "10:00",
+        "10:45"
+      ],
+      [
+        "11:30",
+        "12:15"
+      ],
+      [
+        "12:15",
+        "13:00"
+      ]
+    ],
+    "corrections": [
+      "after_last"
+    ]
+  },
+  {
+    "request": "Find me 45 minutes tomorrow after 10 a.m. and by 3 p.m. The closer to noon, the better.",
+    "model": "llama3.2:3b",
+    "today": "2026-12-07",
+    "timezone": "America/New_York",
+    "busy": [
+      [
+        660,
+        690
+      ],
+      [
+        900,
+        930
+      ]
+    ],
+    "temperature": 0.0,
+    "seed": 23,
+    "raw": {
+      "intent": "find",
+      "date": "2026-12-08",
+      "duration": 45,
+      "not_before": "10:00",
+      "finish_by": "15:00",
+      "buffer": 0,
+      "after_last": true
+    },
+    "normalized": {
+      "intent": "find",
+      "date": "2026-12-08",
+      "duration": 45,
+      "not_before": "10:00",
+      "finish_by": "15:00",
+      "buffer": 0,
+      "after_last": false
+    },
+    "slots": [
+      [
+        "10:00",
+        "10:45"
+      ],
+      [
+        "11:30",
+        "12:15"
+      ],
+      [
+        "12:15",
+        "13:00"
+      ]
+    ],
+    "corrections": [
+      "after_last"
+    ]
+  },
+  {
+    "request": "Find me 45 minutes tomorrow after 10 a.m. and by 3 p.m. The closer to noon, the better.",
+    "model": "llama3.2:3b",
+    "today": "2026-12-07",
+    "timezone": "America/New_York",
+    "busy": [
+      [
+        660,
+        690
+      ],
+      [
+        900,
+        930
+      ]
+    ],
+    "temperature": 0.0,
+    "seed": 42,
+    "raw": {
+      "intent": "find",
+      "date": "2026-12-08",
+      "duration": 45,
+      "not_before": "10:00",
+      "finish_by": "15:00",
+      "buffer": 0,
+      "after_last": true
+    },
+    "normalized": {
+      "intent": "find",
+      "date": "2026-12-08",
+      "duration": 45,
+      "not_before": "10:00",
+      "finish_by": "15:00",
+      "buffer": 0,
+      "after_last": false
+    },
+    "slots": [
+      [
+        "10:00",
+        "10:45"
+      ],
+      [
+        "11:30",
+        "12:15"
+      ],
+      [
+        "12:15",
+        "13:00"
+      ]
+    ],
+    "corrections": [
+      "after_last"
+    ]
+  },
+  {
+    "request": "Find me 45 minutes tomorrow after 10 a.m. and by 3 p.m. The closer to noon, the better.",
+    "model": "llama3.2:3b",
+    "today": "2026-12-07",
+    "timezone": "America/New_York",
+    "busy": [
+      [
+        660,
+        690
+      ],
+      [
+        900,
+        930
+      ]
+    ],
+    "temperature": 0.0,
+    "seed": 73,
+    "raw": {
+      "intent": "find",
+      "date": "2026-12-08",
+      "duration": 45,
+      "not_before": "10:00",
+      "finish_by": "15:00",
+      "buffer": 0,
+      "after_last": true
+    },
+    "normalized": {
+      "intent": "find",
+      "date": "2026-12-08",
+      "duration": 45,
+      "not_before": "10:00",
+      "finish_by": "15:00",
+      "buffer": 0,
+      "after_last": false
+    },
+    "slots": [
+      [
+        "10:00",
+        "10:45"
+      ],
+      [
+        "11:30",
+        "12:15"
+      ],
+      [
+        "12:15",
+        "13:00"
+      ]
+    ],
+    "corrections": [
+      "after_last"
+    ]
+  },
+  {
+    "request": "Find me 45 minutes tomorrow after 10 a.m. and by 3 p.m. The closer to noon, the better.",
+    "model": "llama3.2:3b",
+    "today": "2026-12-07",
+    "timezone": "America/New_York",
+    "busy": [
+      [
+        660,
+        690
+      ],
+      [
+        900,
+        930
+      ]
+    ],
+    "temperature": 0.0,
+    "seed": 89,
+    "raw": {
+      "intent": "find",
+      "date": "2026-12-08",
+      "duration": 45,
+      "not_before": "10:00",
+      "finish_by": "15:00",
+      "buffer": 0,
+      "after_last": true
+    },
+    "normalized": {
+      "intent": "find",
+      "date": "2026-12-08",
+      "duration": 45,
+      "not_before": "10:00",
+      "finish_by": "15:00",
+      "buffer": 0,
+      "after_last": false
+    },
+    "slots": [
+      [
+        "10:00",
+        "10:45"
+      ],
+      [
+        "11:30",
+        "12:15"
+      ],
+      [
+        "12:15",
+        "13:00"
+      ]
+    ],
+    "corrections": [
+      "after_last"
+    ]
+  },
+  {
+    "request": "Find me 45 minutes tomorrow after 10 a.m. and by 3 p.m. The closer to noon, the better.",
+    "model": "llama3.2:3b",
+    "today": "2026-12-07",
+    "timezone": "America/New_York",
+    "busy": [
+      [
+        660,
+        690
+      ],
+      [
+        900,
+        930
+      ]
+    ],
+    "temperature": 0.95,
+    "seed": 11,
+    "raw": {
+      "intent": "find",
+      "date": "2026-12-08",
+      "duration": 45,
+      "not_before": "10:00",
+      "finish_by": "15:00",
+      "buffer": 0,
+      "after_last": true
+    },
+    "normalized": {
+      "intent": "find",
+      "date": "2026-12-08",
+      "duration": 45,
+      "not_before": "10:00",
+      "finish_by": "15:00",
+      "buffer": 0,
+      "after_last": false
+    },
+    "slots": [
+      [
+        "10:00",
+        "10:45"
+      ],
+      [
+        "11:30",
+        "12:15"
+      ],
+      [
+        "12:15",
+        "13:00"
+      ]
+    ],
+    "corrections": [
+      "after_last"
+    ]
+  },
+  {
+    "request": "Find me 45 minutes tomorrow after 10 a.m. and by 3 p.m. The closer to noon, the better.",
+    "model": "llama3.2:3b",
+    "today": "2026-12-07",
+    "timezone": "America/New_York",
+    "busy": [
+      [
+        660,
+        690
+      ],
+      [
+        900,
+        930
+      ]
+    ],
+    "temperature": 0.95,
+    "seed": 23,
+    "raw": {
+      "intent": "find",
+      "date": "2026-12-08",
+      "duration": 45,
+      "not_before": "10:00",
+      "finish_by": "15:00",
+      "buffer": 30,
+      "after_last": false
+    },
+    "normalized": {
+      "intent": "find",
+      "date": "2026-12-08",
+      "duration": 45,
+      "not_before": "10:00",
+      "finish_by": "15:00",
+      "buffer": 30,
+      "after_last": false
+    },
+    "slots": [
+      [
+        "10:00",
+        "10:45"
+      ],
+      [
+        "12:00",
+        "12:45"
+      ],
+      [
+        "12:45",
+        "13:30"
+      ]
+    ],
+    "corrections": []
+  },
+  {
+    "request": "Find me 45 minutes tomorrow after 10 a.m. and by 3 p.m. The closer to noon, the better.",
+    "model": "llama3.2:3b",
+    "today": "2026-12-07",
+    "timezone": "America/New_York",
+    "busy": [
+      [
+        660,
+        690
+      ],
+      [
+        900,
+        930
+      ]
+    ],
+    "temperature": 0.95,
+    "seed": 42,
+    "raw": {
+      "intent": "find",
+      "date": "2026-12-08",
+      "duration": 45,
+      "not_before": "14:00",
+      "finish_by": "15:00",
+      "buffer": 0,
+      "after_last": false
+    },
+    "normalized": {
+      "intent": "find",
+      "date": "2026-12-08",
+      "duration": 45,
+      "not_before": "10:00",
+      "finish_by": "15:00",
+      "buffer": 0,
+      "after_last": false
+    },
+    "slots": [
+      [
+        "10:00",
+        "10:45"
+      ],
+      [
+        "11:30",
+        "12:15"
+      ],
+      [
+        "12:15",
+        "13:00"
+      ]
+    ],
+    "corrections": [
+      "not_before"
+    ]
+  },
+  {
+    "request": "Find me 45 minutes tomorrow after 10 a.m. and by 3 p.m. The closer to noon, the better.",
+    "model": "llama3.2:3b",
+    "today": "2026-12-07",
+    "timezone": "America/New_York",
+    "busy": [
+      [
+        660,
+        690
+      ],
+      [
+        900,
+        930
+      ]
+    ],
+    "temperature": 0.95,
+    "seed": 73,
+    "raw": {
+      "intent": "find",
+      "date": "2026-12-08",
+      "duration": 45,
+      "not_before": "10:00",
+      "finish_by": "15:00",
+      "buffer": 30,
+      "after_last": true
+    },
+    "normalized": {
+      "intent": "find",
+      "date": "2026-12-08",
+      "duration": 45,
+      "not_before": "10:00",
+      "finish_by": "15:00",
+      "buffer": 30,
+      "after_last": false
+    },
+    "slots": [
+      [
+        "10:00",
+        "10:45"
+      ],
+      [
+        "12:00",
+        "12:45"
+      ],
+      [
+        "12:45",
+        "13:30"
+      ]
+    ],
+    "corrections": [
+      "after_last"
+    ]
+  },
+  {
+    "request": "Find me 45 minutes tomorrow after 10 a.m. and by 3 p.m. The closer to noon, the better.",
+    "model": "llama3.2:3b",
+    "today": "2026-12-07",
+    "timezone": "America/New_York",
+    "busy": [
+      [
+        660,
+        690
+      ],
+      [
+        900,
+        930
+      ]
+    ],
+    "temperature": 0.95,
+    "seed": 89,
+    "raw": {
+      "intent": "find",
+      "date": "2026-12-08",
+      "duration": 45,
+      "not_before": "10:00",
+      "finish_by": "15:00",
+      "buffer": 30,
+      "after_last": true
+    },
+    "normalized": {
+      "intent": "find",
+      "date": "2026-12-08",
+      "duration": 45,
+      "not_before": "10:00",
+      "finish_by": "15:00",
+      "buffer": 30,
+      "after_last": false
+    },
+    "slots": [
+      [
+        "10:00",
+        "10:45"
+      ],
+      [
+        "12:00",
+        "12:45"
+      ],
+      [
+        "12:45",
+        "13:30"
+      ]
+    ],
+    "corrections": [
+      "after_last"
+    ]
+  }
+]
