@@ -20,7 +20,7 @@ export default function Labs(){
     <div><span>Requested</span><strong>Finish by 15:00</strong></div><div><span>Model artifact</span><strong>Start at 15:00</strong></div>
     <div><span>Calendar rule</span><strong>Correct the deadline</strong></div><p>Check the original interpretation and the computed outcome separately.</p></aside></div>
     <h2>Choose a practice lab</h2>
-    <div className={s.libraryGrid}>{course.filter(x=>x.release==="included").map(x=><article className={s.card} key={x.id}>
+    <div className={s.libraryGrid}>{course.filter(x=>x.release!=="planned").map(x=><article className={s.card} key={x.id}>
       <div><span className={s.kicker}>{x.id}</span><h3>{x.title}</h3><p>{x.exercise}</p></div>
       <a href={"/labs/trust-calendar#"+x.id}>Open {x.id}</a>
     </article>)}</div>

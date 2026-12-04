@@ -84,7 +84,7 @@ test('dataset splits, labels and counts',()=>{
   assert.equal(TRACES.filter(x=>x.split==='guided').length,12);
   assert.equal(TRACES.filter(x=>x.split==='practice').length,6);
   assert.equal(RUBRIC.length,4);
-  assert.equal(courses.filter(x=>x.release==='included').length,10);
+  assert.equal(courses.filter(x=>x.release==='included').length,14);
   assert.equal(courses.length,38);
 });
 test('statistics match independent references and explicit denominators',()=>{

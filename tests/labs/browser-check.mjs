@@ -23,6 +23,9 @@ try{
   await heading('Hyper-Agile Labs').waitFor();
   await page.getByRole('link',{name:'Start with Trust Calendar'}).click();
   await heading('Trust Calendar').waitFor();
+  // A nondefault hash can only select its lesson once the UI hydrates.
+  await visit('L11','Run a paired model comparison');
+  await visit('L01','Run your first AI eval');
   const add=button('Add 16:00–17:00 practice busy block');
   await add.focus();await page.keyboard.press('Enter');
   const find=button('Find options');await find.focus();await page.keyboard.press('Enter');await text('15:00–15:45');
@@ -78,6 +81,24 @@ try{
   await context.setOffline(true);
   await ctrl('Trials','200');await text('1.49%');await page.getByRole('link',{name:'L01',exact:true}).click();await add.click();
   await find.click();await text('15:00–15:45');
+  await context.setOffline(false);
+  await visit('L11','Run a paired model comparison');await text('35.00 pp');
+  await ctrl('Simulation seed','97');await text('approximate 95% interval');
+  await visit('L12','Decide whether an improvement is worth shipping');
+  await text('The interval includes improvements below');
+  await page.getByLabel('Release evidence').selectOption('clear');await text('Eligible for review.');
+  await ctrl('Minimum gain','7');await text('The interval includes improvements below');
+  await page.getByLabel('Release evidence').selectOption('blocked');await text('A critical scheduling check failed');
+  await visit('L13','Measure repeated-trial reliability');await text('6/7 (85.71%)');await text('2/7 (28.57%)');
+  await ctrl('Trials per task','1');assert.equal(await page.getByText('5/8 (62.50%)',{exact:true}).count(),2);
+  await visit('L14','Account for multiple comparisons and grouped data');
+  await text('1 called at threshold unadjusted');await text('0 called after Holm adjustment');
+  await ctrl('Decision threshold','10');await text('1 called after Holm adjustment');
+  const packDownload=page.waitForEvent('download');await button('Download JSON evidence').click();
+  const packPath=join(scratch,'L14.json');await (await packDownload).saveAs(packPath);
+  assert.equal(JSON.parse(await readFile(packPath,'utf8')).evidence.rows[0].adjusted,.07763671875);
+  await context.setOffline(true);
+  await page.getByRole('link',{name:'L13',exact:true}).click();await text('5/8 (62.50%)');
   assert.deepEqual(errors,[]);assert.deepEqual(requests.filter(x=>!x.url.startsWith(base)||!['GET','HEAD'].includes(x.method)),[]);
   await context.close();
   const mobile=await browser.newContext({locale:'de-DE',timezoneId:'Pacific/Auckland',viewport:{width:390,height:844},isMobile:true,deviceScaleFactor:2,reducedMotion:'reduce'});
@@ -89,5 +110,5 @@ try{
   assert.ok(viewport.scroll<=viewport.width+1,JSON.stringify(viewport));
   if(process.env.LAB_MOBILE_SCREENSHOT) {await m.evaluate(()=>window.scrollTo(0,0));await m.screenshot({path:process.env.LAB_MOBILE_SCREENSHOT,fullPage:true});}
   await mobile.close();
-  console.log('Browser checks passed: all ten lessons, keyboard flow, save/reset/import, tampered verdict recompute, repeated fingerprints, deep links, alternate timezone, narrow layout, and offline interactions. No outbound requests or interactive POSTs.');
+  console.log('Browser checks passed: all fourteen lessons, keyboard flow, save/reset/import, tampered verdict recompute, repeated fingerprints, deep links, alternate timezone, narrow layout, and offline interactions. No outbound requests or interactive POSTs.');
 }finally{await browser.close();}

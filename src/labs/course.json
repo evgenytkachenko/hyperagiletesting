@@ -2,7 +2,7 @@
   {
     "id": "L01",
     "title": "Run Your First AI Eval",
-    "exercise": "Compare “after 3” and “by 3”; inspect raw and repaired fields; run format, interpretation, and slot checks; complete 30-minute transfer.",
+    "exercise": "Compare \u201cafter 3\u201d and \u201cby 3\u201d; inspect raw and repaired fields; run format, interpretation, and slot checks; complete 30-minute transfer.",
     "release": "included"
   },
   {
@@ -63,25 +63,25 @@
     "id": "L11",
     "title": "Run a paired model comparison with bootstrap intervals",
     "exercise": "Compare supplied A/B records by the same case families; seeded paired resampling and evidence export.",
-    "release": "planned"
+    "release": "included"
   },
   {
     "id": "L12",
     "title": "Decide whether a measured improvement is worth shipping",
     "exercise": "Compare practical margins, uncertainty, and an authored release policy; draft an experiment plan.",
-    "release": "planned"
+    "release": "included"
   },
   {
     "id": "L13",
     "title": "Measure repeated-trial reliability with pass at k and pass to the k",
     "exercise": "Compute observed any-pass and all-pass results from supplied trial matrices with explicit denominators.",
-    "release": "planned"
+    "release": "included"
   },
   {
     "id": "L14",
     "title": "Handle multiple comparisons and group effects",
     "exercise": "Use a seeded synthetic null experiment and compare unadjusted and adjusted conclusions.",
-    "release": "planned"
+    "release": "included"
   },
   {
     "id": "L15",

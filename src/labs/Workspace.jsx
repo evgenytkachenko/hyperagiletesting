@@ -7,6 +7,9 @@ import {L01,SCHEMA_CASES,MUTATION_CASE,replay,TRACES,RUBRIC,statisticsData} from
 import {TraceLab, DatasetLab, RubricLab, MutationLab, SliceLab, IntervalLab, CheckBuilder} from './Activities.jsx';
 import styles from './labs.module.css';
 
+import AdvancedActivities from './AdvancedActivities.jsx';
+import {advancedEvidence,validAdvanced} from './advanced.mjs';
+
 const STORAGE='hyper-agile-labs:session:1';
 const STEPS=['Read the request','Inspect the app outcome','Compare both interpretations','Run the independent checks'];
 const BASE=()=>({caseId:'after-45',busySet:false,step:0,run:false,profile:'0.95',trial:0,checks:[{kind:'collection'},{kind:'duration'},{kind:'clear'}],
@@ -23,7 +26,7 @@ function boundedInt(n,lo,hi){return Number.isInteger(n)&&n>=lo&&n<=hi;}
 function safeMap(o,max,validate){return o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length<=max&&Object.entries(o).every(([k,v])=>validate(k,v));}
 function validateData(d){
   const keys=['criteria'];
-  return d&&L01.some(x=>x.id===d.caseId)&&boundedInt(d.step,0,3)&&typeof d.run==='boolean'
+  return d&&validAdvanced(d.advanced)&&L01.some(x=>x.id===d.caseId)&&boundedInt(d.step,0,3)&&typeof d.run==='boolean'
     &&typeof d.busySet==='boolean'&&['0','0.95'].includes(d.profile)&&boundedInt(d.trial,0,4)&&Array.isArray(d.checks)&&d.checks.length<=20&&d.checks.every(validateCheck)
     &&safeMap(d.annotations,18,(k,v)=>/^T(?:0[1-9]|1[0-8])$/.test(k)&&safeStrings(v,['label','reason','evidence','tag'],400)&&['low','medium','high'].includes(v.severity))
     &&Array.isArray(d.dataset)&&d.dataset.length<=20&&d.dataset.every(x=>safeStrings(x,['id','family','requirement','allowed','forbidden','risk','category'],400)
@@ -151,6 +154,7 @@ function download(name,body,type){
   const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function snapshot(id,d){
+  if(/^L1[1-4]$/.test(id))return advancedEvidence(id,d);
   if(id==='L01'){
     const scenario=L01.find(x=>x.id===d.caseId),observed=d.busySet?execute(scenario):null;
     return {scenario,observed,checks:d.run&&observed?evaluate(scenario,observed):PRESET.map(c=>({kind:c.kind,executionStatus:'not_run',verdict:null}))};
@@ -176,7 +180,7 @@ function snapshot(id,d){
 }
 export default function Workspace(){
   const hash=useSyncExternalStore(subscribe,getHash,serverHash);
-  const match=/^#(L0[1-9]|L10)(?:-(presentation|practice))?$/.exec(hash);
+  const match=/^#(L0[1-9]|L1[0-4])(?:-(presentation|practice))?$/.exec(hash);
   const id=match?.[1]??'L01', lesson=included.find(x=>x.id===id);
   const mode=match?.[2]==='presentation'?'Presentation':match?.[2]==='practice'?'Practice':'Guided';
   const [sessions,setSessions]=useState({});
@@ -229,6 +233,7 @@ export default function Workspace(){
       {id==='L08'&&<MutationLab d={d} set={set}/>}
       {id==='L09'&&<SliceLab d={d} set={set}/>}
       {id==='L10'&&<IntervalLab d={d} set={set}/>}
+      {/^[L]1[1-4]$/.test(id)&&<AdvancedActivities id={id} d={d} set={set}/>}
     </div>
     {mode!=='Presentation'&&<section className={styles.card}><h2>Save or share your evidence</h2>
       <div className={styles.form}><label>Finding<textarea maxLength={1800} value={d.finding} onChange={e=>set({finding:e.target.value})}/></label>
