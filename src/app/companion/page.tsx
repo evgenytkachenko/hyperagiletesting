@@ -20,6 +20,9 @@ const paths = [
   { number: "03", title: "Make the rollout call", href: "/companion/challenge", action: "Try the decision challenge",
     description: "Start with a noisy canary. Decide whether to widen, hold, or roll back, then reveal the evidence that changes the call.",
     chapter: "Chapter 11 · Metrics, quality signals, and learning loops" },
+  { number: "04", title: "Look up a term", href: "/companion/field-guide", action: "Open the field guide",
+    description: "Search quality and AI eval terminology, then practice what those terms mean in four short decisions.",
+    chapter: "Chapters 3, 7 and 11 · Risk, AI, and quality signals" },
 ] as const;
 
 const templates = [
@@ -62,7 +65,7 @@ export default function CompanionPage() {
 
       <Section tone="paper" ariaLabelledby="pick-a-path">
         <h2 id="pick-a-path" className="font-serif text-3xl font-semibold">What are you working on?</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {paths.map((p) => (
             <article key={p.href} className="flex flex-col rounded-lg border border-paper-line bg-white p-5 sm:p-6">
               <p className="text-xs font-semibold uppercase tracking-widest text-ink-500">{p.number}</p>

@@ -19,7 +19,7 @@ export default function ToolsPage(){
    <p className={s.description}>Build better evals and see what changed before you ship. Bring your own sanitized results or start with the synthetic examples.</p>
    <a className={s.cta} href={tools.regression.path}>Try the 90% vs. 90% regression demo</a>
    <p className={s.privacy}>Files stay in your browser. No model calls, accounts, or API keys.</p>
-   <p><a href="/companion" className="underline underline-offset-4">Start with a change in the Book Companion →</a></p>
+   <p><a href="/companion" className="underline underline-offset-4">Start with a change in the Book Companion →</a> <span aria-hidden="true"> · </span><a href="/companion/field-guide" className="underline underline-offset-4">Look up a term →</a></p>
   </header>
   <section className={s.group} aria-labelledby="workflow">
    <h2 id="workflow">From requirement to release review</h2>

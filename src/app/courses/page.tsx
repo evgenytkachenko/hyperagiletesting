@@ -22,6 +22,7 @@ export default function Courses(){return <section className={s.landing}>
   <h1 className="mb-4 text-4xl font-semibold sm:text-6xl">Become an AI Trust Engineer</h1>
   <p>Learn to check what an AI understood, what the app actually did, and what the evidence supports. Start with three short exercises and keep going at your own pace. No account or model download required for the browser labs.</p>
   <a className={s.primary} href="/labs/trust-calendar#L01">Start the first lab</a>
+  <p><a href="/companion/field-guide">Look up eval and reliability terms in the Field Guide →</a></p>
   <div className={s.libraryGrid}>{sections.map(([label,lessons])=><section key={label} className={s.card}><h2>{label}</h2><ol>
     {lessons.map(lesson=><li key={lesson.id}><a href={"/labs/trust-calendar#"+lesson.id}>{lesson.title}</a></li>)}
   </ol></section>)}</div>

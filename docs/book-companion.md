@@ -7,6 +7,7 @@ The companion is a free, static entry point into the book's operating model. It 
 | Make a validation plan | `/companion/plan` | Editable Markdown with checks, evidence, ownership, and pause criteria |
 | See the whole Quality Loop | `/companion/checkout` | A fictional checkout case and two authored CI-report files that can be loaded into Release Confidence Brief |
 | Practice a rollout judgment | `/companion/challenge` | One scenario with three decisions and a link to the production follow-up template |
+| Use the vocabulary in a review | `/companion/field-guide` | Searchable terms, four practice decisions, and Markdown / JSON exports |
 | Download blank templates | `/companion#templates` | Validation plan, release decision, and production follow-up |
 
 The checkout walkthrough is one fictional release (`checkout-v27`), but the pre-release reports are authored practice files, and the public tool's built-in CI example is separate. Learners import the walkthrough's files manually. A skipped test and a rollout failure are not proof of causation.

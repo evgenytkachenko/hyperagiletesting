@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { labRouteAliases } from '../../scripts/export-lab-route-aliases.mjs';
 const read = (name) => readFileSync(new URL('../../' + name, import.meta.url), 'utf8');
-const routes = ['/companion', '/companion/plan', '/companion/checkout', '/companion/challenge'];
+const routes = ['/companion', '/companion/plan', '/companion/checkout', '/companion/challenge', '/companion/field-guide'];
 
 test('companion routes are included in sitemap and directory aliases', () => {
   for (const route of routes) {
