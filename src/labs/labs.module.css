@@ -74,3 +74,13 @@
   .workHeader { flex-direction:column; }
   .shell button,.lessonNav a,.buttons a { min-height:44px; }
 }
+.prediction {
+  border:1px solid var(--color-charcoal-line);
+  border-radius:.6rem;
+  padding:.6rem .8rem;
+  margin:.8rem 0;
+  min-inline-size:0;
+}
+.prediction legend { padding:0 .3rem;font-weight:700;color:var(--color-gold-300); }
+.prediction p { margin:.15rem 0 .45rem; }
+.shell details.card > summary { cursor:pointer;font-weight:650; }

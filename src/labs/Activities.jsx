@@ -16,7 +16,7 @@ function getValue(field,txt){
   if(field==='after_last')return txt==='true';
   return txt===''?null:txt;
 }
-export function CheckBuilder({checks,set,allowed=Object.keys(OPERATORS)}){
+export function CheckBuilder({checks,set,allowed=Object.keys(OPERATORS),labels=OPERATORS}){
   const [kind,setKind]=useState(allowed[0]);
   const [field,setField]=useState('after_last');
   const [value,setValue]=useState('false');
@@ -32,7 +32,7 @@ export function CheckBuilder({checks,set,allowed=Object.keys(OPERATORS)}){
     if(kind==='unchanged')def.ids=ids;
     set([...checks,def]);
   };
-  return <div className={styles.builder}><label>Check to add <select value={kind} onChange={e=>setKind(e.target.value)}>{allowed.map(k=><option key={k} value={k}>{OPERATORS[k]}</option>)}</select></label>
+  return <div className={styles.builder}><label>Check to add <select value={kind} onChange={e=>setKind(e.target.value)}>{allowed.map(k=><option key={k} value={k}>{labels[k]??OPERATORS[k]}</option>)}</select></label>
     {typed&&<><label>Field <select value={field} onChange={e=>{setField(e.target.value);setValue(e.target.value==='after_last'?'false':'');}}>{comparison(field,fields)}</select></label>
     <label>Expected value {field==='after_last'?<select value={value} onChange={e=>setValue(e.target.value)}>{comparison(value,['false','true'])}</select>:<input value={value} onChange={e=>setValue(e.target.value)} maxLength={80} type={field==='duration'||field==='buffer'?'number':'text'}/>}</label></>}
     {kind==='outcome'&&<label>Expected outcome <select value={['proposed','clarify','unsupported'].includes(value)?value:'proposed'} onChange={e=>setValue(e.target.value)}>{comparison(value,['proposed','clarify','unsupported'])}</select></label>}
@@ -40,8 +40,8 @@ export function CheckBuilder({checks,set,allowed=Object.keys(OPERATORS)}){
     {kind==='order'&&<label>Evidence B <select value={second} onChange={e=>setSecond(e.target.value)}>{comparison(second,stages)}</select></label>}
     {kind==='unchanged'&&<label><input type="checkbox" checked={ids.length>0} onChange={e=>setIds(e.target.checked?['busy-1']:[])}/> Protect the named busy-1 record</label>}
     <button disabled={checks.length>=20||kind==='order'&&first===second||kind==='unchanged'&&!ids.length} onClick={add}>Add check</button>
-    {checks.length?<ul className={styles.checks}>{checks.map((c,i)=><li key={i}><span>{OPERATORS[c.kind]}{c.field?' · '+c.field+' = '+String(c.value):''}</span>
-      <button aria-label={'Remove '+OPERATORS[c.kind]} onClick={()=>set(checks.filter((_,j)=>i!==j))}>Remove</button></li>)}</ul>:<p>No checks selected. A missing check cannot pass the exercise.</p>}
+    {checks.length?<ul className={styles.checks}>{checks.map((c,i)=><li key={i}><span>{labels[c.kind]??OPERATORS[c.kind]}{c.field?' · '+c.field+' = '+String(c.value):''}</span>
+      <button aria-label={'Remove '+(labels[c.kind]??OPERATORS[c.kind])} onClick={()=>set(checks.filter((_,j)=>i!==j))}>Remove</button></li>)}</ul>:<p>No checks selected. A missing check cannot pass the exercise.</p>}
   </div>;
 }
 function tableSlots(slots){

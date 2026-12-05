@@ -4,6 +4,8 @@ import {readFileSync} from 'node:fs';
 import {L01,SCHEMA_CASES,MUTATION_CASE,TRACES,RUBRIC,replay,statisticsData} from '../../src/labs/content.mjs';
 import {execute,makeCase,raw,evaluate,verdict,mutationReport,PRESET,wilson,zeroBound,sampleSize,simulate,timezoneExamples,datasetIssues,validateCheck,summarize,fingerprint,time} from '../../src/labs/engine.mjs';
 
+import {actualL01Guess,validL01Guess,L01_GUESSES} from '../../src/labs/prediction.mjs';
+
 const trials=JSON.parse(readFileSync(new URL('../../src/labs/trials.json',import.meta.url),'utf8'));
 const courses=JSON.parse(readFileSync(new URL('../../src/labs/course.json',import.meta.url),'utf8'));
 const vector=x=>[x[0].verdict,x[1].verdict,verdict(x.slice(2))];
@@ -18,6 +20,19 @@ test('current lesson A and B distinguish format, interpretation and outcome',()=
   }
   const s=L01[1],o=execute(s);assert.equal(time(o.slots[0].start),'17:00');
   assert.deepEqual(vector(evaluate(s,o)),['PASS','PASS','PASS']);
+});
+test('guided predictions compare actual independent verdicts and are optional for older saves',()=>{
+  for (const [scenario,expected] of [[L01[0],'time'],[L01[1],'both'],[L01[2],'time']]) {
+    const checks=evaluate(scenario,execute(scenario));
+    assert.equal(actualL01Guess(checks[1].verdict,verdict(checks.slice(2))),expected);
+  }
+  assert.equal(actualL01Guess('PASS','FAIL'),'model');
+  assert.equal(actualL01Guess('FAIL','FAIL'),'neither');
+  assert.equal(actualL01Guess('INCONCLUSIVE','PASS'),null);
+  assert.ok(validL01Guess(undefined)&&validL01Guess(null));
+  assert.ok(Object.keys(L01_GUESSES).every(validL01Guess));
+  assert.equal(validL01Guess('constructor'),false);
+  assert.equal(validL01Guess({label:'Both pass'}),false);
 });
 test('transfer duration changes, all other deadline constraints still apply',()=>{
   const s=L01[3],o=execute(s);
