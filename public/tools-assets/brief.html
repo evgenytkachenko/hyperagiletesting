@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Release Confidence Brief · Hyper-Agile</title>
+<style>
+:root {
+  color-scheme:dark; --bg:#111316; --panel:#1b2027; --surface:#161a20; --line:#485361;
+  --ink:#f7f3e9; --muted:#c3cbd6; --gold:#f6ca76; --good:#a8ebc7; --warn:#ffbaa0;
+  --fg:var(--ink); --accent:var(--gold); --edge:var(--line);
+  font:16px/1.52 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);overflow-wrap:anywhere}
+main{max-width:82rem;margin:auto;padding:clamp(1rem,3.6vw,2.6rem)}
+header{margin-bottom:1.25rem}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.85rem,4.5vw,3.5rem);line-height:1.07;letter-spacing:-.045em;margin:.4rem 0 .65rem}
+h2{font-size:clamp(1.2rem,2.2vw,1.55rem);line-height:1.2;margin:0 0 .6rem}h3{font-size:1.04rem;margin:.7rem 0 .45rem}
+p+p{margin-top:.5rem}.kicker,.eyebrow{color:var(--gold);font-size:.72rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.lede,.hint,.muted,.help{color:var(--muted);max-width:75ch}.hint,.help{font-size:.89rem}
+.grid,.two-col,.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}
+.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(.9rem,2vw,1.35rem)}
+main>.panel,.panel+.panel{margin-top:1rem}.grid>.panel+.panel,.cols>.panel+.panel,.two-col>.panel+.panel{margin-top:0}
+.actions,.buttons{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:.8rem 0}
+button,input,textarea,select{font:inherit;color:var(--ink)}button{cursor:pointer;border:1px solid #788494;background:var(--surface);padding:.48rem .76rem;border-radius:7px;font-size:.9rem;font-weight:700;min-height:2.45rem}
+button.primary{color:#191510;background:var(--gold);border-color:var(--gold)}button:disabled{opacity:.52;cursor:not-allowed}
+label{display:block;font-size:.92rem;font-weight:630}input,textarea,select{accent-color:var(--gold);max-width:100%}
+input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select{border:1px solid #788494;background:var(--surface);border-radius:6px;padding:.44rem .55rem}
+input:not([type=checkbox]):not([type=radio]),textarea,select{margin:.26rem 0 .55rem}textarea{display:block;width:100%;resize:vertical;min-height:5.5rem}input[type=file]{width:100%;font-size:.85rem}
+fieldset{min-width:0;border:1px solid var(--line);border-radius:8px;padding:.7rem;margin:.5rem 0}legend{padding-inline:.25rem}
+a{color:var(--gold);text-underline-offset:.22rem}summary{cursor:pointer;font-weight:700;color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.score{background:#2b261b;border-left:4px solid var(--gold);padding:.72rem .9rem;margin:.65rem 0;color:var(--ink)}.good{color:var(--good)}.warn,.error,[role=alert]{color:var(--warn)}
+.scroller,.table-wrap{overflow:auto;max-width:100%}table{width:100%;border-collapse:collapse;font-size:.88rem;text-align:left;margin:.55rem 0}
+caption{text-align:left;font-weight:700;margin-bottom:.4rem}td,th{vertical-align:top;padding:.56rem .45rem;border-bottom:1px solid var(--line)}th{font-weight:650;color:var(--muted)}th[scope=row]{color:var(--ink)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8.5rem,100%),1fr));gap:.55rem;margin:.65rem 0}
+.metric{min-width:0;background:var(--surface);padding:.65rem;border:1px solid var(--line);border-radius:8px}.metric strong{display:block;font-size:1.3rem;font-variant-numeric:tabular-nums}
+code,pre,.mono{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:.7rem;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+hr{border:0;border-top:1px solid var(--line);margin:1rem 0}[hidden]{display:none!important}
+@media(max-width:700px){.grid,.two-col,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.brief{max-width:78rem;margin:auto;padding:clamp(1rem,4vw,3rem)}.brief .brief-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.brief fieldset{min-width:0;margin:.6rem 0;display:grid;gap:.55rem}.brief label{display:block}.brief label span{display:block}.brief input[type=file],.brief input[type=text]{display:block;width:100%;max-width:100%;min-width:0;margin:.25rem 0}.brief .file-note{display:block;min-height:1.4em;overflow-wrap:anywhere}.brief .score{margin-top:1.25rem}.brief .flow{display:grid;gap:1rem;margin-top:1rem}.brief h3{margin-top:.8rem}.brief ul{margin:.35rem 0 .65rem;padding-left:1.25rem}.brief .scroller{overflow:auto}.brief caption{text-align:left;font-weight:bold;margin:.5rem 0}.brief summary{cursor:pointer;margin:.75rem 0}.brief .command{white-space:pre-wrap;overflow-wrap:anywhere;margin:.3rem 0}.brief .brief-message{margin-top:.45rem}.brief .brief-message:empty{display:none}.brief .numeric{font-variant-numeric:tabular-nums}.brief .nowrap{white-space:nowrap}@media(max-width:650px){.brief .brief-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="brief">
+<header>
+<p class="kicker">Hyper-Agile tools · Evidence review</p>
+<h1>Release Confidence Brief</h1>
+<p class="lede">Read Playwright outcomes and k6 evidence together. Separate what failed, what changed, and what wasn’t measured before you write the release note.</p>
+</header>
+<div class="actions">
+<button type="button" id="load-brief-demo">Load synthetic example</button>
+<button type="button" id="reset-brief">Clear inputs</button>
+</div>
+<p id="brief-example-status" class="hint" role="status">No reports loaded. Files stay in this tab.</p>
+<section aria-labelledby="brief-inputs">
+<h2 id="brief-inputs">1. Add run evidence</h2>
+<div class="brief-grid">
+<fieldset class="panel"><legend>Current run</legend>
+<label>Current Playwright report <input type="file" id="currentPlaywright" accept=".json,application/json" aria-describedby="currentPlaywright-note"></label><span id="currentPlaywright-note" class="file-note hint">No file loaded.</span>
+<label>Current k6 summary <input type="file" id="currentK6" accept=".json,application/json" aria-describedby="currentK6-note"></label><span id="currentK6-note" class="file-note hint">No file loaded.</span>
+<label>Current k6 load and environment label<input type="text" id="currentContext" maxlength="120" placeholder="Staging A / checkout mix / 30 RPS / 60 s"></label>
+</fieldset>
+<fieldset class="panel"><legend>Baseline run (optional)</legend>
+<label>Baseline Playwright report <input type="file" id="baselinePlaywright" accept=".json,application/json" aria-describedby="baselinePlaywright-note"></label><span id="baselinePlaywright-note" class="file-note hint">No file loaded.</span>
+<label>Baseline k6 summary <input type="file" id="baselineK6" accept=".json,application/json" aria-describedby="baselineK6-note"></label><span id="baselineK6-note" class="file-note hint">No file loaded.</span>
+<label>Baseline k6 load and environment label<input type="text" id="baselineContext" maxlength="120" placeholder="Use the same label only for a comparable run"></label>
+</fieldset>
+</div>
+<label class="choice"><input type="checkbox" id="functional-confirmed"> Both Playwright reports used the same suite selection and comparable project settings.</label>
+<p class="hint">For k6 changes, confirm the same load pattern, endpoint mix, data, and environment by entering matching labels. Labels are your confirmation, not verified metadata. Request totals and overall latency do not explain a change by themselves.</p>
+<details class="panel">
+<summary>Supported reports and export commands</summary>
+<ul><li>Playwright full JSON reporter output, with nested suites/specs, test attempts, stats, and errors. Do not use failure-only output or compare different shards. Tests are matched by file, nested title, test title, and project name; repeated identities are reported as ambiguous.</li></ul>
+<pre class="command">PLAYWRIGHT_JSON_OUTPUT_NAME=playwright.json npx playwright test --reporter=json</pre>
+<ul><li>k6 machine-readable end-of-test summary schema 1.0.0 reads <code>results.metrics</code>. This schema does not supply threshold verdicts. Legacy <code>--summary-export</code> flat metrics and legacy <code>handleSummary</code> nested metrics are also accepted, with explicit threshold verdicts where supplied. Not a real-time NDJSON stream.</li></ul>
+<pre class="command">k6 run --summary-export=k6-summary.json script.js</pre>
+<p class="hint">Retain report files even when CI exits nonzero. Configure <code>p(99)</code> in your summary trend statistics if supported by your k6 version; missing percentiles are not zero. With modern summary exports, verify threshold outcomes separately in CI. Limit: 2 MiB per JSON file.</p>
+<p class="hint">Format references: <a href="https://playwright.dev/docs/test-reporters#json-reporter" rel="noreferrer" target="_blank">Playwright JSON reporter</a>, <a href="https://grafana.com/docs/k6/latest/results-output/end-of-test/custom-summary/" rel="noreferrer" target="_blank">k6 custom summary</a>, <a href="https://github.com/grafana/k6-summary/tree/main/schemas/summary/1.0.0" rel="noreferrer" target="_blank">k6 summary schema 1.0.0</a>.</p>
+</details>
+<details class="panel" id="brief-demo-files">
+<summary>Download synthetic source reports</summary>
+<div class="actions">
+<button type="button" data-fixture="currentPlaywright">Current Playwright JSON</button>
+<button type="button" data-fixture="baselinePlaywright">Baseline Playwright JSON</button>
+<button type="button" data-fixture="currentK6">Current k6 JSON</button>
+<button type="button" data-fixture="baselineK6">Baseline k6 JSON</button>
+</div>
+</details>
+<div class="actions"><button type="button" id="build-brief" class="primary">Build release brief</button><button type="button" id="export-brief" disabled>Download Markdown brief</button></div>
+<p id="brief-error" class="brief-message" role="alert"></p>
+</section>
+<section aria-labelledby="brief-review">
+<h2 id="brief-review">2. Review the evidence</h2>
+<p id="brief-summary" class="score" role="status">Build a brief to review the supplied evidence.</p>
+<div id="brief-output" class="flow"></div>
+</section>
+</main>
+<script>(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.ReleaseBrief=api})(globalThis,()=>{
+'use strict';
+const MAX_BYTES=2*1024*1024, MAX_TESTS=5000, MAX_METRICS=500, MAX_THRESHOLDS=500;
+const fail=message=>{throw new Error(message)};
+const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const own=(x,k)=>Object.hasOwn(x,k);
+const whole=x=>Number.isSafeInteger(x)&&x>=0;
+const number=x=>Number.isFinite(x)&&x>=0;
+const clean=(value,max=200)=>String(value).replace(/[\p{Cc}\p{Cf}]/gu,' ').trim().slice(0,max);
+const required=(value,label,max=300)=>{
+ if(typeof value!=='string'||!value.trim()||value.length>max)fail('Invalid '+label+'.');
+ return value;
+};
+function json(raw){
+ if(typeof raw!=='string'||raw.length>MAX_BYTES||new TextEncoder().encode(raw).length>MAX_BYTES)fail('Use a JSON file up to 2 MiB.');
+ let val;try{val=JSON.parse(raw.replace(/^\uFEFF/,''));}catch{fail('This file is not valid JSON. Import an end-of-run report, not a log or NDJSON stream.');}
+ if(!object(val))fail('The report must be a JSON object.');
+ return val;
+}
+function playwright(raw){
+ const d=json(raw);
+ if(!Array.isArray(d.suites)||!object(d.stats)||!Array.isArray(d.errors))fail('Expected a Playwright JSON reporter file with suites, stats, and errors.');
+ const allowed=new Set(['expected','unexpected','flaky','skipped']);
+ const attempts=new Set(['passed','failed','timedOut','skipped','interrupted']);
+ const totals={pass:0,flaky:0,fail:0,skipped:0,known:0,incomplete:0};
+ const categories={expected:0,unexpected:0,flaky:0,skipped:0};
+ const tests=[];let seenSuites=0;
+ function visit(suites,parents=[],file=''){
+  if(parents.length>20)fail('Playwright suite nesting is too deep.');
+  for(const s of suites){
+   if(++seenSuites>MAX_TESTS||!object(s)||!Array.isArray(s.specs)||(s.suites!==undefined&&!Array.isArray(s.suites)))fail('Malformed or oversized Playwright suite tree.');
+   const trail=[...parents,required(s.title,'Playwright suite title',500)];
+   const fallback=typeof s.file==='string'&&s.file?s.file:file;
+   for(const spec of s.specs){
+    if(!object(spec)||!Array.isArray(spec.tests)||!spec.tests.length)fail('Malformed Playwright test specification.');
+    const title=required(spec.title,'Playwright test title',500);
+    const path=required(spec.file||fallback,'Playwright test file',700);
+    for(const t of spec.tests){
+     if(tests.length>=MAX_TESTS)fail('Use Playwright reports with at most 5,000 test instances.');
+     if(!object(t)||!allowed.has(t.status)||!['passed','failed','skipped'].includes(t.expectedStatus)||!Array.isArray(t.results)||t.results.length>100||t.results.some(x=>!object(x)||!attempts.has(x.status)||!whole(x.retry)))fail('Unexpected Playwright test status, expectation, or attempt structure.');
+     if(typeof t.projectName!=='string'||t.projectName.length>160)fail('Missing or invalid Playwright project name.');
+     const last=t.results.at(-1)?.status;
+     let status;
+     if(t.status==='skipped')status='skipped';
+     else if(!last||last==='interrupted'||last==='skipped')status='incomplete';
+     else if(t.status==='unexpected')status='fail';
+     else if(t.status==='flaky')status='flaky';
+     else if(t.expectedStatus==='failed'&&last==='failed')status='known';
+     else if(t.expectedStatus==='passed'&&last==='passed')status=t.results.length===1&&t.results[0].retry===0?'pass':'flaky';
+     else status='incomplete';
+     const key=JSON.stringify([path,...trail.slice(1),title,t.projectName]);
+     const name=clean(trail.slice(1).concat(title).join(' › '),175);
+     const label=clean((t.projectName||'default')+' · '+name+' ('+path+')',240);
+     totals[status]++;categories[t.status]++;
+     tests.push({key,label,status});
+    }
+   }
+   if(s.suites)visit(s.suites,trail,fallback);
+  }
+ }
+ visit(d.suites);
+ const consistent=Object.entries(categories).every(([k,v])=>whole(d.stats[k])&&d.stats[k]===v);
+ const version=typeof d.config?.version==='string'?clean(d.config.version,80):'not included';
+ return {totals,tests,consistent,errors:d.errors.length,version};
+}
+const selectors=[['requests','HTTP requests','http_reqs','count','count'],['p95','HTTP p95','http_req_duration','p(95)','ms'],['p99','HTTP p99','http_req_duration','p(99)','ms'],['errorRate','HTTP failure rate','http_req_failed','rate','percentage points']];
+function k6(raw){
+ const d=json(raw);
+ const thresholds=[];
+ let shape,metrics;
+ if(own(d,'version')||own(d,'results')){
+  if(d.version!=='1.0.0'||!object(d.results)||!Array.isArray(d.results.metrics)||d.results.metrics.length>MAX_METRICS)fail('Expected k6 machine-readable summary schema 1.0.0 (results.metrics).');
+  shape='machine-readable 1.0.0';
+  metrics=Object.create(null);
+  for(const m of d.results.metrics){
+   if(!object(m)||!object(m.values))fail('Invalid entry in k6 results.metrics.');
+   const name=required(m.name,'k6 metric name');
+   if(own(metrics,name))fail('Duplicate k6 metric name.');
+   metrics[name]=m.values;
+  }
+ }else{
+  if(!object(d.metrics)||Object.keys(d.metrics).length>MAX_METRICS)fail('Expected k6 end-of-test JSON containing a metrics map (maximum 500 metrics).');
+  shape='legacy metric map';
+  metrics=Object.create(null);
+  for(const [name,m] of Object.entries(d.metrics)){
+   required(name,'k6 metric name');if(!object(m))fail('Invalid k6 metric value.');
+   const nested=own(m,'values');
+   if(nested&&!object(m.values))fail('Invalid k6 nested values.');
+   metrics[name]=nested?m.values:m;
+   if(own(m,'thresholds')){
+    if(!object(m.thresholds))fail('Invalid k6 thresholds map.');
+    for(const [rule,result] of Object.entries(m.thresholds)){
+     required(rule,'k6 threshold name');
+     const ok=nested?(object(result)&&typeof result.ok==='boolean'?result.ok:null):(typeof result==='boolean'?!result:null);
+     if(ok===null)fail('Invalid k6 threshold verdict.');
+     if(thresholds.length>=MAX_THRESHOLDS)fail('Use a k6 report with at most 500 threshold results.');
+     thresholds.push({metric:clean(name),rule:clean(rule),ok});
+    }
+   }
+  }
+ }
+ const values=Object.create(null);
+ for(const [id,,metric,stat] of selectors){
+  const m=metrics[metric];if(!m){values[id]=null;continue;}
+  const val=id==='errorRate'&&own(m,'value')?m.value:m[stat];
+  if(val===undefined||val===null){values[id]=null;continue;}
+  if(!number(val)||(id==='errorRate'&&val>1)||(id==='requests'&&!whole(val)))fail('Invalid numeric value for '+metric+' '+stat+'.');
+  values[id]=val;
+ }
+ return {shape,values,thresholds};
+}
+function compareTests(base,next){
+ const byKey=list=>{
+  const keys=new Map();
+  for(const t of list){if(keys.has(t.key))keys.set(t.key,null);else keys.set(t.key,t);}
+  return keys;
+ };
+ const old=byKey(base.tests),now=byKey(next.tests);
+ const regressions=[],unstable=[],recoveries=[],removed=[],added=[];
+ let ambiguous=0,matched=0;
+ for(const key of new Set([...old.keys(),...now.keys()])){
+  const b=old.get(key),c=now.get(key);
+  if(b===null||c===null){ambiguous++;continue;}
+  if(!c){removed.push(b.label);continue;}
+  if(!b){added.push(c.label);continue;}
+  matched++;
+  if(b.status==='pass'&&c.status==='fail')regressions.push(c.label);
+  else if(b.status==='pass'&&c.status!=='pass')unstable.push(c.label+' → '+({known:'expected failure',incomplete:'incomplete'}[c.status]||c.status));
+  else if(b.status!=='pass'&&c.status==='pass')recoveries.push(c.label);
+ }
+ return {regressions,unstable,recoveries,removed,added,ambiguous,matched};
+}
+const matchingContext=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.length<=120&&b.length<=120&&!/[\p{Cc}\p{Cf}]/u.test(a+b)&&Boolean(a.trim())&&a.trim()===b.trim();
+function report({currentPlaywright:cp,baselinePlaywright:bp,currentK6:ck,baselineK6:bk,currentContext='',baselineContext='',functionalConfirmed=false,synthetic=false}={}){
+ if(!cp&&!ck)fail('Add at least one current report or load the synthetic example.');
+ const a=clean(currentContext,120),b=clean(baselineContext,120);
+ const comparisonOk=functionalConfirmed===true&&cp&&bp&&cp.consistent&&bp.consistent&&!cp.errors&&!bp.errors;
+ const functional=comparisonOk?compareTests(bp,cp):null;
+ const performanceContext=Boolean(ck&&bk&&matchingContext(currentContext,baselineContext));
+ const performanceComparable=performanceContext&&ck.values.requests>0&&bk.values.requests>0;
+ const comparison=selectors.map(([id,label,,,unit])=>{
+  const now=ck?.values[id]??null,prev=bk?.values[id]??null;
+  const canCompare=(id==='requests'?performanceContext:performanceComparable)&&now!==null&&prev!==null;
+  return {id,label,unit,now,prev,delta:canCompare?(now-prev)*(id==='errorRate'?100:1):null};
+ });
+ const violations=ck?.thresholds.filter(x=>!x.ok)??[];
+ const missing=[],concerns=[];
+ if(!cp)missing.push('No current Playwright report.');
+ else {
+  if(!cp.tests.length||cp.totals.pass+cp.totals.fail+cp.totals.flaky+cp.totals.known===0)missing.push('Current Playwright report has no completed test outcomes.');
+  if(cp.errors)missing.push(cp.errors+' Playwright run-level error(s); functional evidence may be incomplete.');
+  if(!cp.consistent)missing.push('Playwright stats do not match the reported test outcomes. Check report completeness.');
+  if(cp.totals.incomplete||cp.totals.skipped)missing.push(cp.totals.incomplete+' incomplete and '+cp.totals.skipped+' skipped Playwright test instance(s).');
+  if(cp.totals.flaky)concerns.push(cp.totals.flaky+' flaky or retry-dependent Playwright test instance(s).');
+  if(cp.totals.known)concerns.push(cp.totals.known+' expected Playwright failure(s), not clean passes.');
+ }
+ if(cp&&!bp)missing.push('No baseline Playwright report; regressions not assessed.');
+ if(cp&&bp&&!functional)missing.push('Functional comparison withheld: confirm full comparable suites and check both reports for run errors and incomplete counts.');
+ if(functional?.ambiguous)missing.push(functional.ambiguous+' ambiguous repeated test identity/identities could not be matched.');
+ if(functional?.removed.length)missing.push(functional.removed.length+' baseline test identity/identities are absent from the current report.');
+ if(!ck)missing.push('No current k6 summary.');
+ else {
+  if(!ck.thresholds.length)missing.push('Current k6 summary contains no threshold verdicts; threshold compliance is unknown.');
+  if(ck.values.requests===0||ck.values.requests===null)missing.push('Current summary has no verified positive HTTP request count.');
+  if(!bk)missing.push('No baseline k6 summary; performance change not assessed.');
+  if(bk&&!performanceContext)missing.push('Performance deltas withheld until you provide matching load and environment context labels.');
+  if(performanceContext&&!performanceComparable)missing.push('Latency and error-rate deltas withheld: a run has no verified positive HTTP request count.');
+  const absent=comparison.filter(x=>x.now===null||(bk&&x.prev===null)).map(x=>x.label);
+  if(absent.length)missing.push('Unavailable metric(s): '+absent.join(', ')+'.');
+ }
+ return {synthetic,cp,bp,ck,bk,a,b,performanceContext,functional,comparison,violations,missing,concerns,
+  headline:cp?.totals.fail||violations.length?'Failures observed in the supplied evidence':missing.length||concerns.length?'Evidence needs review':'No failures shown in the supplied evidence'};
+}
+function sample(){
+ const p=(candidate)=>{
+  const specs=[
+   ['Search calendar','expected','passed',['passed']],
+   ['Schedule respects deadline',candidate?'unexpected':'expected','passed',[candidate?'failed':'passed']],
+   ['Show overlapping appointment warning',candidate?'flaky':'expected','passed',candidate?['failed','passed']:['passed']],
+   ['Keyboard navigation','expected','passed',['passed']],
+   ['Calendar sync on offline device','skipped','skipped',[]]
+  ].map(([title,status,expectedStatus,results],i)=>({title,file:'tests/calendar.spec.ts',id:'calendar-'+i,tests:[{projectName:'chromium',projectId:'chromium',expectedStatus,status,results:results.map((status,retry)=>({status,retry,duration:250+retry*30}))}]}));
+  return {config:{version:'synthetic',projects:[{name:'chromium',retries:1}]},suites:[{title:'tests/calendar.spec.ts',file:'tests/calendar.spec.ts',specs}],errors:[],stats:{expected:candidate?2:4,unexpected:candidate?1:0,flaky:candidate?1:0,skipped:1}};
+ };
+ const k=(candidate)=>({metrics:{http_reqs:{count:1800,rate:30},http_req_duration:{'p(95)':candidate?280:200,'p(99)':candidate?450:300,thresholds:{'p(95)<250':candidate,'p(99)<500':false}},http_req_failed:{value:candidate?0.006:0.002,thresholds:{'rate<0.01':false}}},root_group:{groups:{},checks:{}}});
+ return {currentPlaywright:p(true),baselinePlaywright:p(false),currentK6:k(true),baselineK6:k(false),context:'Staging A / calendar mix / 30 RPS / 60 seconds'};
+}
+const display=(v,id)=>{
+ if(v===null||v===undefined)return 'Not available';
+ const n=id==='errorRate'?v*100:v;
+ return n.toLocaleString('en-US',{maximumFractionDigits:id==='errorRate'?4:2})+(id==='errorRate'?'%':id==='requests'?'':' ms');
+};
+const deltaDisplay=(v,id)=>{
+ if(v===null)return 'Not assessed';
+ return (v>0?'+':'')+v.toLocaleString('en-US',{maximumFractionDigits:id==='errorRate'?4:2})+(id==='errorRate'?' pp':id==='requests'?'':' ms');
+};
+const md=s=>clean(s,380).replace(/[\\`*_{}\[\]()#+.!<>|~@:\-]/g,'\\$&');
+function markdown(r){
+ const items=(xs)=>xs.length?xs.slice(0,5).map(x=>'- '+md(x)).concat(xs.length>5?['- '+(xs.length-5)+' more; see workspace.']:[]):['- None shown.'];
+ const counts=r.cp?.totals;
+ const lines=['# Release Confidence Brief','',r.synthetic?'**Synthetic example. No real release tested.**':'**Advisory only. Not release approval.**','',r.headline,'','## Playwright',counts?
+  counts.pass+' clean pass · '+counts.fail+' unexpected · '+counts.flaky+' flaky/retry-dependent · '+counts.known+' expected failure · '+counts.skipped+' skipped · '+counts.incomplete+' incomplete.':'Current report missing.'];
+ if(r.functional){
+  const f=r.functional;
+  lines.push('','Matched scope (user-confirmed): '+f.matched+' matched, '+f.added.length+' new, '+f.removed.length+' missing, '+f.ambiguous+' ambiguous.',
+   ...items(f.regressions.map(x=>'Clean pass → unexpected: '+x).concat(f.unstable.map(x=>'No longer a clean pass: '+x))));
+ }else lines.push('Functional baseline comparison not assessed.');
+ if(r.cp?.totals.fail)lines.push('','Unexpected current outcomes:',...items(r.cp.tests.filter(x=>x.status==='fail').map(x=>x.label)));
+ lines.push('','## k6','Load context: '+(r.performanceContext?md(r.a)+' (user-entered; not verified)':'not established.'),'',
+  '| Metric | Baseline | Current | Change |','| --- | ---: | ---: | ---: |',
+  ...r.comparison.map(x=>'| '+x.label+' | '+display(x.prev,x.id)+' | '+display(x.now,x.id)+' | '+deltaDisplay(x.delta,x.id)+' |'),
+  '',r.ck?.thresholds.length?'Reported threshold breaches: '+r.violations.length+' of '+r.ck.thresholds.length+'.':'Threshold verdicts unavailable; not a pass.',
+  ...items(r.violations.map(x=>x.metric+' · '+x.rule)),'','## Review and missing evidence',...items([...r.concerns,...r.missing]),'','Metric changes are descriptive, not statistical proof of a regression. Review evidence and your release policy before acting.','');
+ return lines.join('\n');
+}
+return {MAX_BYTES,playwright,k6,report,sample,display,deltaDisplay,markdown};
+});
+</script>
+<script>'use strict';
+const R=globalThis.ReleaseBrief,$=key=>document.getElementById(key);
+const names=['currentPlaywright','baselinePlaywright','currentK6','baselineK6'];
+let scores={},errors={},uploadVersion={},pending=new Set(),demo=false,current=null;
+const ele=(tag,value,cls)=>{
+ const e=document.createElement(tag);
+ if(value!==undefined)e.textContent=value;
+ if(cls)e.className=cls;
+ return e;
+};
+const panel=title=>{const s=ele('section',undefined,'panel');s.append(ele('h3',title));return s};
+function list(root,values){
+ const ul=ele('ul');values.slice(0,100).forEach(v=>ul.append(ele('li',v)));
+ if(values.length>100) ul.append(ele('li',(values.length-100)+' more in the input reports.'));
+ root.append(ul);
+}
+function download(filename,text,type){
+ const url=URL.createObjectURL(new Blob([text],{type}));
+ const a=ele('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function invalidate(){
+ current=null;$('export-brief').disabled=true;
+ $('brief-output').replaceChildren();
+ $('brief-error').textContent='';
+ $('brief-summary').textContent='Inputs changed. Build the brief to review this evidence.';
+}
+function clear(){
+ scores={};errors={};pending.clear();demo=false;
+ for(const key of names){
+  uploadVersion[key]=(uploadVersion[key]||0)+1;
+  $(key).value='';$(key+'-note').textContent='No file loaded.';
+ }
+ $('currentContext').value='';$('baselineContext').value='';$('functional-confirmed').checked=false;
+ $('brief-example-status').textContent='No reports loaded. Files stay in this tab.';
+ invalidate();$('brief-summary').textContent='Build a brief to review the supplied evidence.';
+}
+for(const key of names){
+ $(key).onchange=async e=>{
+  const file=e.currentTarget.files[0], id=(uploadVersion[key]||0)+1;
+  uploadVersion[key]=id;
+  if(demo)clear();
+  uploadVersion[key]=id;
+  demo=false;delete scores[key];delete errors[key];pending.delete(key);invalidate();
+  $('brief-example-status').textContent='Reading supplied evidence. Files stay in this tab.';
+  if(!file){$(key+'-note').textContent='No file loaded.';return;}
+  pending.add(key);$(key+'-note').textContent='Reading…';
+  try{
+   if(file.size>R.MAX_BYTES)throw Error('Use a JSON file up to 2 MiB.');
+   const parse=key.endsWith('Playwright')?R.playwright:R.k6;
+   const parsed=parse(await file.text());
+   if(uploadVersion[key]!==id)return;
+   scores[key]=parsed;$(key+'-note').textContent='Loaded '+file.name.slice(0,100);
+  }catch(err){
+   if(uploadVersion[key]!==id)return;
+   errors[key]=true;$(key+'-note').textContent='Not loaded: '+err.message;
+  }finally{
+   if(uploadVersion[key]===id){pending.delete(key);$('brief-example-status').textContent=pending.size?'Reading supplied evidence.':'Ready to build from the supplied evidence. Files stay in this tab.';}
+  }
+ };
+}
+for(const id of ['currentContext','baselineContext','functional-confirmed'])$(id).oninput=invalidate;
+$('reset-brief').onclick=clear;
+for(const button of document.querySelectorAll('[data-fixture]'))button.onclick=()=>{
+ const key=button.dataset.fixture;download('synthetic-'+key+'.json',JSON.stringify(R.sample()[key],null,2),'application/json');
+};
+$('load-brief-demo').onclick=()=>{
+ clear();const fixture=R.sample();
+ for(const key of names){
+  const parse=key.endsWith('Playwright')?R.playwright:R.k6;
+  scores[key]=parse(JSON.stringify(fixture[key]));$(key+'-note').textContent='Loaded synthetic report.';
+ }
+ $('currentContext').value=$('baselineContext').value=fixture.context;$('functional-confirmed').checked=true;
+ demo=true;$('brief-example-status').textContent='Synthetic example loaded. No real release was tested.';
+ build();
+};
+function render(r){
+ $('brief-summary').textContent=(r.synthetic?'Synthetic example · ':'')+r.headline+'. Advisory only, not release approval.';
+ const play=panel('Playwright · functional checks'),perf=panel('k6 · performance'),review=panel('Review and missing evidence');
+ if(r.cp){
+  const t=r.cp.totals;
+  play.append(ele('p',t.pass+' clean pass · '+t.fail+' unexpected · '+t.flaky+' flaky/retry-dependent · '+t.known+' expected failure · '+t.skipped+' skipped · '+t.incomplete+' incomplete.','numeric'));
+  if(t.fail){play.append(ele('h4','Unexpected current outcomes'));list(play,r.cp.tests.filter(x=>x.status==='fail').map(x=>x.label));}
+  if(t.flaky){play.append(ele('h4','Flaky or retry-dependent outcomes'));list(play,r.cp.tests.filter(x=>x.status==='flaky').map(x=>x.label));}
+  if(r.functional){
+   const f=r.functional;
+   play.append(ele('h4','Baseline comparison'),ele('p',f.matched+' matched · '+f.regressions.length+' new failures from clean passes · '+f.unstable.length+' no longer clean · '+f.recoveries.length+' recovered to clean passes · '+f.removed.length+' missing · '+f.added.length+' new · '+f.ambiguous+' ambiguous.','numeric'));
+   list(play,[...f.regressions.map(x=>'New failure: '+x),...f.unstable.map(x=>'No longer clean: '+x),...f.recoveries.map(x=>'Recovered: '+x),...f.removed.map(x=>'Missing from current: '+x),...f.added.map(x=>'New to current: '+x)]);
+  }else play.append(ele('p','Functional baseline comparison not assessed.','hint'));
+ }else play.append(ele('p','No current Playwright report.'));
+ if(r.ck){
+  perf.append(ele('p','Current file: '+r.ck.shape+'.','hint'));
+  const wrap=ele('div',undefined,'scroller'), table=ele('table'),head=ele('thead'),h=ele('tr'),body=ele('tbody');
+  table.append(ele('caption','HTTP metric changes'),head,body);
+  for(const title of ['Metric','Baseline','Current','Change']){const th=ele('th',title);th.scope='col';h.append(th);}
+  head.append(h);
+  for(const x of r.comparison){
+   const row=ele('tr'),th=ele('th',x.label);th.scope='row';
+   row.append(th,ele('td',R.display(x.prev,x.id),'numeric'),ele('td',R.display(x.now,x.id),'numeric'),ele('td',R.deltaDisplay(x.delta,x.id),'numeric'));body.append(row);
+  }
+  wrap.append(table);perf.append(wrap);
+  perf.append(ele('p','Changes are descriptive, not statistical proof of a regression.','hint'));
+  if(r.ck.thresholds.length){
+   perf.append(ele('h4','Reported threshold verdicts'),ele('p',r.violations.length+' breached of '+r.ck.thresholds.length+' reported.'));
+   list(perf,r.ck.thresholds.slice().sort((a,b)=>Number(a.ok)-Number(b.ok)).map(x=>(x.ok?'Met: ':'Breached: ')+x.metric+' · '+x.rule));
+  }else perf.append(ele('p','No threshold verdicts in the current file; threshold compliance is unknown.','warn'));
+ }else perf.append(ele('p','No current k6 summary.'));
+ if(r.concerns.length){review.append(ele('h4','Review'));list(review,r.concerns);}
+ if(r.missing.length){review.append(ele('h4','Missing or withheld'));list(review,r.missing);}
+ if(!r.concerns.length&&!r.missing.length)review.append(ele('p','No evidence gaps flagged by the importer. This does not validate the release policy or test coverage.'));
+ $('brief-output').replaceChildren(play,perf,review);
+}
+function build(){
+ invalidate();
+ try{
+  if(pending.size)throw Error('Wait for the reports to finish loading.');
+  if(Object.keys(errors).length)throw Error('One or more files did not load. Replace them or clear the inputs.');
+  const result=R.report({...scores,currentContext:$('currentContext').value,baselineContext:$('baselineContext').value,functionalConfirmed:$('functional-confirmed').checked,synthetic:demo});
+  render(result);current=result;$('export-brief').disabled=false;
+ }catch(err){$('brief-error').textContent=err.message;}
+}
+$('build-brief').onclick=build;
+$('export-brief').onclick=()=>{if(current)download('release-confidence-brief.md',R.markdown(current),'text/markdown;charset=utf-8');};
+</script>
+</body>
+</html>

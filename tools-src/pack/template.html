@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Eval Pack Builder · Hyper-Agile</title>
+<style>/*STYLE*/
+.pack-form label{display:block;margin:.5rem 0}.pack-form input:not([type=checkbox]),.pack-form select,.pack-form textarea{display:block;width:100%;max-width:100%}.pack-form fieldset{margin:.8rem 0;min-width:0}.pack-form #pack-checks label{display:flex;gap:.5rem;align-items:center}.pack-wide{margin-top:1rem}.pack-wide th:first-child{min-width:12rem}.pack-wide td:last-child{min-width:10rem}.pack-status{min-height:1.5em}.pack-note{margin-top:.8rem}.pack-files{margin-top:1rem}.pack-files label{display:block;margin-top:.8rem}.pack-case-data{overflow-wrap:anywhere;white-space:pre-wrap;max-width:30rem;font-size:.84rem}.pack-case-note{margin-top:.4rem}.pack-wide summary{cursor:pointer}.pack-mode[hidden]{display:none!important}.pack-score-list{list-style:none;display:flex;gap:.75rem;padding:0;flex-wrap:wrap}.pack-score-list li{white-space:nowrap}
+</style>
+</head><body><main>
+<p class="kicker">Hyper-Agile · Engineering Workbench · Preview</p>
+<h1>Eval Pack Builder</h1>
+<p class="lede">Turn a requirement into labeled cases. Check that your evaluator accepts valid outputs and rejects the exact failures you intended to catch.</p>
+<div class="grid">
+<section class="panel pack-form" aria-labelledby="author-title">
+<h2 id="author-title">1. Describe the requirement</h2>
+<label>Requirement type<select id="kind"><option value="calendar">Calendar deadline</option><option value="grounded">Grounded answer</option></select></label>
+<label>Requirement title<input id="pack-title" maxlength="90"></label>
+<div id="calendar-fields" class="pack-mode">
+<label>Duration (minutes)<input id="pack-duration" type="number" min="5" max="240" step="1"></label>
+<label>Latest finish (24-hour)<input id="pack-deadline" maxlength="5"></label>
+<p class="hint">Cases use 09:00 as the opening bound. No external calendars or accounts.</p>
+</div>
+<div id="grounded-fields" class="pack-mode" hidden>
+<label>Question<input id="pack-question" maxlength="240"></label>
+<label>Source ID<input id="pack-source" maxlength="40"></label>
+<label>Reference excerpt<input id="pack-excerpt" maxlength="400"></label>
+<label>Expected exact answer<input id="pack-answer" maxlength="100"></label>
+<label>Wrong answer control<input id="pack-wrong" maxlength="100"></label>
+<p class="hint">This exercise checks structured answer text, source IDs, and abstention. It does not judge paraphrases or call a model.</p>
+</div>
+<fieldset><legend>Checks in the built-in evaluator</legend><div id="pack-checks"></div></fieldset>
+<div class="actions"><button type="button" id="pack-run" class="primary">Run the pack</button><button type="button" id="pack-complete">Enable all checks</button></div>
+<p id="pack-message" class="hint pack-status" role="status"></p>
+</section>
+<section class="panel" aria-labelledby="guide-title">
+<h2 id="guide-title">2. Challenge the checks</h2>
+<p id="pack-guide">Compare the two one-minute-late slots below. The overlap check catches only the case with a busy block. Enable the deadline check and verify that the isolated case is caught while the on-time slot is still accepted.</p>
+<p class="hint pack-note">A passing row means the evaluator agreed with the case label. It does not mean a live app or model was tested.</p>
+<div id="pack-score" class="score" role="status"></div>
+<div class="actions"><button type="button" id="pack-export" disabled>Download eval pack</button><button type="button" id="decisions-export" disabled>Download built-in decisions</button><button type="button" id="report-export" disabled>Download comparison report</button></div>
+<div class="pack-files">
+<label>Reopen an eval pack<input id="pack-import" type="file" accept=".json,application/json"></label>
+<label>Compare external guard decisions<input id="decisions-import" type="file" accept=".json,application/json" disabled aria-describedby="decision-hint"></label>
+<p class="hint" id="decision-hint">64 KiB per file. Download built-in decisions for the artifact format. The requirement and pack version must match; unknown or duplicate case IDs are rejected; missing decisions are reported.</p>
+</div>
+</section>
+</div>
+<section class="panel pack-wide" aria-labelledby="rows-title"><h2 id="rows-title">3. Inspect the labeled cases</h2><div id="pack-rows" class="scroller" tabindex="0" aria-label="Eval case results"></div></section>
+</main><script>/*ENGINE*/</script><script>/*UI*/</script></body></html>

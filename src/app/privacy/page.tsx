@@ -38,7 +38,7 @@ export default function PrivacyPage() {
               set of static pages.
             </p>
             <p className="mt-3 leading-relaxed">
-              Pages load the Google tag (gtag.js) for Google Ads. It lets us
+              Some pages load the Google tag (gtag.js) for Google Ads. It lets us
               measure how visitors who arrive from our ads use the site.
               Google may set cookies or use similar identifiers in your
               browser and receive information such as the pages you visit,
@@ -54,6 +54,10 @@ export default function PrivacyPage() {
                 Google ad settings
               </a>{" "}
               or block cookies in your browser settings.
+            </p>
+            <p className="mt-3 leading-relaxed">
+              Labs and Trust Tools do not load the Google tag. These tools process
+              imported files in the browser and do not upload their contents.
             </p>
             <p className="mt-3 leading-relaxed">
               The Google tag is not loaded for visitors in the European

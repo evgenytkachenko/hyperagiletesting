@@ -44,7 +44,7 @@ try{
   assert.match(await val("#summary"),/inconclusive[\s\S]+INCONCLUSIVE/);
   assert.ok(await w.locator("body").evaluate(e=>e.scrollWidth<=e.clientWidth+1));
   if(process.env.TOOL_SHOTS){await mkdir(process.env.TOOL_SHOTS,{recursive:true});await page.screenshot({path:`${process.env.TOOL_SHOTS}/workbench-${width}.png`});}
-  interacted=false;await page.goto(base+"/tools");const t=page.frameLocator("iframe");
+  interacted=false;await page.goto(base+"/tools/toolkit");const t=page.frameLocator("iframe");
   await t.locator("#heading").waitFor();
   assert.equal(await t.getByRole("navigation",{name:"Toolkit utilities"}).getByRole("button").count(),6);
   interacted=true;

@@ -49,3 +49,9 @@ Scenario Studio extension: 29 total tools tests and 15 Labs tests passed. Static
 Open **Can a perfect mutation score hide a missing check?** in Scenario Studio. The same suite catches 5/6 defects in Calendar A and 6/6 in Calendar B, even though neither has a deadline check. The only fixture difference is a 15:00–15:30 busy block in B. The results show that overlap, not the deadline, caught 14:16–15:01 there. Add the deadline check to both calendars. The late slot is now caught on both and 14:15–15:00 remains accepted. The tally is scoped to these inserted defects, not to overall requirement coverage. This dedicated exercise is separate from the authoring form and does not change the existing single-scenario replay format.
 
 Verified: 31 Trust Tools and 15 Labs tests, static export and SEO check, and keyboard operation of the paired exercise in desktop Chromium at 1280 px and 390 px.
+
+## Four-tool portal preview
+
+The preview home at `/tools` now connects the Eval Pack Builder, Judge Calibration Lab, AI Eval Regression Workbench, and Release Confidence Brief. It retains the earlier Scenario Studio, Trust Engineering Workbench, and Trust Toolkit. The four additions accept bounded, local inputs and produce portable artifacts. Synthetic demos are labeled, inconclusive and incompatible evidence stays separate, and no tool approves a release. The regression and pack CLIs reuse the browser engines. See [Trust Tools guide](docs/trust-tools.md).
+
+The build remains on the isolated preview branch, with no public navigation change, public indexing, or deploy. The preview routes explicitly bypass the root Google Ads script; the browser checks observed no external traffic. The Release Confidence Brief was checked with a real Playwright reporter artifact and schema-based k6 fixtures. A live k6 run, Safari/iOS, and manual assistive-technology reviews were not part of this validation.

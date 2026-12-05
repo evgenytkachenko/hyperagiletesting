@@ -11,7 +11,7 @@ export const siteConfig = {
   domain: "https://hyperagiletesting.com",
   description:
     "Explore Evgeny Tkachenko’s work on Quality Engineering leadership and software delivery transformation, the Hyper-Agile Testing book, and release confidence in AI-accelerated development.",
-  /** Google Ads tag (gtag.js), loaded on every page from the root layout. */
+  /** Google Ads tag (gtag.js); the root loader excludes local-analysis routes and blocked regions. */
   googleTagId: "AW-18364813337",
 } as const;
 

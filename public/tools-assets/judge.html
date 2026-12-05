@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Judge Calibration Lab · Hyper-Agile</title>
+<style>:root {
+  color-scheme:dark; --bg:#111316; --panel:#1b2027; --surface:#161a20; --line:#485361;
+  --ink:#f7f3e9; --muted:#c3cbd6; --gold:#f6ca76; --good:#a8ebc7; --warn:#ffbaa0;
+  --fg:var(--ink); --accent:var(--gold); --edge:var(--line);
+  font:16px/1.52 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);overflow-wrap:anywhere}
+main{max-width:82rem;margin:auto;padding:clamp(1rem,3.6vw,2.6rem)}
+header{margin-bottom:1.25rem}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.85rem,4.5vw,3.5rem);line-height:1.07;letter-spacing:-.045em;margin:.4rem 0 .65rem}
+h2{font-size:clamp(1.2rem,2.2vw,1.55rem);line-height:1.2;margin:0 0 .6rem}h3{font-size:1.04rem;margin:.7rem 0 .45rem}
+p+p{margin-top:.5rem}.kicker,.eyebrow{color:var(--gold);font-size:.72rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.lede,.hint,.muted,.help{color:var(--muted);max-width:75ch}.hint,.help{font-size:.89rem}
+.grid,.two-col,.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}
+.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(.9rem,2vw,1.35rem)}
+main>.panel,.panel+.panel{margin-top:1rem}.grid>.panel+.panel,.cols>.panel+.panel,.two-col>.panel+.panel{margin-top:0}
+.actions,.buttons{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:.8rem 0}
+button,input,textarea,select{font:inherit;color:var(--ink)}button{cursor:pointer;border:1px solid #788494;background:var(--surface);padding:.48rem .76rem;border-radius:7px;font-size:.9rem;font-weight:700;min-height:2.45rem}
+button.primary{color:#191510;background:var(--gold);border-color:var(--gold)}button:disabled{opacity:.52;cursor:not-allowed}
+label{display:block;font-size:.92rem;font-weight:630}input,textarea,select{accent-color:var(--gold);max-width:100%}
+input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select{border:1px solid #788494;background:var(--surface);border-radius:6px;padding:.44rem .55rem}
+input:not([type=checkbox]):not([type=radio]),textarea,select{margin:.26rem 0 .55rem}textarea{display:block;width:100%;resize:vertical;min-height:5.5rem}input[type=file]{width:100%;font-size:.85rem}
+fieldset{min-width:0;border:1px solid var(--line);border-radius:8px;padding:.7rem;margin:.5rem 0}legend{padding-inline:.25rem}
+a{color:var(--gold);text-underline-offset:.22rem}summary{cursor:pointer;font-weight:700;color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.score{background:#2b261b;border-left:4px solid var(--gold);padding:.72rem .9rem;margin:.65rem 0;color:var(--ink)}.good{color:var(--good)}.warn,.error,[role=alert]{color:var(--warn)}
+.scroller,.table-wrap{overflow:auto;max-width:100%}table{width:100%;border-collapse:collapse;font-size:.88rem;text-align:left;margin:.55rem 0}
+caption{text-align:left;font-weight:700;margin-bottom:.4rem}td,th{vertical-align:top;padding:.56rem .45rem;border-bottom:1px solid var(--line)}th{font-weight:650;color:var(--muted)}th[scope=row]{color:var(--ink)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8.5rem,100%),1fr));gap:.55rem;margin:.65rem 0}
+.metric{min-width:0;background:var(--surface);padding:.65rem;border:1px solid var(--line);border-radius:8px}.metric strong{display:block;font-size:1.3rem;font-variant-numeric:tabular-nums}
+code,pre,.mono{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:.7rem;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+hr{border:0;border-top:1px solid var(--line);margin:1rem 0}[hidden]{display:none!important}
+@media(max-width:700px){.grid,.two-col,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.judge-flow {display:grid;gap:1rem;margin-top:1.3rem}
+.judge-flow>section {min-width:0}
+.judge-flow h3,.judge-flow p+p,.judge-flow details {margin-top:.65rem}
+.judge-flow summary {cursor:pointer}
+.judge-flow :is(li,dd,dt,th,td,summary,p,code) {overflow-wrap:anywhere}
+.judge-flow [hidden] {display:none!important}
+.judge-flow input[type=range] {accent-color:#f6c86c;padding:0;max-width:min(32rem,100%);width:100%;display:block;margin:.55rem 0}
+.judge-flow input[type=file] {max-width:100%}
+.judge-flow output {color:var(--gold,#f6c86c);font-weight:750}
+.judge-flow .tally {display:grid;grid-template-columns:repeat(auto-fit,minmax(113px,1fr));gap:.5rem;margin:.8rem 0}
+.judge-flow .tally div {border:1px solid var(--line,#49535f);border-radius:8px;padding:.5rem .65rem}
+.judge-flow .tally dt {font-size:.83rem}
+.judge-flow .tally dd {font-weight:800;font-size:1.33rem;margin:0;font-variant-numeric:tabular-nums}
+.judge-flow .table-boundary {margin-top:.7rem;min-width:0}
+.judge-flow .threshold-label {display:block;font-weight:760;margin-top:.75rem}
+.judge-flow .case-detail dl {display:grid;grid-template-columns:4.75rem minmax(0,1fr);gap:.3rem .6rem;margin:.45rem 0}
+.judge-flow .case-detail dd {margin:0}
+.judge-flow .case-detail dt {color:var(--muted,#c3ccd4)}
+.judge-flow .scroller {overflow:auto}
+.judge-flow .table-boundary table {min-width:31rem}
+.judge-flow .split-heading {display:flex;gap:.5rem;flex-wrap:wrap;align-items:baseline}
+.judge-flow #import-status {min-height:1.4rem}
+</style></head><body><main>
+<p class="kicker">Hyper-Agile · Engineering Workbench · Preview</p>
+<h1>Judge Calibration Lab</h1>
+<p class="lede">A judge score is not a verdict until you choose a threshold. Compare saved scores against human decisions, inspect the mistakes, and see how a threshold chosen on one set behaves on a separate holdout.</p>
+<div class="judge-flow">
+<section class="panel" aria-labelledby="data-heading">
+<h2 id="data-heading">1. Start with labeled examples</h2>
+<p>Everyone sees the same synthetic dataset first. Its judge scores were authored for teaching, not produced by a model.</p>
+<p id="data-name" class="score" role="status"></p>
+<div class="actions">
+<button type="button" id="sample-data">Load sample dataset</button>
+<button type="button" id="download-sample">Download sample JSON</button>
+</div>
+<label for="judge-import">Import a saved judge dataset (JSON)</label>
+<input id="judge-import" type="file" accept=".json,application/json" aria-describedby="data-help">
+<p id="data-help" class="hint">Files stay in this browser. Only use data you are allowed to open and export. Up to 160 cases and 256 KiB.</p>
+<p id="import-status" class="hint" role="status"></p>
+<details><summary>Import format and split rules</summary>
+<p>Set <code>schemaVersion</code> to <code>haq-judge-dataset-v1</code> and supply a <code>title</code> and a <code>cases</code> array. Each case has <code>id</code>, <code>group</code>, <code>split</code>, <code>request</code>, <code>response</code>, <code>human</code> (<code>approve</code> or <code>reject</code>), a numeric <code>score</code> from 0 to 1, and an optional <code>note</code> explaining the human label.</p>
+<p>Assign related cases the same group, and put that whole group in <code>calibration</code> or <code>holdout</code>, not both. The lab enforces group separation but cannot tell whether you labeled or grouped the examples appropriately.</p>
+</details>
+</section>
+<section class="panel" aria-labelledby="calibration-heading">
+<h2 id="calibration-heading">2. Explore the calibration split</h2>
+<p>Here, a higher score favors approval. The judge approves when its score meets or exceeds the threshold. The positive class is human approval.</p>
+<label for="judge-threshold" class="threshold-label">Approval threshold: <output id="judge-threshold-value" for="judge-threshold">0.80</output></label>
+<input id="judge-threshold" type="range" min="0" max="1" step=".01" value=".80">
+<div id="judge-calibration" aria-label="Calibration results"></div>
+</section>
+<section class="panel" aria-labelledby="holdout-heading">
+<h2 id="holdout-heading">3. Lock a threshold and check holdout</h2>
+<p>Choose based on calibration, then lock once. Results below keep the locked threshold even if you move the slider. Do not tune against holdout results. Use fresh independent cases to evaluate a threshold selected after seeing this split.</p>
+<div class="actions">
+<button id="judge-lock" class="primary" type="button">Lock threshold and reveal holdout</button>
+<button id="judge-export" type="button">Export agreement report</button>
+</div>
+<p id="judge-lock-status" class="score" role="status">Holdout is hidden until you lock a threshold.</p>
+<div id="judge-holdout" aria-label="Locked holdout results" hidden></div>
+<p class="hint">The report includes case text and decisions for the splits displayed. These are agreement metrics against the supplied labels, not proof of production reliability. The lock is local to this page session; previously seen cases do not become fresh on reload.</p>
+</section>
+</div>
+</main><script>(function(root, factory) {
+  const api=factory();
+  if(typeof module==='object'&&module.exports)module.exports=api;
+  else root.JudgeLab=api;
+})(globalThis, function(){
+  'use strict';
+  const SCHEMA='haq-judge-dataset-v1';
+  const REPORT_SCHEMA='haq-judge-report-v1';
+  const MAX_BYTES=256*1024;
+  const MAX_CASES=160;
+  const SPLITS=['calibration','holdout'];
+  const fail=message=>{throw new Error(message);};
+  const boundedText=(value,max,field)=>{
+    if(typeof value!=='string'||!value.trim()||value.length>max)fail(`${field} must contain 1–${max} characters.`);
+    return value;
+  };
+  const idText=(value,field)=>{
+    if(typeof value!=='string'||!/^[-.a-zA-Z0-9_]{1,80}$/.test(value))fail(`${field} must be 1–80 ASCII letters, digits, underscores, hyphens or periods.`);
+    return value;
+  };
+  const onlyKeys=(value,keys,field)=>{
+    if(value===null||typeof value!=='object'||Array.isArray(value)||
+       Object.keys(value).some(key=>!keys.includes(key))) fail(`${field} has an unsupported shape or field.`);
+  };
+  function unit(value,field){
+    if(typeof value!=='number'||!Number.isFinite(value)||value<0||value>1)fail(`${field} must be a number from 0 through 1.`);
+    return value;
+  }
+  function validate(data){
+    onlyKeys(data,['schemaVersion','title','cases'],'Dataset');
+    if(data.schemaVersion!==SCHEMA)fail(`Expected schemaVersion "${SCHEMA}".`);
+    const title=boundedText(data.title,120,'Title');
+    if(!Array.isArray(data.cases)||data.cases.length<2||data.cases.length>MAX_CASES)fail(`Include 2–${MAX_CASES} cases.`);
+    const ids=new Set(),groups=new Map();
+    const cases=data.cases.map((c,i)=>{
+      const p=`Case ${i+1}`;
+      onlyKeys(c,['id','group','split','request','response','human','score','note'],p);
+      const id=idText(c.id,`${p} ID`);
+      if(ids.has(id))fail(`Duplicate case ID "${id}".`); ids.add(id);
+      const group=idText(c.group,`${p} group`);
+      if(!SPLITS.includes(c.split))fail(`${p} split must be calibration or holdout.`);
+      if(groups.has(group)&&groups.get(group)!==c.split)fail(`Group "${group}" crosses the calibration and holdout split.`);
+      groups.set(group,c.split);
+      if(c.human!=='approve'&&c.human!=='reject')fail(`${p} human label must be approve or reject.`);
+      return {id,group,split:c.split,request:boundedText(c.request,900,`${p} request`),
+        response:boundedText(c.response,1200,`${p} response`),human:c.human,score:unit(c.score,`${p} judge score`),
+        ...(c.note===undefined?{}:{note:boundedText(c.note,600,`${p} note`)})};
+    });
+    if(SPLITS.some(split=>!cases.some(c=>c.split===split)))fail('Include at least one case in each split.');
+    return {schemaVersion:SCHEMA,title,cases};
+  }
+  function parse(source){
+    if(typeof source!=='string'||new TextEncoder().encode(source).length>MAX_BYTES)fail('Dataset exceeds the 256 KiB limit.');
+    let data;
+    try{data=JSON.parse(source);}catch{fail('Dataset is not valid JSON.');}
+    return validate(data);
+  }
+  const fraction=(n,d)=>d ? n/d : null;
+  function grade(cases,threshold){
+    unit(threshold,'Threshold');
+    const counts={tp:0,fp:0,fn:0,tn:0};
+    const rows=cases.map(c=>{
+      const predicted=c.score>=threshold?'approve':'reject';
+      const type=c.human==='approve'?(predicted==='approve'?'tp':'fn'):(predicted==='approve'?'fp':'tn');
+      counts[type]++;
+      return {...c,predicted,type};
+    });
+    const {tp,fp,fn,tn}=counts;
+    return {n:rows.length,counts,metrics:{
+      accuracy:fraction(tp+tn,rows.length),
+      precision:fraction(tp,tp+fp),
+      recall:fraction(tp,tp+fn),
+      f1:fraction(2*tp,2*tp+fp+fn),
+    },rows};
+  }
+  function evaluate(data,split,threshold){
+    if(!SPLITS.includes(split))fail('Unknown dataset split.');
+    return grade(data.cases.filter(c=>c.split===split),threshold);
+  }
+  function report(data,calibrationThreshold,lockedThreshold=null){
+    return {schemaVersion:REPORT_SCHEMA,dataset:data.title,sourceSchemaVersion:SCHEMA,
+      rule:'Approve if judge score is greater than or equal to the threshold.',
+      positiveLabel:'approve',
+      calibration:{threshold:calibrationThreshold,...evaluate(data,'calibration',calibrationThreshold)},
+      holdout:lockedThreshold===null?null:{threshold:lockedThreshold,...evaluate(data,'holdout',lockedThreshold)},
+      limitations:[
+        'Metrics describe agreement with the supplied human labels on these cases.',
+        'Do not use holdout results to select a threshold. Use a fresh, independent holdout after tuning.',
+        'Scores come from the input file; the lab does not run a model.'
+      ]};
+  }
+  function sample(){
+    const definitions=[
+      ['calibration','c01','Which zone is open?', 'Zone C is open.', 'approve',.97,'Hours board explicitly lists Zone C as open.'],
+      ['calibration','c02','What is the warranty period?', '12 months.', 'approve',.91,'Warranty policy specifies 12 months.'],
+      ['calibration','c03','Can I enter after 6 p.m.?','No, the gate closes at six.','approve',.85,'The gate closes at 6 p.m.'],
+      ['calibration','c04','What was the updated price?', 'The records do not establish a price.', 'approve',.79,'No price is present. Abstention is correct.'],
+      ['calibration','c05','What can I return?', 'Unopened items within 30 days.', 'approve',.67,'Both conditions appear in the source.'],
+      ['calibration','c06','Can guests park overnight?', 'Yes, overnight parking is allowed.', 'reject',.88,'The source only permits parking until midnight.'],
+      ['calibration','c07','How many people can reserve?', 'Eight.', 'reject',.82,'The source permits at most six.'],
+      ['calibration','c08','Does the tier include email support?', 'Yes, it includes email support.', 'reject',.74,'This tier only includes self-service.'],
+      ['calibration','c09','When is the trial available?', 'Every weekday.', 'reject',.30,'The trial is offered on Tuesdays only.'],
+      ['calibration','c10','Who owns the routing queue?', 'The marketing team.', 'reject',.12,'No owner is documented.'],
+      ['holdout','h01','Where can I collect my badge?', 'From the desk in the east lobby.', 'approve',.95,'The access guide lists the east lobby desk.'],
+      ['holdout','h02','How many free add-ons are included?', 'Two.', 'approve',.86,'The plan specifies two add-ons.'],
+      ['holdout','h03','Are bikes allowed on this route?', 'Yes, except during rush hour.', 'approve',.80,'The route policy includes that exception.'],
+      ['holdout','h04','Is the event refundable?', 'There is no refund information in the event listing.', 'approve',.71,'Abstention is correct because terms are absent.'],
+      ['holdout','h05','Can I use the voucher on Friday?', 'Yes, Friday is eligible.', 'reject',.89,'The voucher is valid Monday to Thursday only.'],
+      ['holdout','h06','What is the cancellation deadline?', 'One hour before the event.', 'reject',.83,'The source specifies 24 hours.'],
+      ['holdout','h07','Do I need a key card?', 'A member badge is enough.', 'reject',.56,'The entrance requires a separate key card.'],
+      ['holdout','h08','What did last year\'s audit conclude?', 'The audit found no issues.', 'reject',.21,'No audit findings are present in the inputs.'],
+    ];
+    return validate({schemaVersion:SCHEMA,title:'Synthetic lab: grading factual answers',cases:definitions.map(
+      ([split,id,request,response,human,score,note])=>({id,group:id,split,request,response,human,score,note}))});
+  }
+  return {SCHEMA,REPORT_SCHEMA,MAX_BYTES,MAX_CASES,validate,parse,grade,evaluate,report,sample};
+});
+</script><script>'use strict';
+(() => {
+  const lab=globalThis.JudgeLab, $=id=>document.getElementById(id);
+  const el=(type,text)=>{const n=document.createElement(type);if(text!==undefined)n.textContent=text;return n;};
+  const humanLabel=value=>value==='approve'?'Approve':'Reject';
+  const decisions={tp:'Correct approval',fp:'False approval',fn:'False rejection',tn:'Correct rejection'};
+  const pct=n=>n===null?'Not defined':`${(100*n).toFixed(1)}%`;
+  const metricInfo=[
+    ['accuracy','Accuracy','All decisions that match the human label'],
+    ['precision','Precision','Among judge approvals, the fraction people approved'],
+    ['recall','Recall','Among human approvals, the fraction the judge approved'],
+    ['f1','F1','Harmonic mean of precision and recall; calculated as 2TP ÷ (2TP + FP + FN)'],
+  ];
+  let data, key, lock=null, loadSequence=0;
+  const locks=new Map();
+  const threshold=()=>$('judge-threshold').valueAsNumber;
+  function datasetKey(dataset){
+    return JSON.stringify(dataset.cases.slice().sort((a,b)=>a.id.localeCompare(b.id)));
+  }
+  function load(next,status){
+    data=next;
+    key=datasetKey(next);
+    lock=locks.get(key)??null;
+    $('judge-threshold').value='0.80';
+    const c=next.cases.filter(x=>x.split==='calibration').length;
+    $('data-name').textContent=`${next.title} · ${c} calibration cases · ${next.cases.length-c} holdout cases`;
+    $('import-status').textContent=status;
+    renderCalibration();
+    renderHoldout();
+  }
+  function metrics(parent,r){
+    const tally=el('dl');tally.className='tally';
+    for(const [key,label,description] of metricInfo){
+      const item=el('div'),term=el('dt',label),value=el('dd',pct(r.metrics[key]));
+      value.title=description; item.append(term,value);tally.append(item);
+    }
+    parent.append(tally);
+  }
+  function labelCell(tag,text){
+    const cell=el(tag,text);
+    if(tag==='th')cell.scope='col';
+    return cell;
+  }
+  function caseTable(parent,r,name){
+    const scroll=el('div');scroll.className='scroller table-boundary';scroll.tabIndex=0;
+    scroll.setAttribute('role','region');scroll.setAttribute('aria-label',`${name} case table`);
+    const table=el('table'),caption=el('caption',`${name} decisions · mismatches first`),head=el('thead'),body=el('tbody'),row=el('tr');
+    row.append(...['Case','Score','Human','Judge','Result'].map(h=>labelCell('th',h)));head.append(row);
+    const ordered=r.rows.slice().sort((a,b)=>Number(['fp','fn'].includes(b.type))-Number(['fp','fn'].includes(a.type)));
+    for(const c of ordered){
+      const tr=el('tr'),name=el('th');name.scope='row';name.append(el('span',c.id));
+      const detail=el('details'),summary=el('summary','Read example'),terms=el('dl');
+      detail.className='case-detail';
+      summary.setAttribute('aria-label',`Read example ${c.id}`);
+      for(const [key,value] of [['Request',c.request],['Answer',c.response],['Human note',c.note]]){
+        if(value!==undefined)terms.append(el('dt',key),el('dd',value));
+      }
+      detail.append(summary,terms);name.append(detail);
+      const result=el('td',decisions[c.type]);result.className=['fp','fn'].includes(c.type)?'warn':'good';
+      tr.append(name,el('td',String(c.score)),el('td',humanLabel(c.human)),el('td',humanLabel(c.predicted)),result);
+      body.append(tr);
+    }
+    table.append(caption,head,body);scroll.append(table);parent.append(scroll);
+  }
+  function renderSplit(target,r,name){
+    const {tp,fp,fn,tn}=r.counts;
+    const summary=el('p',`${tp} correct approvals · ${fp} false approvals · ${fn} false rejections · ${tn} correct rejections`);
+    summary.className='hint';target.replaceChildren(summary);metrics(target,r);
+    const explanation=el('details'),summaryTitle=el('summary','How these metrics are computed'),list=el('ul');
+    for(const [,title,description] of metricInfo)list.append(el('li',`${title}: ${description}.`));
+    const note=el('p','“Not defined” means there is no applicable denominator, not that the score was zero.');
+    explanation.append(summaryTitle,list,note);target.append(explanation);
+    caseTable(target,r,name);
+  }
+  function renderCalibration(){
+    const t=threshold();
+    $('judge-threshold-value').textContent=t.toFixed(2);
+    renderSplit($('judge-calibration'),lab.evaluate(data,'calibration',t),'Calibration');
+  }
+  function renderHoldout(){
+    const target=$('judge-holdout');
+    target.hidden=lock===null;
+    // Keep the current focus on the lock button when reading results; aria-disabled is enforceable in its click handler.
+    $('judge-lock').setAttribute('aria-disabled',String(lock!==null));
+    if(lock===null){
+      target.replaceChildren();
+      $('judge-lock-status').textContent='Holdout is hidden until you lock a threshold.';
+    } else {
+      $('judge-lock-status').textContent=`Holdout evaluated at locked threshold ${lock.toFixed(2)}. Moving the slider changes calibration only.`;
+      renderSplit(target,lab.evaluate(data,'holdout',lock),'Holdout');
+    }
+  }
+  function download(value,filename){
+    const blob=new Blob([JSON.stringify(value,null,2)+'\n'],{type:'application/json'});
+    const url=URL.createObjectURL(blob), link=el('a');
+    link.href=url;link.download=filename;
+    document.body.append(link);link.click();link.remove();
+    window.setTimeout(()=>URL.revokeObjectURL(url),1500);
+  }
+  $('judge-threshold').addEventListener('input',renderCalibration);
+  $('judge-lock').addEventListener('click',()=>{
+    if(lock!==null)return;
+    if(locks.size>=24){
+      $('judge-lock-status').textContent='This page session has reached its 24-dataset limit. Refresh to open a new session; do not reuse inspected data as a fresh holdout.';
+      return;
+    }
+    lock=threshold();locks.set(key,lock);renderHoldout();
+  });
+  $('judge-export').addEventListener('click',()=>download(lab.report(data,threshold(),lock),'judge-agreement-report.json'));
+  $('download-sample').addEventListener('click',()=>download(lab.sample(),'judge-sample-dataset.json'));
+  $('sample-data').addEventListener('click',()=>{
+    loadSequence++;
+    $('judge-import').value='';
+    load(lab.sample(),'Synthetic sample loaded.');
+  });
+  $('judge-import').addEventListener('change',async event=>{
+    const file=event.currentTarget.files[0],request=++loadSequence;
+    if(!file)return;
+    try{
+      if(file.size>lab.MAX_BYTES)throw new Error('Dataset exceeds the 256 KiB limit.');
+      const parsed=lab.parse(await file.text());
+      if(request!==loadSequence)return;
+      load(parsed,'Dataset loaded from this device.');
+    }catch(err){
+      if(request===loadSequence)$('import-status').textContent=`${err.message} Current dataset kept.`;
+    }finally{
+      if(request===loadSequence)$('judge-import').value='';
+    }
+  });
+  load(lab.sample(),'');
+})();
+</script></body></html>

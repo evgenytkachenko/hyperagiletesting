@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Release Confidence Brief · Hyper-Agile</title>
+<style>
+/*STYLE*/
+.brief{max-width:78rem;margin:auto;padding:clamp(1rem,4vw,3rem)}.brief .brief-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.brief fieldset{min-width:0;margin:.6rem 0;display:grid;gap:.55rem}.brief label{display:block}.brief label span{display:block}.brief input[type=file],.brief input[type=text]{display:block;width:100%;max-width:100%;min-width:0;margin:.25rem 0}.brief .file-note{display:block;min-height:1.4em;overflow-wrap:anywhere}.brief .score{margin-top:1.25rem}.brief .flow{display:grid;gap:1rem;margin-top:1rem}.brief h3{margin-top:.8rem}.brief ul{margin:.35rem 0 .65rem;padding-left:1.25rem}.brief .scroller{overflow:auto}.brief caption{text-align:left;font-weight:bold;margin:.5rem 0}.brief summary{cursor:pointer;margin:.75rem 0}.brief .command{white-space:pre-wrap;overflow-wrap:anywhere;margin:.3rem 0}.brief .brief-message{margin-top:.45rem}.brief .brief-message:empty{display:none}.brief .numeric{font-variant-numeric:tabular-nums}.brief .nowrap{white-space:nowrap}@media(max-width:650px){.brief .brief-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="brief">
+<header>
+<p class="kicker">Hyper-Agile tools · Evidence review</p>
+<h1>Release Confidence Brief</h1>
+<p class="lede">Read Playwright outcomes and k6 evidence together. Separate what failed, what changed, and what wasn’t measured before you write the release note.</p>
+</header>
+<div class="actions">
+<button type="button" id="load-brief-demo">Load synthetic example</button>
+<button type="button" id="reset-brief">Clear inputs</button>
+</div>
+<p id="brief-example-status" class="hint" role="status">No reports loaded. Files stay in this tab.</p>
+<section aria-labelledby="brief-inputs">
+<h2 id="brief-inputs">1. Add run evidence</h2>
+<div class="brief-grid">
+<fieldset class="panel"><legend>Current run</legend>
+<label>Current Playwright report <input type="file" id="currentPlaywright" accept=".json,application/json" aria-describedby="currentPlaywright-note"></label><span id="currentPlaywright-note" class="file-note hint">No file loaded.</span>
+<label>Current k6 summary <input type="file" id="currentK6" accept=".json,application/json" aria-describedby="currentK6-note"></label><span id="currentK6-note" class="file-note hint">No file loaded.</span>
+<label>Current k6 load and environment label<input type="text" id="currentContext" maxlength="120" placeholder="Staging A / checkout mix / 30 RPS / 60 s"></label>
+</fieldset>
+<fieldset class="panel"><legend>Baseline run (optional)</legend>
+<label>Baseline Playwright report <input type="file" id="baselinePlaywright" accept=".json,application/json" aria-describedby="baselinePlaywright-note"></label><span id="baselinePlaywright-note" class="file-note hint">No file loaded.</span>
+<label>Baseline k6 summary <input type="file" id="baselineK6" accept=".json,application/json" aria-describedby="baselineK6-note"></label><span id="baselineK6-note" class="file-note hint">No file loaded.</span>
+<label>Baseline k6 load and environment label<input type="text" id="baselineContext" maxlength="120" placeholder="Use the same label only for a comparable run"></label>
+</fieldset>
+</div>
+<label class="choice"><input type="checkbox" id="functional-confirmed"> Both Playwright reports used the same suite selection and comparable project settings.</label>
+<p class="hint">For k6 changes, confirm the same load pattern, endpoint mix, data, and environment by entering matching labels. Labels are your confirmation, not verified metadata. Request totals and overall latency do not explain a change by themselves.</p>
+<details class="panel">
+<summary>Supported reports and export commands</summary>
+<ul><li>Playwright full JSON reporter output, with nested suites/specs, test attempts, stats, and errors. Do not use failure-only output or compare different shards. Tests are matched by file, nested title, test title, and project name; repeated identities are reported as ambiguous.</li></ul>
+<pre class="command">PLAYWRIGHT_JSON_OUTPUT_NAME=playwright.json npx playwright test --reporter=json</pre>
+<ul><li>k6 machine-readable end-of-test summary schema 1.0.0 reads <code>results.metrics</code>. This schema does not supply threshold verdicts. Legacy <code>--summary-export</code> flat metrics and legacy <code>handleSummary</code> nested metrics are also accepted, with explicit threshold verdicts where supplied. Not a real-time NDJSON stream.</li></ul>
+<pre class="command">k6 run --summary-export=k6-summary.json script.js</pre>
+<p class="hint">Retain report files even when CI exits nonzero. Configure <code>p(99)</code> in your summary trend statistics if supported by your k6 version; missing percentiles are not zero. With modern summary exports, verify threshold outcomes separately in CI. Limit: 2 MiB per JSON file.</p>
+<p class="hint">Format references: <a href="https://playwright.dev/docs/test-reporters#json-reporter" rel="noreferrer" target="_blank">Playwright JSON reporter</a>, <a href="https://grafana.com/docs/k6/latest/results-output/end-of-test/custom-summary/" rel="noreferrer" target="_blank">k6 custom summary</a>, <a href="https://github.com/grafana/k6-summary/tree/main/schemas/summary/1.0.0" rel="noreferrer" target="_blank">k6 summary schema 1.0.0</a>.</p>
+</details>
+<details class="panel" id="brief-demo-files">
+<summary>Download synthetic source reports</summary>
+<div class="actions">
+<button type="button" data-fixture="currentPlaywright">Current Playwright JSON</button>
+<button type="button" data-fixture="baselinePlaywright">Baseline Playwright JSON</button>
+<button type="button" data-fixture="currentK6">Current k6 JSON</button>
+<button type="button" data-fixture="baselineK6">Baseline k6 JSON</button>
+</div>
+</details>
+<div class="actions"><button type="button" id="build-brief" class="primary">Build release brief</button><button type="button" id="export-brief" disabled>Download Markdown brief</button></div>
+<p id="brief-error" class="brief-message" role="alert"></p>
+</section>
+<section aria-labelledby="brief-review">
+<h2 id="brief-review">2. Review the evidence</h2>
+<p id="brief-summary" class="score" role="status">Build a brief to review the supplied evidence.</p>
+<div id="brief-output" class="flow"></div>
+</section>
+</main>
+<script>/*ENGINE*/</script>
+<script>/*UI*/</script>
+</body>
+</html>

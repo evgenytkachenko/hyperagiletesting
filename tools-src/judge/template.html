@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Judge Calibration Lab · Hyper-Agile</title>
+<style>/*STYLE*/
+.judge-flow {display:grid;gap:1rem;margin-top:1.3rem}
+.judge-flow>section {min-width:0}
+.judge-flow h3,.judge-flow p+p,.judge-flow details {margin-top:.65rem}
+.judge-flow summary {cursor:pointer}
+.judge-flow :is(li,dd,dt,th,td,summary,p,code) {overflow-wrap:anywhere}
+.judge-flow [hidden] {display:none!important}
+.judge-flow input[type=range] {accent-color:#f6c86c;padding:0;max-width:min(32rem,100%);width:100%;display:block;margin:.55rem 0}
+.judge-flow input[type=file] {max-width:100%}
+.judge-flow output {color:var(--gold,#f6c86c);font-weight:750}
+.judge-flow .tally {display:grid;grid-template-columns:repeat(auto-fit,minmax(113px,1fr));gap:.5rem;margin:.8rem 0}
+.judge-flow .tally div {border:1px solid var(--line,#49535f);border-radius:8px;padding:.5rem .65rem}
+.judge-flow .tally dt {font-size:.83rem}
+.judge-flow .tally dd {font-weight:800;font-size:1.33rem;margin:0;font-variant-numeric:tabular-nums}
+.judge-flow .table-boundary {margin-top:.7rem;min-width:0}
+.judge-flow .threshold-label {display:block;font-weight:760;margin-top:.75rem}
+.judge-flow .case-detail dl {display:grid;grid-template-columns:4.75rem minmax(0,1fr);gap:.3rem .6rem;margin:.45rem 0}
+.judge-flow .case-detail dd {margin:0}
+.judge-flow .case-detail dt {color:var(--muted,#c3ccd4)}
+.judge-flow .scroller {overflow:auto}
+.judge-flow .table-boundary table {min-width:31rem}
+.judge-flow .split-heading {display:flex;gap:.5rem;flex-wrap:wrap;align-items:baseline}
+.judge-flow #import-status {min-height:1.4rem}
+</style></head><body><main>
+<p class="kicker">Hyper-Agile · Engineering Workbench · Preview</p>
+<h1>Judge Calibration Lab</h1>
+<p class="lede">A judge score is not a verdict until you choose a threshold. Compare saved scores against human decisions, inspect the mistakes, and see how a threshold chosen on one set behaves on a separate holdout.</p>
+<div class="judge-flow">
+<section class="panel" aria-labelledby="data-heading">
+<h2 id="data-heading">1. Start with labeled examples</h2>
+<p>Everyone sees the same synthetic dataset first. Its judge scores were authored for teaching, not produced by a model.</p>
+<p id="data-name" class="score" role="status"></p>
+<div class="actions">
+<button type="button" id="sample-data">Load sample dataset</button>
+<button type="button" id="download-sample">Download sample JSON</button>
+</div>
+<label for="judge-import">Import a saved judge dataset (JSON)</label>
+<input id="judge-import" type="file" accept=".json,application/json" aria-describedby="data-help">
+<p id="data-help" class="hint">Files stay in this browser. Only use data you are allowed to open and export. Up to 160 cases and 256 KiB.</p>
+<p id="import-status" class="hint" role="status"></p>
+<details><summary>Import format and split rules</summary>
+<p>Set <code>schemaVersion</code> to <code>haq-judge-dataset-v1</code> and supply a <code>title</code> and a <code>cases</code> array. Each case has <code>id</code>, <code>group</code>, <code>split</code>, <code>request</code>, <code>response</code>, <code>human</code> (<code>approve</code> or <code>reject</code>), a numeric <code>score</code> from 0 to 1, and an optional <code>note</code> explaining the human label.</p>
+<p>Assign related cases the same group, and put that whole group in <code>calibration</code> or <code>holdout</code>, not both. The lab enforces group separation but cannot tell whether you labeled or grouped the examples appropriately.</p>
+</details>
+</section>
+<section class="panel" aria-labelledby="calibration-heading">
+<h2 id="calibration-heading">2. Explore the calibration split</h2>
+<p>Here, a higher score favors approval. The judge approves when its score meets or exceeds the threshold. The positive class is human approval.</p>
+<label for="judge-threshold" class="threshold-label">Approval threshold: <output id="judge-threshold-value" for="judge-threshold">0.80</output></label>
+<input id="judge-threshold" type="range" min="0" max="1" step=".01" value=".80">
+<div id="judge-calibration" aria-label="Calibration results"></div>
+</section>
+<section class="panel" aria-labelledby="holdout-heading">
+<h2 id="holdout-heading">3. Lock a threshold and check holdout</h2>
+<p>Choose based on calibration, then lock once. Results below keep the locked threshold even if you move the slider. Do not tune against holdout results. Use fresh independent cases to evaluate a threshold selected after seeing this split.</p>
+<div class="actions">
+<button id="judge-lock" class="primary" type="button">Lock threshold and reveal holdout</button>
+<button id="judge-export" type="button">Export agreement report</button>
+</div>
+<p id="judge-lock-status" class="score" role="status">Holdout is hidden until you lock a threshold.</p>
+<div id="judge-holdout" aria-label="Locked holdout results" hidden></div>
+<p class="hint">The report includes case text and decisions for the splits displayed. These are agreement metrics against the supplied labels, not proof of production reliability. The lock is local to this page session; previously seen cases do not become fresh on reload.</p>
+</section>
+</div>
+</main><script>/*ENGINE*/</script><script>/*UI*/</script></body></html>

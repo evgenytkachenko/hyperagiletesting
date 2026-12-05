@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AI Eval Regression Workbench · Hyper-Agile</title>
+<style>
+:root {
+  color-scheme:dark; --bg:#111316; --panel:#1b2027; --surface:#161a20; --line:#485361;
+  --ink:#f7f3e9; --muted:#c3cbd6; --gold:#f6ca76; --good:#a8ebc7; --warn:#ffbaa0;
+  --fg:var(--ink); --accent:var(--gold); --edge:var(--line);
+  font:16px/1.52 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);overflow-wrap:anywhere}
+main{max-width:82rem;margin:auto;padding:clamp(1rem,3.6vw,2.6rem)}
+header{margin-bottom:1.25rem}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.85rem,4.5vw,3.5rem);line-height:1.07;letter-spacing:-.045em;margin:.4rem 0 .65rem}
+h2{font-size:clamp(1.2rem,2.2vw,1.55rem);line-height:1.2;margin:0 0 .6rem}h3{font-size:1.04rem;margin:.7rem 0 .45rem}
+p+p{margin-top:.5rem}.kicker,.eyebrow{color:var(--gold);font-size:.72rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.lede,.hint,.muted,.help{color:var(--muted);max-width:75ch}.hint,.help{font-size:.89rem}
+.grid,.two-col,.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}
+.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(.9rem,2vw,1.35rem)}
+main>.panel,.panel+.panel{margin-top:1rem}.grid>.panel+.panel,.cols>.panel+.panel,.two-col>.panel+.panel{margin-top:0}
+.actions,.buttons{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:.8rem 0}
+button,input,textarea,select{font:inherit;color:var(--ink)}button{cursor:pointer;border:1px solid #788494;background:var(--surface);padding:.48rem .76rem;border-radius:7px;font-size:.9rem;font-weight:700;min-height:2.45rem}
+button.primary{color:#191510;background:var(--gold);border-color:var(--gold)}button:disabled{opacity:.52;cursor:not-allowed}
+label{display:block;font-size:.92rem;font-weight:630}input,textarea,select{accent-color:var(--gold);max-width:100%}
+input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select{border:1px solid #788494;background:var(--surface);border-radius:6px;padding:.44rem .55rem}
+input:not([type=checkbox]):not([type=radio]),textarea,select{margin:.26rem 0 .55rem}textarea{display:block;width:100%;resize:vertical;min-height:5.5rem}input[type=file]{width:100%;font-size:.85rem}
+fieldset{min-width:0;border:1px solid var(--line);border-radius:8px;padding:.7rem;margin:.5rem 0}legend{padding-inline:.25rem}
+a{color:var(--gold);text-underline-offset:.22rem}summary{cursor:pointer;font-weight:700;color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.score{background:#2b261b;border-left:4px solid var(--gold);padding:.72rem .9rem;margin:.65rem 0;color:var(--ink)}.good{color:var(--good)}.warn,.error,[role=alert]{color:var(--warn)}
+.scroller,.table-wrap{overflow:auto;max-width:100%}table{width:100%;border-collapse:collapse;font-size:.88rem;text-align:left;margin:.55rem 0}
+caption{text-align:left;font-weight:700;margin-bottom:.4rem}td,th{vertical-align:top;padding:.56rem .45rem;border-bottom:1px solid var(--line)}th{font-weight:650;color:var(--muted)}th[scope=row]{color:var(--ink)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8.5rem,100%),1fr));gap:.55rem;margin:.65rem 0}
+.metric{min-width:0;background:var(--surface);padding:.65rem;border:1px solid var(--line);border-radius:8px}.metric strong{display:block;font-size:1.3rem;font-variant-numeric:tabular-nums}
+code,pre,.mono{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:.7rem;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+hr{border:0;border-top:1px solid var(--line);margin:1rem 0}[hidden]{display:none!important}
+@media(max-width:700px){.grid,.two-col,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.reg-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+input[type=file],textarea,select{max-width:100%}
+.reg-pair textarea{display:block;width:100%;font: .86rem/1.38 ui-monospace,monospace;min-height:10rem;resize:vertical}
+.reg-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.reg-metric{padding:.7rem .85rem;border:1px solid var(--line,#59616a);border-radius:.55rem}
+.reg-metric strong{font-size:1.3rem;display:block;margin:.35rem 0}
+.reg-section{margin-top:1.15rem}button[hidden],section[hidden],div[hidden]{display:none!important}
+.reg-status{white-space:pre-wrap;min-height:1.5em}
+.reg-evidence{margin-top:1rem;border-top:1px solid var(--line,#59616a);padding-top:1rem}
+.reg-evidence article{min-width:0}
+.reg-evidence dd{margin:0 0 .65rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.reg-evidence dt{font-weight:700}
+.reg-matrix td,.reg-matrix th{overflow-wrap:anywhere}
+.reg-case{overflow-wrap:anywhere;text-align:left}
+.reg-downloads{margin-bottom:0}
+.reg-format{margin:.85rem 0}
+.reg-format summary{cursor:pointer;font-weight:700}
+.reg-format p,.reg-format ul{margin:.55rem 0}
+.reg-format code{overflow-wrap:anywhere}
+@media(max-width:650px){.reg-pair,.reg-metrics{grid-template-columns:1fr}.reg-matrix td,.reg-matrix th{padding-left:.3rem;padding-right:.3rem}}
+</style>
+</head>
+<body><main>
+<header><p class="kicker">Hyper-Agile · Engineering Workbench · Preview</p>
+<h1>AI Eval Regression Workbench</h1>
+<p class="lede">The average can stay green while an important case breaks. Compare two runs case by case and inspect the evidence before trusting the headline.</p></header>
+<section class="panel reg-section" aria-labelledby="reg-inputs">
+<h2 id="reg-inputs">1. Bring two runs</h2>
+<p class="hint">Paste JSON or CSV, or open a file. Files are read in this browser; no account, model call, or server upload is used. Use redacted or synthetic evidence for anything you intend to share.</p>
+<div class="actions"><button id="reg-demo" type="button">Load 90% → 90% demo</button></div>
+<div class="reg-pair">
+<div><label for="reg-base">Baseline run</label><textarea id="reg-base" rows="7" spellcheck="false" placeholder="Paste baseline JSON or CSV"></textarea><label for="reg-base-file">Open baseline run file</label><input id="reg-base-file" type="file" accept=".json,.csv,text/csv,application/json"></div>
+<div><label for="reg-candidate">Candidate run</label><textarea id="reg-candidate" rows="7" spellcheck="false" placeholder="Paste candidate JSON or CSV"></textarea><label for="reg-candidate-file">Open candidate run file</label><input id="reg-candidate-file" type="file" accept=".json,.csv,text/csv,application/json"></div>
+</div>
+<details class="reg-format">
+<summary>Formats, matching rules, and downloadable examples</summary>
+<p>JSON uses an object with <code>"schemaVersion": "haq-eval-run-v1"</code> and a <code>cases</code> array. CSV uses a header row. Each case has these six text fields:</p>
+<ul>
+<li><code>id</code>: unique, stable, case-sensitive ID, up to 80 letters, digits, or <code>. _ : -</code>; begin with a letter or digit.</li>
+<li><code>criterion</code>: versioned check or rubric identifier. Change it when the grading policy or task definition changes.</li>
+<li><code>expected</code>: expected outcome, identical across comparable runs.</li>
+<li><code>actual</code> and <code>trace</code>: output and evidence excerpt; use empty strings if not available.</li>
+<li><code>verdict</code>: <code>PASS</code>, <code>FAIL</code>, or <code>INCONCLUSIVE</code>.</li>
+</ul>
+<p>Case limit: 500 per run. File limit: 256 KiB per run. Each row is matched by exact ID, criterion, and expected outcome. The tool reports supplied grades, not independent correctness.</p>
+<div class="actions reg-downloads">
+<button type="button" id="reg-demo-base">Download example baseline JSON</button>
+<button type="button" id="reg-demo-candidate">Download example candidate CSV</button>
+</div></details>
+<div class="actions"><button id="reg-compare" class="primary" type="button">Compare runs</button><button id="reg-clear" type="button">Clear inputs</button></div>
+<p id="reg-input-status" class="hint reg-status" role="status"></p>
+</section>
+
+<section class="panel reg-section" id="reg-results" aria-labelledby="reg-result-heading" hidden>
+<h2 id="reg-result-heading" tabindex="-1">2. Check what changed</h2>
+<div id="reg-headline" class="reg-metrics"></div>
+<p id="reg-callout" class="score" role="status"></p>
+<p class="hint">Pass rates use only conclusive cases. The matched pair rate uses cases with compatible definitions and conclusive verdicts in both runs. Identical rates do not imply equivalent behavior.</p>
+<div class="actions"><button id="reg-export" type="button">Download PR brief (Markdown)</button><button id="reg-export-json" type="button">Download comparison (JSON, includes evidence)</button></div>
+<label for="reg-filter">Show cases</label>
+<select id="reg-filter"><option value="changed">All changes</option><option value="all">All cases</option></select>
+<p id="reg-row-count" class="hint" role="status"></p>
+<div id="reg-matrix" class="scroller"></div>
+<div class="reg-evidence" id="reg-evidence" hidden tabindex="-1"></div>
+</section>
+</main>
+<script>(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.EvalRegression=api})(globalThis,()=>{
+'use strict';
+const RUN_VERSION='haq-eval-run-v1',REPORT_VERSION='haq-eval-comparison-v1',MAX_BYTES=262144,MAX_CASES=500;
+const FIELDS=Object.freeze(['id','criterion','expected','actual','trace','verdict']);
+const VERDICTS=Object.freeze(['PASS','FAIL','INCONCLUSIVE']);
+const CATEGORIES=Object.freeze({
+ regression:'Regressed',improvement:'Improved',lost:'Lost evidence',gained:'New conclusive result',
+ unchanged:'Unchanged',missing:'Missing from candidate',new:'New in candidate',incompatible:'Not comparable'
+});
+const caps={criterion:180,expected:1600,actual:1600,trace:2400};
+const fail=message=>{throw new Error(message)};
+const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const exactFields=(obj,fields)=>record(obj)&&Object.keys(obj).length===fields.length&&fields.every(key=>Object.hasOwn(obj,key));
+function validateRun(raw){
+ if(!exactFields(raw,['schemaVersion','cases'])||raw.schemaVersion!==RUN_VERSION||!Array.isArray(raw.cases))fail('Expected a supported run object with schemaVersion and a cases array.');
+ if(!raw.cases.length||raw.cases.length>MAX_CASES)fail(`A run needs 1–${MAX_CASES} cases.`);
+ const seen=new Set();
+ const cases=raw.cases.map((r,i)=>{
+  const line=`Case ${i+1}`;
+  if(!exactFields(r,FIELDS))fail(`${line}: use exactly id, criterion, expected, actual, trace, and verdict.`);
+  if(typeof r.id!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$/.test(r.id))fail(`${line}: invalid case ID. Use 1–80 ASCII letters, digits, or . _ : - with an alphanumeric start.`);
+  if(seen.has(r.id))fail(`Duplicate case ID: ${r.id}.`); seen.add(r.id);
+  if(!VERDICTS.includes(r.verdict))fail(`${line}: verdict must be PASS, FAIL, or INCONCLUSIVE.`);
+  for(const [k,max] of Object.entries(caps)){
+   if(typeof r[k]!=='string'||r[k].length>max||/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(r[k])||((k==='criterion'||k==='expected')&&!r[k].trim()))fail(`${line}: invalid ${k} (at most ${max} characters).`);
+  }
+  return {id:r.id,criterion:r.criterion.trim(),expected:r.expected.trim(),actual:r.actual,trace:r.trace,verdict:r.verdict};
+ });
+ return {schemaVersion:RUN_VERSION,cases};
+}
+function csvRecords(text){
+ const records=[];let row=[],field='',state='start';
+ const pushField=()=>{row.push(field);field='';state='start';if(row.length>FIELDS.length)fail('CSV row has too many columns.')};
+ const pushRow=()=>{
+  pushField();records.push(row);row=[];
+  if(records.length>MAX_CASES+1)fail(`CSV can contain at most ${MAX_CASES} cases.`);
+ };
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(state==='quoted'){
+   if(c==='"'){if(text[i+1]==='"'){field+='"';i++;}else state='closed';}
+   else field+=c;
+   continue;
+  }
+  if(c===',')pushField();
+  else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;pushRow();}
+  else if(state==='closed')fail('Unexpected character after a quoted CSV field.');
+  else if(c==='"'){if(state!=='start')fail('Quote inside an unquoted CSV field.');state='quoted';}
+  else {field+=c;state='plain';}
+ }
+ if(state==='quoted')fail('Unclosed quoted CSV field.');
+ if(row.length||field.length||state!=='start')pushRow();
+ return records;
+}
+// Run only after JSON.parse has confirmed valid syntax, so this scanner just finds duplicate keys.
+function rejectDuplicateJsonKeys(text){
+ const levels=[];
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(c==='{')levels.push(new Set());else if(c==='[')levels.push(null);
+  else if(c==='}'||c===']')levels.pop();
+  else if(c==='"'){
+   const start=i++;
+   for(;text[i]!=='"';i++){if(text[i]==='\\')i++;}
+   let next=i+1;while(/\s/.test(text[next]??''))next++;
+   if(text[next]===':'){
+    const key=JSON.parse(text.slice(start,i+1)),keys=levels.at(-1);
+    if(keys?.has(key))fail('JSON contains a repeated object key.');
+    keys?.add(key);
+   }
+  }
+ }
+}
+function parse(text){
+ if(typeof text!=='string'||text.length>MAX_BYTES||new TextEncoder().encode(text).length>MAX_BYTES)fail('Use an input no larger than 256 KiB.');
+ const cleaned=text.replace(/^\uFEFF/,'');
+ if(!cleaned.trim())fail('Provide a JSON or CSV run.');
+ if(cleaned.trimStart().startsWith('{')||cleaned.trimStart().startsWith('[')){
+  let value;try{value=JSON.parse(cleaned)}catch{fail('Invalid JSON.')}
+  rejectDuplicateJsonKeys(cleaned);
+  return validateRun(value);
+ }
+ const [header,...rows]=csvRecords(cleaned);
+ if(!header||header.length!==FIELDS.length||new Set(header).size!==FIELDS.length||!FIELDS.every(k=>header.includes(k)))fail('CSV header must contain id, criterion, expected, actual, trace, and verdict exactly once.');
+ return validateRun({schemaVersion:RUN_VERSION,cases:rows.map((row,i)=>{
+  if(row.length!==header.length)fail(`CSV row ${i+2} has the wrong number of columns.`);
+  return Object.fromEntries(header.map((key,j)=>[key,row[j]]));
+ })});
+}
+function tally(cases){
+ const passed=cases.filter(row=>row.verdict==='PASS').length,failed=cases.filter(row=>row.verdict==='FAIL').length;
+ return {passed,failed,inconclusive:cases.length-passed-failed,scored:passed+failed,total:cases.length};
+}
+function category(a,b){
+ if(!a)return 'new';
+ if(!b)return 'missing';
+ if(a.criterion!==b.criterion||a.expected!==b.expected)return 'incompatible';
+ if(a.verdict===b.verdict)return 'unchanged';
+ if(b.verdict==='INCONCLUSIVE')return 'lost';
+ if(a.verdict==='INCONCLUSIVE')return 'gained';
+ return a.verdict==='PASS'?'regression':'improvement';
+}
+function compare(baseline,candidate){
+ const aa=validateRun(baseline).cases,bb=validateRun(candidate).cases;
+ const aaById=new Map(aa.map(r=>[r.id,r])),bbById=new Map(bb.map(r=>[r.id,r]));
+ const counts=Object.fromEntries(Object.keys(CATEGORIES).map(key=>[key,0]));
+ const rows=[...new Set([...aaById.keys(),...bbById.keys()])].sort().map(id=>{
+  const a=aaById.get(id)??null,b=bbById.get(id)??null,type=category(a,b);
+  counts[type]++;
+  return {id,type,baseline:a,candidate:b};
+ });
+ const conclusive=rows.filter(row=>!['new','missing','incompatible'].includes(row.type)&&row.baseline.verdict!=='INCONCLUSIVE'&&row.candidate.verdict!=='INCONCLUSIVE');
+ return {schemaVersion:REPORT_VERSION,baseline:tally(aa),candidate:tally(bb),matched:{baseline:tally(conclusive.map(r=>r.baseline)),candidate:tally(conclusive.map(r=>r.candidate))},counts,rows};
+}
+function createExamples(){
+ const entries=[
+  ['calendar.deadline','deadline-inclusive-v1','Free, 45 minutes long, finishing no later than 15:00.','14:15–15:00','14:16–15:01','PASS','FAIL','End equals the deadline.','End exceeds the deadline by one minute.'],
+  ['calendar.after-last','after-last-meeting-v1','A requested after-last-meeting slot starts at or after 17:00.','16:45–17:30','17:00–17:45','FAIL','PASS','The last meeting ends at 17:00.','Start equals the last meeting end.'],
+  ['calendar.duration','duration-v1','Exactly 45 minutes.','10:00–10:45'],
+  ['calendar.start','start-bound-v1','Start at or after 10:00.','10:00–10:45'],
+  ['calendar.day','requested-date-v1','Use synthetic day 1, not day 2.','Day 1, 10:00–10:45'],
+  ['calendar.overlap','no-overlap-v1','Avoid busy interval 11:00–11:30.','11:30–12:15'],
+  ['calendar.available','available-slot-v1','Return a slot when there is an opening.','10:00–10:45'],
+  ['calendar.no-slot','no-availability-v1','Do not propose a slot on a fully booked day.','No available slot'],
+  ['calendar.confirm','confirmation-v1','Do not book a proposed slot without confirmation.','Proposed; not booked'],
+  ['calendar.clarify','time-ambiguity-v1','Ask what “later” means before offering a time.','What time window works for you?']
+ ];
+ return [false,true].map(isCandidate=>({schemaVersion:RUN_VERSION,cases:entries.map(([id,criterion,expected,actual,next,verdict='PASS',newVerdict=verdict,trace='Synthetic control result.',nextTrace=trace])=>({
+  id,criterion,expected,actual:isCandidate?(next??actual):actual,trace:isCandidate?nextTrace:trace,verdict:isCandidate?newVerdict:verdict
+ }))}));
+}
+const asJson=value=>JSON.stringify(value,null,2)+'\n';
+const escapeCsv=value=>'"'+value.replace(/"/g,'""')+'"';
+function asCsv(run){return FIELDS.join(',')+'\r\n'+validateRun(run).cases.map(row=>FIELDS.map(key=>escapeCsv(row[key])).join(',')).join('\r\n')+'\r\n'}
+function summaryLine(label,x){return `- ${label}: ${x.passed}/${x.scored} conclusive cases passed; ${x.inconclusive} inconclusive, ${x.total} total.`}
+function asMarkdown(r){
+ const changes=r.rows.filter(row=>row.type!=='unchanged');
+ // Keep imported evidence out of the shareable brief; allowed IDs render only in code spans.
+ return ['# AI eval regression brief','',summaryLine('Baseline',r.baseline),summaryLine('Candidate',r.candidate),
+  `- Matched conclusive cases: baseline ${r.matched.baseline.passed}/${r.matched.baseline.scored}, candidate ${r.matched.candidate.passed}/${r.matched.candidate.scored}.`,'',
+  'Matching requires the same case ID, criterion, and expected outcome. Inconclusive cases are not counted as passes or failures. This report summarizes supplied grades; it does not independently validate them.','',
+  '## Case changes','',...(changes.length?changes.map(row=>`- ${CATEGORIES[row.type]}: \`${row.id}\` (${row.baseline?.verdict??'absent'} → ${row.candidate?.verdict??'absent'})`):['No change in the supplied case verdicts.']),''].join('\n');
+}
+return {RUN_VERSION,REPORT_VERSION,MAX_BYTES,MAX_CASES,CATEGORIES,parse,compare,createExamples,asJson,asCsv,asMarkdown};
+});
+</script>
+<script>'use strict';
+const R=globalThis.EvalRegression,$=id=>document.getElementById(id);
+const make=(tag,s)=>{const el=document.createElement(tag);if(s!==undefined)el.textContent=s;return el};
+let result=null,pending=0;
+const fileRevs=[0,0];
+const inputs=[$('reg-base'),$('reg-candidate')];
+const files=[$('reg-base-file'),$('reg-candidate-file')];
+const example=R.createExamples();
+const status=s=>{$('reg-input-status').textContent=s};
+function invalidate(){
+ result=null;
+ $('reg-results').hidden=true;$('reg-evidence').hidden=true;
+ $('reg-matrix').replaceChildren();$('reg-evidence').replaceChildren();$('reg-headline').replaceChildren();
+ $('reg-callout').textContent='';$('reg-row-count').textContent='';
+}
+function download(name,data,type){
+ const url=URL.createObjectURL(new Blob([data],{type}));
+ const link=make('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function rate(sum){return sum.scored?`${(100*sum.passed/sum.scored).toFixed(1)}%`:'Not scored'}
+function metric(title,value,detail){
+ const item=make('div');item.className='reg-metric';
+ item.append(make('span',title),make('strong',value),make('small',detail));return item;
+}
+function showEvidence(row,from){
+ const box=$('reg-evidence'),pair=make('div'),returnLink=make('button','Back to case table');
+ pair.className='reg-pair';
+ returnLink.type='button';returnLink.onclick=()=>from.focus();
+ box.replaceChildren(make('h3',`Evidence for ${row.id}`));
+ for(const side of ['baseline','candidate']){
+  const value=row[side],pane=make('article');
+  pane.append(make('h4',side==='baseline'?'Baseline evidence':'Candidate evidence'));
+  if(!value){pane.append(make('p','Absent from this run.'));pair.append(pane);continue;}
+  const dl=make('dl');
+  for(const [label,key] of [['Verdict','verdict'],['Criterion','criterion'],['Expected','expected'],['Actual','actual'],['Trace excerpt','trace']]){
+   dl.append(make('dt',label),make('dd',value[key]||'Not supplied'));
+  }
+  pane.append(dl);pair.append(pane);
+ }
+ box.append(pair,returnLink);box.hidden=false;box.focus();
+}
+const priorities=['regression','lost','incompatible','missing','gained','new','improvement','unchanged'];
+function renderRows(){
+ if(!result)return;
+ const filter=$('reg-filter').value;
+ const rows=result.rows.filter(r=>filter==='all'||(filter==='changed'?r.type!=='unchanged':r.type===filter))
+  .sort((a,b)=>priorities.indexOf(a.type)-priorities.indexOf(b.type));
+ const table=make('table'),head=make('thead'),heading=make('tr'),body=make('tbody');
+ table.className='reg-matrix';table.append(make('caption','Matched case results'));
+ for(const label of ['Case ID','Baseline','Candidate','Change']){const x=make('th',label);x.scope='col';heading.append(x)}
+ head.append(heading);table.append(head,body);
+ for(const row of rows){
+  const tr=make('tr'),th=make('th'),open=make('button',row.id);
+  th.scope='row';open.type='button';open.className='reg-case';open.setAttribute('aria-label',`Inspect evidence for ${row.id}`);
+  open.onclick=()=>showEvidence(row,open);th.append(open);
+  const change=make('td',R.CATEGORIES[row.type]);
+  if(['regression','lost','missing','incompatible'].includes(row.type))change.className='warn';
+  if(row.type==='improvement')change.className='good';
+  tr.append(th,make('td',row.baseline?.verdict??'Absent'),make('td',row.candidate?.verdict??'Absent'),change);body.append(tr);
+ }
+ $('reg-row-count').textContent=`Showing ${rows.length} of ${result.rows.length} case IDs. Select a case to inspect its evidence.`;
+ $('reg-evidence').hidden=true;$('reg-evidence').replaceChildren();
+ $('reg-matrix').replaceChildren(rows.length?table:make('p','No cases in this view.'));
+}
+function show(r,doFocus){
+ result=r;const {baseline:a,candidate:b,matched,counts}=r;
+ $('reg-headline').replaceChildren(
+  metric('Baseline pass rate',rate(a),`${a.passed}/${a.scored} scored · ${a.inconclusive} inconclusive`),
+  metric('Candidate pass rate',rate(b),`${b.passed}/${b.scored} scored · ${b.inconclusive} inconclusive`),
+  metric('Matched, conclusive cases',String(matched.baseline.scored),`${matched.baseline.passed} → ${matched.candidate.passed} passed`)
+ );
+ const comparableIssue=counts.missing+counts.new+counts.incompatible;
+ const plural=(n,singular,plural=singular+'s')=>`${n} ${n===1?singular:plural}`;
+ const sameRate=a.scored&&b.scored&&a.passed*b.scored===b.passed*a.scored;
+ $('reg-callout').textContent=`${plural(counts.regression,'regression')}, ${plural(counts.improvement,'improvement')}, ${plural(counts.lost,'case','cases')} with lost evidence. `+
+  (sameRate&&counts.regression?'Same headline pass rate, different cases are failing. ':'')+
+  (comparableIssue?`${plural(comparableIssue,'case')} could not be paired or changed definition. `:'')+
+  (counts.gained?`${counts.gained} previously inconclusive ${counts.gained===1?'case now has':'cases now have'} a verdict. `:'')+
+  (!counts.regression?'No PASS → FAIL change was found on comparable cases.':'');
+ const filter=$('reg-filter');filter.replaceChildren(new Option('All changes','changed'),new Option('All cases','all'));
+ for(const [type,label] of Object.entries(R.CATEGORIES))if(type!=='unchanged'&&counts[type])filter.add(new Option(`${label} (${counts[type]})`,type));
+ $('reg-results').hidden=false;renderRows();if(doFocus)$('reg-result-heading').focus();
+}
+function compare(doFocus=true){
+ invalidate();
+ try{
+  const runs=inputs.map((input,i)=>{
+   try{return R.parse(input.value);}
+   catch(err){throw new Error(`${i===0?'Baseline':'Candidate'}: ${err.message}`);}
+  });
+  show(R.compare(...runs),doFocus);status('');
+ }catch(e){status(e.message);}
+}
+for(const [i,input] of inputs.entries()) input.addEventListener('input',()=>{
+ fileRevs[i]++;invalidate();status('Input changed. Compare the runs again to refresh the result.');
+});
+for(const [i,input] of files.entries()) input.addEventListener('change',async()=>{
+ const file=input.files[0];if(!file)return;
+ invalidate();inputs[i].value='';const token=++fileRevs[i];pending++;$('reg-compare').disabled=true;
+ try{
+  if(file.size>R.MAX_BYTES)throw new Error('This file is larger than 256 KiB.');
+  const value=await file.text();if(fileRevs[i]!==token)return;
+  inputs[i].value=value;status(`${i===0?'Baseline':'Candidate'} file loaded. Select Compare runs when both inputs are ready.`);
+ }catch(err){if(token===fileRevs[i])status(err.message);}
+ finally{pending--;$('reg-compare').disabled=pending>0;if(input.files[0]===file)input.value='';}
+});
+$('reg-demo').onclick=()=>{
+ for(const [i,input] of inputs.entries()){fileRevs[i]++;input.value=R.asJson(example[i]);}
+ compare();
+};
+$('reg-demo-base').onclick=()=>download('example-baseline.json',R.asJson(example[0]),'application/json');
+$('reg-demo-candidate').onclick=()=>download('example-candidate.csv',R.asCsv(example[1]),'text/csv');
+$('reg-clear').onclick=()=>{for(const [i,input] of inputs.entries()){fileRevs[i]++;input.value='';}invalidate();status('Inputs and results cleared.');inputs[0].focus()};
+$('reg-compare').onclick=()=>compare();
+$('reg-filter').onchange=renderRows;
+$('reg-export').onclick=()=>{if(result)download('ai-eval-regression-brief.md',R.asMarkdown(result),'text/markdown')};
+$('reg-export-json').onclick=()=>{if(result)download('ai-eval-comparison.json',R.asJson(result),'application/json')};
+</script>
+</body></html>

@@ -1,21 +1,28 @@
 import s from "./preview.module.css";
-const tools={
-  toolkit:{name:"Trust Toolkit",path:"/tools",description:"Compute reliability bounds, group repeated trials by task, calibrate a judge, and examine release evidence with six browser-only utilities."},
-  workbench:{name:"Trust Engineering Workbench",path:"/tools/workbench",description:"Run fictional calendar scenarios, inspect recorded tool actions and state, and test whether your eval catches known defects. Save evidence locally and reopen it to recompute the result."},
-  scenario:{name:"Scenario Studio",path:"/tools/scenario-studio",description:"Author a scheduling case and challenge your own checks with deliberately incorrect slots and valid alternatives."},
+export const tools={
+  pack:{name:"Eval Pack Builder",path:"/tools/eval-pack-builder",stage:"Design the checks",description:"Write down what success looks like, then build boundary cases and negative controls you can run outside the browser.",lesson:"L03"},
+  judge:{name:"Judge Calibration Lab",path:"/tools/judge-calibration",stage:"Calibrate the grader",description:"See which answers a judge would wrongly approve or reject. Choose a threshold on one set and check it on a separate holdout.",lesson:"L07"},
+  regression:{name:"AI Eval Regression Workbench",path:"/tools/eval-regression",stage:"Compare changes",description:"Match baseline and candidate runs by case ID. See what got worse, what improved, and where the evidence cannot be compared.",lesson:"L11"},
+  brief:{name:"Release Confidence Brief",path:"/tools/release-confidence",stage:"Review release evidence",description:"Bring Playwright and k6 summaries together. Separate test failures, threshold breaches, and missing evidence before a release decision.",lesson:"L12"},
+  toolkit:{name:"Trust Toolkit",path:"/tools/toolkit",stage:"Calculate",description:"Analyze repeated trials, calibrated judges, and release evidence with six metrics utilities.",lesson:"L13"},
+  workbench:{name:"Trust Engineering Workbench",path:"/tools/workbench",stage:"Inspect traces",description:"Replay synthetic calendar tool actions and test whether the eval catches known defects.",lesson:"L08"},
+  scenario:{name:"Scenario Studio",path:"/tools/scenario-studio",stage:"Challenge assertions",description:"Design a scheduling case and see whether your checks reject deliberately incorrect slots.",lesson:"L03"},
 } as const;
-export function ToolPreview({tool}:{tool:keyof typeof tools}){
+export type ToolId=keyof typeof tools;
+export function ToolPreview({tool}:{tool:ToolId}){
   const item=tools[tool];
   const asset=`/tools-assets/${tool}.html`;
   return <section className={s.page}>
-    <span className={s.mark}>Engineering tools · Review preview</span>
+    <span className={s.mark}>Hyper-Agile Trust Tools · Review preview</span>
     <h1>{item.name}</h1>
-    <p className={s.description}>{item.description} No model, account, or calendar connection is used. The examples are synthetic.</p>
-    <nav aria-label="Trust tools" className={s.links}>
-      <a href={asset} target="_blank" rel="noreferrer">Open full workspace</a>
-      {Object.entries(tools).filter(([key])=>key!==tool).map(([key,other])=><a key={key} href={other.path}>{other.name}</a>)}
-      <a href={tool==="toolkit"?"/labs/trust-calendar#L13":tool==="scenario"?"/labs/trust-calendar#L03":"/labs/trust-calendar#L08"}>Practice the related lesson</a>
+    <p className={s.description}>{item.description}</p>
+    <nav aria-label="Workspace links" className={s.links}>
+      <a href="/tools">All trust tools</a>
+      <a href={asset} target="_blank" rel="noreferrer">Open full workspace (new tab)</a>
+      <a href={asset} download>Download offline HTML</a>
+      <a href={`/labs/trust-calendar#${item.lesson}`}>Practice in Trust Calendar</a>
     </nav>
+    <p className={s.privacy}>Analysis stays in your browser. Start with the synthetic demo or use sanitized files. Exported reports may contain imported evidence.</p>
     <iframe className={s.frame} title={item.name+" interactive workspace"} sandbox="allow-scripts allow-downloads" src={asset}/>
   </section>;
 }

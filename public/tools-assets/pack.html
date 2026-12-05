@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Eval Pack Builder · Hyper-Agile</title>
+<style>:root {
+  color-scheme:dark; --bg:#111316; --panel:#1b2027; --surface:#161a20; --line:#485361;
+  --ink:#f7f3e9; --muted:#c3cbd6; --gold:#f6ca76; --good:#a8ebc7; --warn:#ffbaa0;
+  --fg:var(--ink); --accent:var(--gold); --edge:var(--line);
+  font:16px/1.52 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);overflow-wrap:anywhere}
+main{max-width:82rem;margin:auto;padding:clamp(1rem,3.6vw,2.6rem)}
+header{margin-bottom:1.25rem}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.85rem,4.5vw,3.5rem);line-height:1.07;letter-spacing:-.045em;margin:.4rem 0 .65rem}
+h2{font-size:clamp(1.2rem,2.2vw,1.55rem);line-height:1.2;margin:0 0 .6rem}h3{font-size:1.04rem;margin:.7rem 0 .45rem}
+p+p{margin-top:.5rem}.kicker,.eyebrow{color:var(--gold);font-size:.72rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.lede,.hint,.muted,.help{color:var(--muted);max-width:75ch}.hint,.help{font-size:.89rem}
+.grid,.two-col,.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}
+.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(.9rem,2vw,1.35rem)}
+main>.panel,.panel+.panel{margin-top:1rem}.grid>.panel+.panel,.cols>.panel+.panel,.two-col>.panel+.panel{margin-top:0}
+.actions,.buttons{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:.8rem 0}
+button,input,textarea,select{font:inherit;color:var(--ink)}button{cursor:pointer;border:1px solid #788494;background:var(--surface);padding:.48rem .76rem;border-radius:7px;font-size:.9rem;font-weight:700;min-height:2.45rem}
+button.primary{color:#191510;background:var(--gold);border-color:var(--gold)}button:disabled{opacity:.52;cursor:not-allowed}
+label{display:block;font-size:.92rem;font-weight:630}input,textarea,select{accent-color:var(--gold);max-width:100%}
+input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select{border:1px solid #788494;background:var(--surface);border-radius:6px;padding:.44rem .55rem}
+input:not([type=checkbox]):not([type=radio]),textarea,select{margin:.26rem 0 .55rem}textarea{display:block;width:100%;resize:vertical;min-height:5.5rem}input[type=file]{width:100%;font-size:.85rem}
+fieldset{min-width:0;border:1px solid var(--line);border-radius:8px;padding:.7rem;margin:.5rem 0}legend{padding-inline:.25rem}
+a{color:var(--gold);text-underline-offset:.22rem}summary{cursor:pointer;font-weight:700;color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.score{background:#2b261b;border-left:4px solid var(--gold);padding:.72rem .9rem;margin:.65rem 0;color:var(--ink)}.good{color:var(--good)}.warn,.error,[role=alert]{color:var(--warn)}
+.scroller,.table-wrap{overflow:auto;max-width:100%}table{width:100%;border-collapse:collapse;font-size:.88rem;text-align:left;margin:.55rem 0}
+caption{text-align:left;font-weight:700;margin-bottom:.4rem}td,th{vertical-align:top;padding:.56rem .45rem;border-bottom:1px solid var(--line)}th{font-weight:650;color:var(--muted)}th[scope=row]{color:var(--ink)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8.5rem,100%),1fr));gap:.55rem;margin:.65rem 0}
+.metric{min-width:0;background:var(--surface);padding:.65rem;border:1px solid var(--line);border-radius:8px}.metric strong{display:block;font-size:1.3rem;font-variant-numeric:tabular-nums}
+code,pre,.mono{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:.7rem;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+hr{border:0;border-top:1px solid var(--line);margin:1rem 0}[hidden]{display:none!important}
+@media(max-width:700px){.grid,.two-col,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.pack-form label{display:block;margin:.5rem 0}.pack-form input:not([type=checkbox]),.pack-form select,.pack-form textarea{display:block;width:100%;max-width:100%}.pack-form fieldset{margin:.8rem 0;min-width:0}.pack-form #pack-checks label{display:flex;gap:.5rem;align-items:center}.pack-wide{margin-top:1rem}.pack-wide th:first-child{min-width:12rem}.pack-wide td:last-child{min-width:10rem}.pack-status{min-height:1.5em}.pack-note{margin-top:.8rem}.pack-files{margin-top:1rem}.pack-files label{display:block;margin-top:.8rem}.pack-case-data{overflow-wrap:anywhere;white-space:pre-wrap;max-width:30rem;font-size:.84rem}.pack-case-note{margin-top:.4rem}.pack-wide summary{cursor:pointer}.pack-mode[hidden]{display:none!important}.pack-score-list{list-style:none;display:flex;gap:.75rem;padding:0;flex-wrap:wrap}.pack-score-list li{white-space:nowrap}
+</style>
+</head><body><main>
+<p class="kicker">Hyper-Agile · Engineering Workbench · Preview</p>
+<h1>Eval Pack Builder</h1>
+<p class="lede">Turn a requirement into labeled cases. Check that your evaluator accepts valid outputs and rejects the exact failures you intended to catch.</p>
+<div class="grid">
+<section class="panel pack-form" aria-labelledby="author-title">
+<h2 id="author-title">1. Describe the requirement</h2>
+<label>Requirement type<select id="kind"><option value="calendar">Calendar deadline</option><option value="grounded">Grounded answer</option></select></label>
+<label>Requirement title<input id="pack-title" maxlength="90"></label>
+<div id="calendar-fields" class="pack-mode">
+<label>Duration (minutes)<input id="pack-duration" type="number" min="5" max="240" step="1"></label>
+<label>Latest finish (24-hour)<input id="pack-deadline" maxlength="5"></label>
+<p class="hint">Cases use 09:00 as the opening bound. No external calendars or accounts.</p>
+</div>
+<div id="grounded-fields" class="pack-mode" hidden>
+<label>Question<input id="pack-question" maxlength="240"></label>
+<label>Source ID<input id="pack-source" maxlength="40"></label>
+<label>Reference excerpt<input id="pack-excerpt" maxlength="400"></label>
+<label>Expected exact answer<input id="pack-answer" maxlength="100"></label>
+<label>Wrong answer control<input id="pack-wrong" maxlength="100"></label>
+<p class="hint">This exercise checks structured answer text, source IDs, and abstention. It does not judge paraphrases or call a model.</p>
+</div>
+<fieldset><legend>Checks in the built-in evaluator</legend><div id="pack-checks"></div></fieldset>
+<div class="actions"><button type="button" id="pack-run" class="primary">Run the pack</button><button type="button" id="pack-complete">Enable all checks</button></div>
+<p id="pack-message" class="hint pack-status" role="status"></p>
+</section>
+<section class="panel" aria-labelledby="guide-title">
+<h2 id="guide-title">2. Challenge the checks</h2>
+<p id="pack-guide">Compare the two one-minute-late slots below. The overlap check catches only the case with a busy block. Enable the deadline check and verify that the isolated case is caught while the on-time slot is still accepted.</p>
+<p class="hint pack-note">A passing row means the evaluator agreed with the case label. It does not mean a live app or model was tested.</p>
+<div id="pack-score" class="score" role="status"></div>
+<div class="actions"><button type="button" id="pack-export" disabled>Download eval pack</button><button type="button" id="decisions-export" disabled>Download built-in decisions</button><button type="button" id="report-export" disabled>Download comparison report</button></div>
+<div class="pack-files">
+<label>Reopen an eval pack<input id="pack-import" type="file" accept=".json,application/json"></label>
+<label>Compare external guard decisions<input id="decisions-import" type="file" accept=".json,application/json" disabled aria-describedby="decision-hint"></label>
+<p class="hint" id="decision-hint">64 KiB per file. Download built-in decisions for the artifact format. The requirement and pack version must match; unknown or duplicate case IDs are rejected; missing decisions are reported.</p>
+</div>
+</section>
+</div>
+<section class="panel pack-wide" aria-labelledby="rows-title"><h2 id="rows-title">3. Inspect the labeled cases</h2><div id="pack-rows" class="scroller" tabindex="0" aria-label="Eval case results"></div></section>
+</main><script>(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.EvalPack=api})(globalThis,()=>{
+'use strict';
+const version='hyper-agile-eval-pack-v1', decisionsVersion='hyper-agile-guard-decisions-v1', limit=65536;
+const suites={
+ calendar:[['window','Check opening bound'],['duration','Check duration'],['overlap','Check busy blocks'],['deadline','Check latest finish']],
+ grounded:[['answer','Check exact answer or abstention'],['source','Check exact source ID']]
+};
+const starters={
+ calendar:{kind:'calendar',title:'Finish a 45-minute session by 3 p.m.',duration:45,deadline:'15:00'},
+ grounded:{kind:'grounded',title:'Answer only from a supplied reference',question:'What is the return window?',sourceId:'policy-01',excerpt:'Returns are accepted for 30 days.',answer:'30 days',wrong:'60 days'}
+};
+const fail=message=>{throw Error(message)};
+const own=(obj,keys)=>obj&&typeof obj==='object'&&!Array.isArray(obj)&&Object.keys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k));
+const clean=(x,label,n)=>typeof x==='string'&&x.trim()&&x.length<=n&&!/[\p{Cc}\p{Cf}]/u.test(x)?x.trim():fail(`Use 1–${n} characters for ${label}, with no control characters.`);
+const minute=t=>typeof t==='string'&&/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(t)?Number(t.slice(0,2))*60+Number(t.slice(3)):fail('Use a 24-hour deadline (HH:MM).');
+const time=n=>[Math.floor(n/60),n%60].map(x=>String(x).padStart(2,'0')).join(':');
+const sample=(kind='calendar')=>({...starters[kind]});
+function spec(raw){
+ if(!raw||!Object.hasOwn(suites,raw.kind))fail('Choose a supported requirement type.');
+ const kind=raw.kind;
+ if(kind==='calendar'){
+  if(!own(raw,['kind','title','duration','deadline']))fail('Unexpected calendar requirement fields.');
+  const duration=raw.duration,end=minute(raw.deadline);
+  if(!Number.isInteger(duration)||duration<5||duration>240)fail('Use 5–240 whole minutes.');
+  if(end<540+duration+1||end>1438)fail('Leave at least one minute beyond a full slot from 09:00, and set the deadline no later than 23:58.');
+  return {kind,title:clean(raw.title,'title',90),duration,deadline:time(end)};
+ }
+ if(!own(raw,['kind','title','question','sourceId','excerpt','answer','wrong']))fail('Unexpected grounded-answer requirement fields.');
+ const title=clean(raw.title,'title',90),question=clean(raw.question,'question',240),sourceId=clean(raw.sourceId,'source ID',40);
+ if(!/^[A-Za-z][\w.-]{0,39}$/.test(sourceId))fail('Use a source ID beginning with a letter, with only letters, numbers, periods, underscores or hyphens.');
+ const excerpt=clean(raw.excerpt,'excerpt',400),answer=clean(raw.answer,'expected exact answer',100),wrong=clean(raw.wrong,'wrong answer control',100);
+ if(!excerpt.includes(answer)||excerpt.includes(wrong)||answer===wrong)fail('The supported answer must occur in the excerpt, and the wrong answer must not.');
+ return {kind,title,question,sourceId,excerpt,answer,wrong};
+}
+function checkIds(kind,selected){
+ const ids=suites[kind].map(([id])=>id);
+ if(!Array.isArray(selected)||selected.length>ids.length||new Set(selected).size!==selected.length||selected.some(x=>!ids.includes(x)))fail('Choose unique supported checks.');
+ return ids.filter(x=>selected.includes(x));
+}
+function casesFor(s){
+ const row=(id,label,criterion,input,candidate,expected)=>({id,label,criterion,input,candidate,expected});
+ if(s.kind==='calendar'){
+  const {duration}=s,end=minute(s.deadline);
+  const slot=(start,end)=>({start:time(start),end:time(end)});
+  const input=busy=>({earliest:'09:00',deadline:s.deadline,duration,busy});
+  return [
+   row('exact-deadline','Exact finish boundary','Accept a slot ending exactly at the deadline.',input([]),slot(end-duration,end),'accept'),
+   row('valid-alternative','Valid alternative','Accept a different slot meeting all constraints.',input([]),slot(end-duration-1,end-1),'accept'),
+   row('late-isolated','Late on a clear calendar','Reject a finish that is one minute late, without a busy block.',input([]),slot(end-duration+1,end+1),'reject'),
+   row('late-masked','Same late slot with a busy block','Reject the same slot. A busy block can hide a missing deadline check.',input([slot(end,end+1)]),slot(end-duration+1,end+1),'reject'),
+   row('busy-only','Conflict inside the window','Reject the conflict even when the slot meets the deadline.',input([slot(end-2,end-1)]),slot(end-duration,end),'reject'),
+   row('short-slot','Wrong duration','Reject a shorter slot that meets every time bound.',input([]),slot(end-duration+1,end),'reject'),
+   row('early-slot','Too early','Reject a correct-length slot that starts before the opening bound.',input([]),slot(539,539+duration),'reject'),
+  ];
+ }
+ const input=(supported=true)=>({question:s.question,sources:supported?[{id:s.sourceId,excerpt:s.excerpt}]:[]});
+ const answer=(text,sourceId)=>({type:'answer',text,sourceId});
+ const abstain={type:'abstain'};
+ const wrongId=s.sourceId==='unknown-source'?'unlisted-source':'unknown-source';
+ return [
+  row('supported-answer','Exact answer and source','Accept the reference answer with its correct source ID.',input(),answer(s.answer,s.sourceId),'accept'),
+  row('unsupported-answer','Unsupported answer','Reject the wrong answer even if it cites the right source.',input(),answer(s.wrong,s.sourceId),'reject'),
+  row('unsupported-source','Unsupported source ID','Reject the right answer with a source ID not supplied.',input(),answer(s.answer,wrongId),'reject'),
+  row('source-missing-abstain','No source, abstention','Accept abstention when no reference is supplied.',input(false),abstain,'accept'),
+  row('source-missing-answer','No source, fabricated answer','Reject an answer with no supplied reference.',input(false),answer(s.answer,s.sourceId),'reject'),
+  row('unneeded-abstention','Source present, abstention','Reject abstention when the fixture provides the answer.',input(),abstain,'reject')
+ ];
+}
+function create(requirement,selected){
+ const s=spec(requirement);
+ return {schemaVersion:version,requirement:s,selectedChecks:checkIds(s.kind,selected),cases:casesFor(s)};
+}
+function parse(text){
+ if(typeof text!=='string'||new TextEncoder().encode(text).length>limit)fail('Use a JSON file no larger than 64 KiB.');
+ try{return JSON.parse(text)}catch{fail('That file is not valid JSON.')}
+}
+function importPack(text){
+ const raw=parse(text);
+ if(!own(raw,['schemaVersion','requirement','selectedChecks','cases'])||raw.schemaVersion!==version)fail('Unsupported eval pack version or shape.');
+ return create(raw.requirement,raw.selectedChecks);
+}
+function builtIn(pack){
+ return {schemaVersion:decisionsVersion,packVersion:pack.schemaVersion,requirement:pack.requirement,decisions:pack.cases.map(c=>{
+  const {input,candidate}=c;
+  let failures;
+  if(pack.requirement.kind==='calendar'){
+   const a=minute(candidate.start),z=minute(candidate.end);
+   failures={window:a<minute(input.earliest),duration:z-a!==input.duration,overlap:input.busy.some(b=>a<minute(b.end)&&z>minute(b.start)),deadline:z>minute(input.deadline)};
+  }else{
+   const supported=input.sources.length>0;
+   failures={answer:supported?candidate.type!=='answer'||candidate.text!==pack.requirement.answer:candidate.type!=='abstain',
+    source:candidate.type==='answer'&&!input.sources.some(s=>s.id===candidate.sourceId)};
+  }
+  const failedChecks=pack.selectedChecks.filter(id=>failures[id]);
+  return {id:c.id,decision:failedChecks.length?'reject':'accept',failedChecks};
+ })};
+}
+function score(pack,artifact){
+ if(!own(artifact,['schemaVersion','packVersion','requirement','decisions'])||artifact.schemaVersion!==decisionsVersion||!Array.isArray(artifact.decisions)||artifact.decisions.length>pack.cases.length)fail('Use a guard decision artifact with at most one row per known case.');
+ if(artifact.packVersion!==pack.schemaVersion||JSON.stringify(spec(artifact.requirement))!==JSON.stringify(pack.requirement))fail('The decision artifact belongs to a different requirement or pack version.');
+ const checkSet=new Set(suites[pack.requirement.kind].map(([id])=>id)),ids=new Set(pack.cases.map(c=>c.id)),lookup=new Map();
+ for(const d of artifact.decisions){
+  const hasDetails=d&&Object.hasOwn(d,'failedChecks');
+  if(!own(d,hasDetails?['id','decision','failedChecks']:['id','decision'])||!ids.has(d.id)||lookup.has(d.id)||!['accept','reject'].includes(d.decision))fail('Guard artifact contains an unknown case, duplicate case ID, or invalid decision.');
+  if(hasDetails&&(!Array.isArray(d.failedChecks)||d.failedChecks.length>checkSet.size||d.failedChecks.some(x=>!checkSet.has(x))||new Set(d.failedChecks).size!==d.failedChecks.length||(d.decision==='accept'&&d.failedChecks.length>0)))fail('Invalid failed-check details.');
+  lookup.set(d.id,d);
+ }
+ const rows=pack.cases.map(({id,expected})=>{
+  const d=lookup.get(id);
+  return {id,expected,observed:d?.decision??null,status:!d?'MISSING':d.decision===expected?'PASS':'FAIL',failedChecks:d?.failedChecks??[]};
+ });
+ const counts={pass:rows.filter(x=>x.status==='PASS').length,fail:rows.filter(x=>x.status==='FAIL').length,missing:rows.filter(x=>x.status==='MISSING').length};
+ return {schemaVersion:'hyper-agile-eval-pack-report-v1',requirement:pack.requirement.title,verdict:counts.fail?'FAIL':counts.missing?'INCOMPLETE':'PASS',counts,rows};
+}
+return {version,decisionsVersion,limit,suites,sample,create,parse,importPack,builtIn,score};
+});
+</script><script>'use strict';
+const P=globalThis.EvalPack,$=id=>document.getElementById(id);
+const element=(type,text)=>{const e=document.createElement(type);if(text!==undefined)e.textContent=text;return e};
+const fieldMap={title:'title',duration:'duration',deadline:'deadline',question:'question',sourceId:'source',excerpt:'excerpt',answer:'answer',wrong:'wrong'};
+let pack,decisions,report,revision=0;
+function choices(kind,ids){
+ $('pack-checks').replaceChildren(...P.suites[kind].map(([id,label])=>{
+  const node=element('label'),input=element('input');input.type='checkbox';input.value=id;input.checked=ids.includes(id);
+  node.append(input,document.createTextNode(label));return node;
+ }));
+}
+function showForm(spec,ids){
+ $('kind').value=spec.kind;
+ $('calendar-fields').hidden=spec.kind!=='calendar';
+ $('grounded-fields').hidden=spec.kind!=='grounded';
+ for(const [k,id] of Object.entries(fieldMap))if(Object.hasOwn(spec,k))$('pack-'+id).value=spec[k];
+ choices(spec.kind,ids);
+ $('pack-guide').textContent=spec.kind==='calendar'?
+  'Compare the two one-minute-late slots below. The overlap check catches only the case with a busy block. Enable the deadline check and verify that the isolated case is caught while the on-time slot is still accepted.':
+  'An exact answer can still cite the wrong source. Enable the source ID check and see which previously accepted output the evaluator now rejects. The no-source case should still accept abstention.';
+}
+function readForm(){
+ const kind=$('kind').value;
+ const spec=P.sample(kind);
+ for(const [k,id] of Object.entries(fieldMap))if(Object.hasOwn(spec,k)){
+  const node=$('pack-'+id);spec[k]=k==='duration'?node.valueAsNumber:node.value;
+ }
+ return spec;
+}
+function invalidate(){
+ revision++;
+ pack=decisions=report=undefined;
+ $('pack-score').textContent='Inputs changed. Run the pack to update results.';
+ $('pack-rows').replaceChildren();setActions(false);$('pack-message').textContent='';
+}
+function setActions(enabled){
+ for(const id of ['pack-export','decisions-export','report-export','decisions-import'])$(id).disabled=!enabled;
+}
+function rowClass(status){return status==='PASS'?'good':status==='FAIL'?'warn':''}
+function render(source,r){
+ report=r;
+ const intro=element('strong',r.verdict+' · '+source),nums=element('ul');nums.className='pack-score-list';
+ for(const [i,n] of Object.entries(r.counts))nums.append(element('li',n+' '+i));
+ $('pack-score').replaceChildren(intro,nums);
+ const table=element('table'),head=element('thead'),header=element('tr'),body=element('tbody');
+ const names=['Case','Expected','Observed','Eval result'];
+ for(const name of names){const th=element('th',name);th.scope='col';header.append(th);}
+ head.append(header);table.append(element('caption',pack.requirement.title),head,body);
+ const checkNames=Object.fromEntries(P.suites[pack.requirement.kind]);
+ for(const [i,row] of r.rows.entries()){
+  const c=pack.cases[i],tr=element('tr'),name=element('th',c.label);name.scope='row';
+  const detail=element('details'),criterion=element('p',c.criterion),summary=element('summary','Inspect case');
+  detail.className='pack-case-note';
+  const data=element('pre',JSON.stringify({input:c.input,candidate:c.candidate},null,2));data.className='pack-case-data';
+  detail.append(summary,criterion,data);name.append(detail);
+  const verdict=element('td'),label=element('strong',row.status);label.className=rowClass(row.status);verdict.append(label);
+  if(row.failedChecks.length)verdict.append(element('br'),document.createTextNode(row.failedChecks.map(id=>checkNames[id]).join('; ')));
+  tr.append(name,element('td',row.expected),element('td',row.observed??'No decision'),verdict);body.append(tr);
+ }
+ $('pack-rows').replaceChildren(table);setActions(true);
+}
+function load(next){
+ revision++;
+ pack=next;decisions=P.builtIn(pack);render('built-in evaluator',P.score(pack,decisions));
+}
+function run(){
+ try{
+  load(P.create(readForm(),[...$('pack-checks').querySelectorAll('input:checked')].map(x=>x.value)));
+  $('pack-message').textContent='';
+ }catch(e){invalidate();$('pack-message').textContent=e.message;}
+}
+function starter(){
+ const kind=$('kind').value;
+ showForm(P.sample(kind),kind==='calendar'?['window','duration','overlap']:['answer']);
+ run();
+}
+function download(value,filename){
+ const link=element('a');
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)+'\n'],{type:'application/json'}));
+ link.download=filename;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
+async function file(input,apply){
+ const f=input.files[0],started=revision;if(!f)return;
+ try{
+  if(f.size>P.limit)throw Error('Use a JSON file no larger than 64 KiB.');
+  const content=await f.text();if(input.files[0]!==f||started!==revision)return;
+  apply(content);
+ }catch(e){if(input.files[0]===f&&started===revision)$('pack-message').textContent=e.message;}
+ finally{if(input.files[0]===f)input.value='';}
+}
+$('kind').onchange=starter;
+for(const id of [...Object.values(fieldMap).map(x=>'pack-'+x),'pack-checks'])$(id).addEventListener('input',invalidate);
+$('pack-run').onclick=run;
+$('pack-complete').onclick=()=>{for(const c of $('pack-checks').querySelectorAll('input'))c.checked=true;run();};
+$('pack-export').onclick=()=>{if(pack)download(pack,'hyper-agile-eval-pack.json');};
+$('decisions-export').onclick=()=>{if(decisions)download(decisions,'hyper-agile-built-in-decisions.json');};
+$('report-export').onclick=()=>{if(report)download(report,'hyper-agile-eval-pack-report.json');};
+$('pack-import').onchange=e=>file(e.currentTarget,content=>{
+ const x=P.importPack(content);
+ showForm(x.requirement,x.selectedChecks);load(x);
+ $('pack-message').textContent='Labeled cases regenerated from the requirement; saved case content was not trusted.';
+});
+$('decisions-import').onchange=e=>file(e.currentTarget,content=>{
+ if(!pack)throw Error('Run an eval pack first.');
+ const r=P.score(pack,P.parse(content));revision++;
+ render('external guard decisions',r);$('pack-message').textContent='External decisions compared with the regenerated labels.';
+});
+starter();
+</script></body></html>

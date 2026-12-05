@@ -62,7 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
-        {/* Skipped entirely for EEA/UK/CH visitors — see src/lib/googleTag.ts. */}
+        {/* Skipped in Labs and Trust Tools, and for EEA/UK/CH visitors. */}
         <Script id="google-tag">{googleTagLoader}</Script>
       </body>
     </html>

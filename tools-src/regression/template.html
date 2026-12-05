@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AI Eval Regression Workbench · Hyper-Agile</title>
+<style>
+/*STYLE*/
+.reg-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+input[type=file],textarea,select{max-width:100%}
+.reg-pair textarea{display:block;width:100%;font: .86rem/1.38 ui-monospace,monospace;min-height:10rem;resize:vertical}
+.reg-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.reg-metric{padding:.7rem .85rem;border:1px solid var(--line,#59616a);border-radius:.55rem}
+.reg-metric strong{font-size:1.3rem;display:block;margin:.35rem 0}
+.reg-section{margin-top:1.15rem}button[hidden],section[hidden],div[hidden]{display:none!important}
+.reg-status{white-space:pre-wrap;min-height:1.5em}
+.reg-evidence{margin-top:1rem;border-top:1px solid var(--line,#59616a);padding-top:1rem}
+.reg-evidence article{min-width:0}
+.reg-evidence dd{margin:0 0 .65rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.reg-evidence dt{font-weight:700}
+.reg-matrix td,.reg-matrix th{overflow-wrap:anywhere}
+.reg-case{overflow-wrap:anywhere;text-align:left}
+.reg-downloads{margin-bottom:0}
+.reg-format{margin:.85rem 0}
+.reg-format summary{cursor:pointer;font-weight:700}
+.reg-format p,.reg-format ul{margin:.55rem 0}
+.reg-format code{overflow-wrap:anywhere}
+@media(max-width:650px){.reg-pair,.reg-metrics{grid-template-columns:1fr}.reg-matrix td,.reg-matrix th{padding-left:.3rem;padding-right:.3rem}}
+</style>
+</head>
+<body><main>
+<header><p class="kicker">Hyper-Agile · Engineering Workbench · Preview</p>
+<h1>AI Eval Regression Workbench</h1>
+<p class="lede">The average can stay green while an important case breaks. Compare two runs case by case and inspect the evidence before trusting the headline.</p></header>
+<section class="panel reg-section" aria-labelledby="reg-inputs">
+<h2 id="reg-inputs">1. Bring two runs</h2>
+<p class="hint">Paste JSON or CSV, or open a file. Files are read in this browser; no account, model call, or server upload is used. Use redacted or synthetic evidence for anything you intend to share.</p>
+<div class="actions"><button id="reg-demo" type="button">Load 90% → 90% demo</button></div>
+<div class="reg-pair">
+<div><label for="reg-base">Baseline run</label><textarea id="reg-base" rows="7" spellcheck="false" placeholder="Paste baseline JSON or CSV"></textarea><label for="reg-base-file">Open baseline run file</label><input id="reg-base-file" type="file" accept=".json,.csv,text/csv,application/json"></div>
+<div><label for="reg-candidate">Candidate run</label><textarea id="reg-candidate" rows="7" spellcheck="false" placeholder="Paste candidate JSON or CSV"></textarea><label for="reg-candidate-file">Open candidate run file</label><input id="reg-candidate-file" type="file" accept=".json,.csv,text/csv,application/json"></div>
+</div>
+<details class="reg-format">
+<summary>Formats, matching rules, and downloadable examples</summary>
+<p>JSON uses an object with <code>"schemaVersion": "haq-eval-run-v1"</code> and a <code>cases</code> array. CSV uses a header row. Each case has these six text fields:</p>
+<ul>
+<li><code>id</code>: unique, stable, case-sensitive ID, up to 80 letters, digits, or <code>. _ : -</code>; begin with a letter or digit.</li>
+<li><code>criterion</code>: versioned check or rubric identifier. Change it when the grading policy or task definition changes.</li>
+<li><code>expected</code>: expected outcome, identical across comparable runs.</li>
+<li><code>actual</code> and <code>trace</code>: output and evidence excerpt; use empty strings if not available.</li>
+<li><code>verdict</code>: <code>PASS</code>, <code>FAIL</code>, or <code>INCONCLUSIVE</code>.</li>
+</ul>
+<p>Case limit: 500 per run. File limit: 256 KiB per run. Each row is matched by exact ID, criterion, and expected outcome. The tool reports supplied grades, not independent correctness.</p>
+<div class="actions reg-downloads">
+<button type="button" id="reg-demo-base">Download example baseline JSON</button>
+<button type="button" id="reg-demo-candidate">Download example candidate CSV</button>
+</div></details>
+<div class="actions"><button id="reg-compare" class="primary" type="button">Compare runs</button><button id="reg-clear" type="button">Clear inputs</button></div>
+<p id="reg-input-status" class="hint reg-status" role="status"></p>
+</section>
+
+<section class="panel reg-section" id="reg-results" aria-labelledby="reg-result-heading" hidden>
+<h2 id="reg-result-heading" tabindex="-1">2. Check what changed</h2>
+<div id="reg-headline" class="reg-metrics"></div>
+<p id="reg-callout" class="score" role="status"></p>
+<p class="hint">Pass rates use only conclusive cases. The matched pair rate uses cases with compatible definitions and conclusive verdicts in both runs. Identical rates do not imply equivalent behavior.</p>
+<div class="actions"><button id="reg-export" type="button">Download PR brief (Markdown)</button><button id="reg-export-json" type="button">Download comparison (JSON, includes evidence)</button></div>
+<label for="reg-filter">Show cases</label>
+<select id="reg-filter"><option value="changed">All changes</option><option value="all">All cases</option></select>
+<p id="reg-row-count" class="hint" role="status"></p>
+<div id="reg-matrix" class="scroller"></div>
+<div class="reg-evidence" id="reg-evidence" hidden tabindex="-1"></div>
+</section>
+</main>
+<script>/*ENGINE*/</script>
+<script>/*UI*/</script>
+</body></html>
