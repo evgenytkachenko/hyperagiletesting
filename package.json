@@ -4,13 +4,15 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/build-trust-tools.mjs --check && next build",
     "start": "next start",
     "lint": "eslint",
     "check:seo": "node scripts/check-seo.mjs",
     "test:labs": "node --test tests/labs/*.test.mjs",
     "preview:static": "node scripts/preview-static.mjs",
-    "validate:scenario": "node scripts/validate-lab-scenario.mjs"
+    "validate:scenario": "node scripts/validate-lab-scenario.mjs",
+    "test:tools": "node --test tests/tools/*.test.cjs",
+    "build:tools": "node scripts/build-trust-tools.mjs"
   },
   "dependencies": {
     "next": "16.3.1",

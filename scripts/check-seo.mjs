@@ -67,8 +67,13 @@ for (const url of urls) {
 }
 
 // Catch new exported pages accidentally omitted from the sitemap.
+const toolPreviews = ["tools.html", "tools/workbench.html", "tools-assets/toolkit.html", "tools-assets/workbench.html"];
+for (const file of toolPreviews) {
+  assert.ok(!exportedPages.has(file), `Preview indexed in sitemap: ${file}`);
+  assert.ok(tags(await read(file), "meta").some(tag=>tag.name==="robots" && /\bnoindex\b/.test(tag.content)), `Preview missing noindex: ${file}`);
+}
 for (const file of await readdir(output, { recursive: true })) {
-  if (file.endsWith(".html") && !["404.html", "_not-found.html", "_not-found/index.html"].includes(file)) {
+  if (file.endsWith(".html") && ![...toolPreviews, "404.html", "_not-found.html", "_not-found/index.html"].includes(file)) {
     assert.ok(exportedPages.has(file), `Exported page missing from sitemap: ${file}`);
   }
 }

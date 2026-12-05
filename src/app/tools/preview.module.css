@@ -1,0 +1,9 @@
+.page { max-width: 88rem; margin-inline: auto; padding: clamp(1.3rem, 4vw, 3rem) clamp(1rem, 3vw, 2.5rem); }
+.page h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.08; font-weight: 750; letter-spacing: -.04em; margin: .35rem 0 .65rem; }
+.description { line-height: 1.55; }
+.mark { display: inline-block; font-size: .75rem; font-weight: 750; text-transform: uppercase; letter-spacing: .1em; }
+.description { max-width: 66ch; }
+.links { display: flex; gap: .7rem 1.3rem; align-items: center; flex-wrap: wrap; margin: 1.2rem 0; }
+.links a { text-decoration: underline; text-underline-offset: 4px; }
+.frame { display: block; width: 100%; min-height: 780px; height: min(1100px, 88vh); border: 1px solid #797564; border-radius: 12px; background: #141414; }
+@media (max-width: 650px) { .frame { min-height: 650px; } }
