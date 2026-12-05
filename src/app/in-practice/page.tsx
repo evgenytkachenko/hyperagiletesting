@@ -162,7 +162,8 @@ export default function InPracticePage() {
           constraints.
         </p>
         <div className="mt-8 flex flex-wrap gap-4">
-          <CtaButton href="#browser-bug-validator">Explore the Implemented Example</CtaButton>
+          <a href="/companion/showcase" className="inline-flex min-h-11 items-center rounded-md bg-gold-400 px-4 py-2 font-semibold text-charcoal-950 hover:bg-gold-300">Explore the Project Showcase</a>
+          <CtaButton href="#browser-bug-validator" variant="outline-on-charcoal">Explore the Implemented Example</CtaButton>
           <CtaButton href="#reference-architectures" variant="outline-on-charcoal">Explore the Patterns</CtaButton>
           <CtaButton href="#published-qe-skills" variant="outline-on-charcoal">
             Explore Published QE Skills

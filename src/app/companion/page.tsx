@@ -48,6 +48,7 @@ export default function CompanionPage() {
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
               <a href="/companion/plan" className="inline-flex min-h-11 items-center rounded-md bg-gold-400 px-4 py-2 font-semibold text-charcoal-950 hover:bg-gold-300">Build my validation plan</a>
               <a href="/companion/checkout" className="font-semibold text-paper underline decoration-gold-500 underline-offset-4 hover:text-gold-300">Start with the checkout example</a>
+              <a href="/companion/showcase" className="font-semibold text-paper underline decoration-gold-500 underline-offset-4 hover:text-gold-300">Explore the Project Showcase</a>
             </div>
             <p className="mt-4 text-sm text-mist-300">Free to use. No account or API key. A book purchase isn&rsquo;t required.</p>
           </div>

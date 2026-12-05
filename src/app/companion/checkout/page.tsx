@@ -180,6 +180,7 @@ export default function CheckoutCompanionPage() {
           <a className={link} href="/companion-assets/production-follow-up.md" download>Download production follow-up template</a>
           <Link className={link} href="/book#inside-the-book">Read alongside Chapters 3, 5, 8, and 11</Link>
           <Link className={link} href="/companion">Back to the book companion</Link>
+          <a href="/companion-assets/checkout-v27-workshop.zip" className={link} download>Download the offline checkout workshop</a>
         </div>
       </Section>
     </>
