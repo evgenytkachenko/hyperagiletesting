@@ -42,6 +42,7 @@ export default function RehearsalPage() {
       <div className="mt-3 flex flex-wrap gap-x-6">
         <a className={link} href="/companion-assets/team-rehearsal.zip" download>Download facilitator packet</a>
         <a className={link} href="https://github.com/evgenytkachenko/hyperagiletesting/tree/main/workshops/team-rehearsal">Source on GitHub</a>
+        <a className={link} href="/companion/ci-evidence-gate">Try the runnable CI gate</a>
         <a className={link} href="/companion/showcase">Back to the Project Showcase</a>
       </div>
     </Section>

@@ -1,0 +1,31 @@
+# Place in .github/workflows in a repository that contains this workshop under workshops/.
+# This only runs synthetic examples. Nothing is deployed or granted write permission.
+name: CI evidence gate examples
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test workshops/ci-evidence-gate/gate.test.mjs
+      - name: Save example receipts
+        shell: bash
+        run: |
+          mkdir receipts
+          for sample in complete wrong-build skipped failure; do
+            rc=0
+            node workshops/ci-evidence-gate/run.mjs --demo "$sample" > "receipts/$sample.json" || rc=$?
+            case "$sample:$rc" in
+              complete:0|wrong-build:2|skipped:2|failure:3) ;;
+              *) exit 1 ;;
+            esac
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fictional-ci-evidence-receipts
+          path: receipts/

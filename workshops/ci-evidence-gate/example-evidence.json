@@ -1,0 +1,20 @@
+[
+  {
+    "revision": "0123456789abcdef0123456789abcdef01234567",
+    "run": "184-1",
+    "environment": "staging",
+    "id": "inventory-race",
+    "producer": "contract-tests",
+    "completedAt": "2026-12-05T17:55:00Z",
+    "status": "pass"
+  },
+  {
+    "revision": "fedcba9876543210fedcba9876543210fedcba98",
+    "run": "184-1",
+    "environment": "staging",
+    "id": "lost-response-retry",
+    "producer": "fault-tests",
+    "completedAt": "2026-12-05T17:55:00Z",
+    "status": "pass"
+  }
+]

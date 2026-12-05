@@ -1,0 +1,13 @@
+{
+  "maxMinutes": 30,
+  "checks": [
+    {
+      "id": "inventory-race",
+      "producer": "contract-tests"
+    },
+    {
+      "id": "lost-response-retry",
+      "producer": "fault-tests"
+    }
+  ]
+}

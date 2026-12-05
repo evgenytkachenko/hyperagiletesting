@@ -5,7 +5,7 @@ import { join } from "node:path";
 // Pages serves the exported route.html at /route. A directory index also
 // makes /route/ usable without changing Next's canonical URLs or reading
 // the fragment on the server. Identical HTML preserves lesson deep links.
-export const labRouteAliases = [ "labs", "labs/trust-calendar", "courses", "companion", "companion/plan", "companion/checkout", "companion/challenge", "companion/field-guide", "companion/showcase", "companion/eval-slices", "companion/rehearsal" ];
+export const labRouteAliases = [ "labs", "labs/trust-calendar", "courses", "companion", "companion/plan", "companion/checkout", "companion/challenge", "companion/field-guide", "companion/showcase", "companion/eval-slices", "companion/rehearsal", "companion/ci-evidence-gate" ];
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const out = fileURLToPath(new URL("../out/", import.meta.url));
   for (const route of labRouteAliases) {
