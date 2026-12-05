@@ -1,0 +1,249 @@
+{
+  "schema": "hyper-agile.rollout/v1",
+  "title": "The dashboard stopped updating",
+  "release": {
+    "id": "checkout-v27",
+    "commit": "0123456789abcdef0123456789abcdef01234567",
+    "risk": "elevated",
+    "owner": "Checkout release lead",
+    "observer": "On-call engineer"
+  },
+  "policy": {
+    "id": "checkout-rollout-v1",
+    "maxAgeMinutes": 15,
+    "segments": [
+      "web",
+      "android"
+    ],
+    "lanes": {
+      "low": {
+        "minCandidate": 100,
+        "minControl": 100,
+        "maxErrorBps": 150,
+        "maxIncreaseBps": 100,
+        "checks": [
+          "rollback-ready"
+        ]
+      },
+      "elevated": {
+        "minCandidate": 200,
+        "minControl": 200,
+        "maxErrorBps": 100,
+        "maxIncreaseBps": 50,
+        "checks": [
+          "rollback-ready",
+          "checkout-contract"
+        ]
+      },
+      "critical": {
+        "minCandidate": 500,
+        "minControl": 500,
+        "maxErrorBps": 80,
+        "maxIncreaseBps": 30,
+        "checks": [
+          "rollback-ready",
+          "checkout-contract",
+          "recovery-rehearsal"
+        ]
+      }
+    }
+  },
+  "checkpoints": [
+    {
+      "id": "stale",
+      "at": "2026-12-05T15:25:00Z",
+      "exposure": 5,
+      "signals": [
+        {
+          "segment": "web",
+          "exposure": 5,
+          "commit": "0123456789abcdef0123456789abcdef01234567",
+          "observedAt": "2026-12-05T15:00:00Z",
+          "candidate": {
+            "requests": 4000,
+            "errors": 12
+          },
+          "control": {
+            "requests": 4000,
+            "errors": 12
+          }
+        },
+        {
+          "segment": "android",
+          "exposure": 5,
+          "commit": "0123456789abcdef0123456789abcdef01234567",
+          "observedAt": "2026-12-05T15:00:00Z",
+          "candidate": {
+            "requests": 400,
+            "errors": 1
+          },
+          "control": {
+            "requests": 400,
+            "errors": 1
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "rollback-ready",
+          "commit": "0123456789abcdef0123456789abcdef01234567",
+          "observedAt": "2026-12-05T15:24:00Z",
+          "status": "pass"
+        },
+        {
+          "id": "checkout-contract",
+          "commit": "0123456789abcdef0123456789abcdef01234567",
+          "observedAt": "2026-12-05T15:24:00Z",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "id": "refreshed",
+      "at": "2026-12-05T15:35:00Z",
+      "exposure": 5,
+      "signals": [
+        {
+          "segment": "web",
+          "exposure": 5,
+          "commit": "0123456789abcdef0123456789abcdef01234567",
+          "observedAt": "2026-12-05T15:34:00Z",
+          "candidate": {
+            "requests": 4000,
+            "errors": 12
+          },
+          "control": {
+            "requests": 4000,
+            "errors": 12
+          }
+        },
+        {
+          "segment": "android",
+          "exposure": 5,
+          "commit": "0123456789abcdef0123456789abcdef01234567",
+          "observedAt": "2026-12-05T15:34:00Z",
+          "candidate": {
+            "requests": 400,
+            "errors": 1
+          },
+          "control": {
+            "requests": 400,
+            "errors": 1
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "rollback-ready",
+          "commit": "0123456789abcdef0123456789abcdef01234567",
+          "observedAt": "2026-12-05T15:34:00Z",
+          "status": "pass"
+        },
+        {
+          "id": "checkout-contract",
+          "commit": "0123456789abcdef0123456789abcdef01234567",
+          "observedAt": "2026-12-05T15:34:00Z",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "id": "widen",
+      "at": "2026-12-05T15:45:00Z",
+      "exposure": 25,
+      "signals": [
+        {
+          "segment": "web",
+          "exposure": 25,
+          "commit": "0123456789abcdef0123456789abcdef01234567",
+          "observedAt": "2026-12-05T15:44:00Z",
+          "candidate": {
+            "requests": 4000,
+            "errors": 12
+          },
+          "control": {
+            "requests": 4000,
+            "errors": 12
+          }
+        },
+        {
+          "segment": "android",
+          "exposure": 25,
+          "commit": "0123456789abcdef0123456789abcdef01234567",
+          "observedAt": "2026-12-05T15:44:00Z",
+          "candidate": {
+            "requests": 400,
+            "errors": 1
+          },
+          "control": {
+            "requests": 400,
+            "errors": 1
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "rollback-ready",
+          "commit": "0123456789abcdef0123456789abcdef01234567",
+          "observedAt": "2026-12-05T15:44:00Z",
+          "status": "pass"
+        },
+        {
+          "id": "checkout-contract",
+          "commit": "0123456789abcdef0123456789abcdef01234567",
+          "observedAt": "2026-12-05T15:44:00Z",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "id": "full",
+      "at": "2026-12-05T15:55:00Z",
+      "exposure": 100,
+      "signals": [
+        {
+          "segment": "web",
+          "exposure": 100,
+          "commit": "0123456789abcdef0123456789abcdef01234567",
+          "observedAt": "2026-12-05T15:54:00Z",
+          "candidate": {
+            "requests": 4000,
+            "errors": 12
+          },
+          "control": {
+            "requests": 4000,
+            "errors": 12
+          }
+        },
+        {
+          "segment": "android",
+          "exposure": 100,
+          "commit": "0123456789abcdef0123456789abcdef01234567",
+          "observedAt": "2026-12-05T15:54:00Z",
+          "candidate": {
+            "requests": 400,
+            "errors": 1
+          },
+          "control": {
+            "requests": 400,
+            "errors": 1
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "rollback-ready",
+          "commit": "0123456789abcdef0123456789abcdef01234567",
+          "observedAt": "2026-12-05T15:54:00Z",
+          "status": "pass"
+        },
+        {
+          "id": "checkout-contract",
+          "commit": "0123456789abcdef0123456789abcdef01234567",
+          "observedAt": "2026-12-05T15:54:00Z",
+          "status": "pass"
+        }
+      ]
+    }
+  ]
+}

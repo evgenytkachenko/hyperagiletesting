@@ -1,0 +1,339 @@
+<!doctype html>
+<!-- MIT License
+
+Copyright (c) 2026 Hyper-Agile Quality Engineering contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="robots" content="noindex"><title>Rollout Lab · Hyper-Agile Quality Engineering</title>
+<style>:root{color-scheme:dark;--bg:#0a1419;--panel:#111f26;--soft:#172931;--line:#35505a;--text:#f7f4e9;--muted:#b5c7ca;--lime:#d8f783;--teal:#87ded0;--warn:#f7ce88;--red:#ffc2b5;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 84% 6%,#16312c 0,transparent 40%),var(--bg);color:var(--text)}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.68}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:4px}a{color:var(--teal)}p{line-height:1.5}h2,h3,p{margin-top:0}a.skip{position:absolute;top:-100px;left:1rem;padding:.6rem;background:#0a1419}a.skip:focus{top:1rem}.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.top{border-bottom:1px solid var(--line)}.top-inner{max-width:1250px;margin:auto;padding:1rem 1.7rem;display:flex;align-items:center;gap:.7rem}.mark{font-weight:900;color:#14220c;display:inline-grid;place-items:center;background:var(--lime);width:1.9rem;height:1.9rem;border-radius:.3rem}.brand,.eyebrow,.mode,.step,.label{font:650 .74rem/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:.095em}.brand b{color:var(--muted)}.mode{margin-left:auto;color:var(--lime);border:1px solid var(--line);padding:.35rem .55rem;border-radius:2rem;text-align:center}
+main{max-width:1250px;margin:auto;padding:0 1.7rem}.hero{padding:3.3rem 0 2.8rem;max-width:60rem}.eyebrow{color:var(--teal);margin-bottom:.65rem}.hero .eyebrow span:first-child{color:var(--lime)}.dash{display:inline-block;width:1rem;height:1px;background:var(--line);vertical-align:middle;margin:0 .6rem}.hero h1{font:500 clamp(2.8rem,7.8vw,6.9rem)/.96 Georgia,serif;letter-spacing:-.05em;margin:0 0 1.1rem}.hero h1 span{color:var(--lime)}.intro{font-size:clamp(1rem,2vw,1.21rem);max-width:47rem;color:var(--muted);margin-bottom:1.3rem}.flow{display:flex;flex-wrap:wrap;gap:.55rem 1.7rem;color:var(--muted);font-size:.87rem}.flow b{color:var(--lime);font-family:monospace;margin-right:.45rem}
+.layout{display:grid;grid-template-columns:minmax(215px,270px) minmax(0,1fr);gap:1.1rem;align-items:start}.sidebar,.deck,.principle-grid article{background:var(--panel);border:1px solid var(--line);border-radius:.8rem}.sidebar{padding:1rem}.sidehead h2{font-size:1.16rem;margin-bottom:1rem}.case{width:100%;text-align:left;display:grid;grid-template-columns:1.6rem 1fr;gap:.35rem;color:var(--muted);border:1px solid transparent;border-radius:.46rem;padding:.64rem .47rem;background:transparent;font-size:.9rem;line-height:1.35}.case[aria-current="true"]{border-color:#7b9d59;background:#202e27;color:var(--text)}.case:hover{background:var(--soft)}.case em{font:600 .75rem ui-monospace,monospace;color:var(--lime);padding-top:.16rem}.transfer{border-top:1px solid var(--line);margin-top:1rem;padding-top:.85rem}.transfer summary{cursor:pointer}.transfer p,.transfer label,.transfer button{font-size:.85rem}.transfer p{color:var(--muted);margin:.75rem 0}.transfer input{display:block;max-width:100%;margin:.4rem 0 .8rem;color:var(--muted);font-size:.8rem}
+.deck{overflow:hidden}.deck-head{padding:1.2rem clamp(1rem,3vw,2rem) 1.05rem;border-bottom:1px solid var(--line);background:#14252a}.deck h2{font-size:clamp(1.45rem,2.8vw,2.1rem);letter-spacing:-.025em;margin-bottom:.55rem}.context,.note{font-size:.91rem;color:var(--muted);margin-bottom:.2rem}.checkpoints{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0 0;padding:0;list-style:none}.cp{padding:.4rem .55rem;border:1px solid var(--line);border-radius:1rem;color:var(--muted);font-size:.8rem}.cp.current{color:var(--lime);border-color:#7d9a5d}.content{padding:1.2rem clamp(1rem,3vw,2rem) 1.45rem}.content>h3{margin:.8rem 0 .5rem}.numbers{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.number,.signal,.policy-box{border:1px solid var(--line);border-radius:.6rem;padding:.8rem;background:#0d191f;min-width:0}.number strong{display:block;font-size:clamp(1.35rem,4vw,2.65rem);line-height:1.15;font-variant-numeric:tabular-nums}.label{display:block;color:var(--muted);margin-bottom:.26rem}.policy-box{margin:.85rem 0}.policy-box summary{cursor:pointer;color:var(--teal)}.policy-box p{margin:.65rem 0 0;color:var(--muted)}.guess{border:0;padding:0;margin:1rem 0}.guess legend{padding:0;margin-bottom:.7rem;font-size:1.1rem;font-weight:700}.actions{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}.primary,.secondary,.option{border:1px solid var(--line);border-radius:.5rem;padding:.55rem .8rem;line-height:1.25;color:var(--text);background:var(--soft)}.primary{background:var(--lime);color:#15210c;border-color:var(--lime);font-weight:800}.option.active{border-color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime)}.result{padding:1rem;margin:1.15rem 0 .85rem;background:#222d21;border-left:4px solid var(--lime);border-radius:.35rem}.result.bad{background:#382727;border-color:var(--red)}.result.hold{background:#302b21;border-color:var(--warn)}.result h3{margin:.1rem 0 .35rem}.result p{margin-bottom:.2rem}.signal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,222px),1fr));gap:.65rem;margin:.7rem 0}.signal h4{margin:0 0 .55rem;font-size:1.02rem}.breach{border-color:#b7766a}.meter{height:.4rem;border-radius:.5rem;background:var(--line);margin:.3rem 0 .55rem;overflow:hidden}.meter i{display:block;height:100%;background:var(--teal);min-width:0}.meter.bad i{background:var(--red)}.finding-list{margin:.35rem 0 1.1rem;padding-left:1.2rem}.finding-list li{padding:.28rem 0;color:var(--muted)}.finding-list b{color:var(--text)}.principles{padding:3.2rem 0 1.65rem}.principles h2{font:500 clamp(1.8rem,4vw,2.8rem) Georgia,serif}.principle-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem}.principle-grid article{padding:.85rem}.principle-grid article span{color:var(--lime);font-family:monospace}.principle-grid h3{font-size:1rem;margin:.35rem 0}.principle-grid p{margin:0;color:var(--muted);font-size:.9rem}footer{max-width:1250px;margin:auto;border-top:1px solid var(--line);padding:1rem 1.7rem;color:var(--muted);display:flex;gap:.5rem 1.5rem;flex-wrap:wrap;font-size:.83rem}.error{position:fixed;bottom:1rem;left:1rem;right:1rem;border:1px solid var(--red);background:#382727;padding:.8rem;border-radius:.5rem;overflow-wrap:anywhere}.deck,.signal,.policy-box{overflow-wrap:anywhere}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.sidebar nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr))}.hero{padding-top:2.25rem}.top-inner,main,footer{padding-left:1rem;padding-right:1rem}}@media(max-width:460px){.brand b{display:block}.mode{font-size:.64rem}.number strong{font-size:1.42rem}}
+</style>
+</head><body>
+<a class="skip" href="#workspace">Skip to rehearsal</a>
+<header class="top"><div class="top-inner"><span class="mark" aria-hidden="true">H<span></span></span><span class="brand">HYPER-AGILE <b>QUALITY ENGINEERING</b></span><span class="mode">OFFLINE REHEARSAL</span></div></header>
+<main>
+<section class="hero" aria-labelledby="main-title">
+<p class="eyebrow"><span>FIELD LAB 01</span><span class="dash"></span> RELEASE OPERATIONS</p>
+<h1 id="main-title">Would you widen<br>the rollout<span>?</span></h1>
+<p class="intro">The checkout dashboard looks healthy. One customer group is having a very different experience. Make the call, then see what the release policy recommends.</p>
+<div class="flow" aria-label="Exercise phases"><span><b>01</b> Read the signal</span><span><b>02</b> Make the call</span><span><b>03</b> Explain it</span></div>
+</section>
+<div id="workspace" class="layout">
+<aside class="sidebar" aria-label="Scenario library">
+<div class="sidehead"><p class="eyebrow">REPLAY LIBRARY</p><h2>Choose a scenario</h2></div>
+<nav id="cases" aria-label="Sample exercises"></nav>
+<details class="transfer"><summary>Bring your own evidence</summary>
+<p>Use the downloaded scenario as a starting point. Files stay in this tab. Imported data is not authenticated; do not include customer or private data.</p>
+<label for="import-pack">Import scenario JSON</label><input id="import-pack" type="file" accept="application/json,.json">
+<button id="download-pack" class="secondary" type="button">Download current scenario</button>
+</details>
+</aside>
+<section id="deck" class="deck" aria-labelledby="scenario-title" tabindex="-1"></section>
+</div>
+<section class="principles" aria-labelledby="principles-title">
+<p class="eyebrow">THE OPERATING MODEL</p><h2 id="principles-title">What changed the decision?</h2>
+<div class="principle-grid">
+<article><span>01</span><h3>Risk-Based Validation Depth</h3><p>Higher-risk releases need more evidence and tighter limits.</p></article>
+<article><span>02</span><h3>Continuous Quality Signals</h3><p>Measure each customer group and reject evidence from the wrong build.</p></article>
+<article><span>03</span><h3>Enabled Ownership</h3><p>Send a failed check or evidence gap to the person who can act on it.</p></article>
+<article><span>04</span><h3>Informed Confidence</h3><p>Keep the decision, threshold and evidence together so another person can review the call.</p></article>
+</div></section>
+</main>
+<footer><span>Hyper-Agile Rollout Lab</span><span>Fictional evidence. No tracking, model calls or deployment access.</span></footer>
+<div id="announcement" class="sr" role="status"></div><p id="error" class="error" role="alert" hidden></p>
+<noscript><p class="error">Enable JavaScript to run this offline exercise.</p></noscript>
+<script>/** Offline, deterministic simulation. Never changes a deployment. */
+const SCHEMA = 'hyper-agile.rollout/v1';
+const MAX_BYTES = 262144;
+const stages = [5,25,100];
+const band = ['ADVANCE','HOLD','ROLLBACK','COMPLETE'];
+const safeId = /^[a-z0-9][a-z0-9-]{0,63}$/;
+const iso = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
+const rev = /^[a-f0-9]{40}$/;
+const modes = ['low','elevated','critical'];
+const own = (o,k) => Object.prototype.hasOwnProperty.call(o,k);
+function need(ok,path,why){if(!ok)throw new TypeError(path+': '+why)}
+function shape(o,keys,path){
+  need(o&&typeof o==='object'&&!Array.isArray(o),path,'expected an object');
+  for(const k of keys)need(own(o,k),path,'missing '+k);
+  for(const k of Object.keys(o))need(keys.includes(k),path,'unexpected field '+JSON.stringify(k));
+}
+function integer(v,min,max,p){need(Number.isSafeInteger(v)&&v>=min&&v<=max,p,'expected an integer in '+min+'–'+max)}
+function match(v,r,p){need(typeof v==='string'&&r.test(v),p,'invalid identifier or timestamp')}
+function short(v,p){need(typeof v==='string'&&v.trim().length>0&&v.length<=160&&!/[\x00-\x1f\x7f]/.test(v),p,'expected short plain text')}
+function time(v,p){match(v,iso,p);const d=new Date(v);need(Number.isFinite(+d)&&d.toISOString().replace('.000Z','Z')===v,p,'invalid UTC timestamp');return +d}
+function list(v,min,max,p){need(Array.isArray(v)&&v.length>=min&&v.length<=max,p,'expected '+min+'–'+max+' items')}
+function unique(v,p){need(new Set(v).size===v.length,p,'duplicate id')}
+function pair(n,p){shape(n,['requests','errors'],p);integer(n.requests,0,10000000,p+'.requests');integer(n.errors,0,n.requests,p+'.errors')}
+function checkRun(run){
+  shape(run,['schema','title','release','policy','checkpoints'],'pack');
+  need(run.schema===SCHEMA,'pack.schema','unsupported schema');
+  short(run.title,'pack.title');
+  const {release:r,policy:p,checkpoints:c}=run;
+  shape(r,['id','commit','risk','owner','observer'],'release');
+  match(r.id,safeId,'release.id');match(r.commit,rev,'release.commit');
+  need(modes.includes(r.risk),'release.risk','expected low, elevated or critical');
+  short(r.owner,'release.owner');short(r.observer,'release.observer');
+  shape(p,['id','maxAgeMinutes','segments','lanes'],'policy');
+  match(p.id,safeId,'policy.id');integer(p.maxAgeMinutes,1,1440,'policy.maxAgeMinutes');
+  list(p.segments,1,12,'policy.segments');p.segments.forEach((x,i)=>match(x,safeId,'policy.segments['+i+']'));unique(p.segments,'policy.segments');
+  shape(p.lanes,modes,'policy.lanes');
+  for(const m of modes){
+    const l=p.lanes[m],k='policy.lanes.'+m;
+    shape(l,['minCandidate','minControl','maxErrorBps','maxIncreaseBps','checks'],k);
+    integer(l.minCandidate,1,10000000,k+'.minCandidate');
+    integer(l.minControl,1,10000000,k+'.minControl');
+    integer(l.maxErrorBps,0,10000,k+'.maxErrorBps');
+    integer(l.maxIncreaseBps,0,10000,k+'.maxIncreaseBps');
+    list(l.checks,1,8,k+'.checks');l.checks.forEach(x=>match(x,safeId,k+'.checks'));unique(l.checks,k+'.checks');
+  }
+  for(let i=1;i<modes.length;i++){
+    const a=p.lanes[modes[i-1]],b=p.lanes[modes[i]];
+    need(b.minCandidate>=a.minCandidate&&b.minControl>=a.minControl&&b.maxErrorBps<=a.maxErrorBps&&b.maxIncreaseBps<=a.maxIncreaseBps&&a.checks.every(x=>b.checks.includes(x)),
+      'policy.lanes.'+modes[i],'must be at least as strict as the previous risk lane');
+  }
+  list(c,1,24,'checkpoints');unique(c.map(x=>x?.id),'checkpoints');
+  let prev=-Infinity;
+  for(let i=0;i<c.length;i++){
+    const x=c[i],k='checkpoints['+i+']';
+    shape(x,['id','at','exposure','signals','checks'],k);
+    match(x.id,safeId,k+'.id');const now=time(x.at,k+'.at');
+    need(now>prev,k+'.at','checkpoints must be strictly increasing');prev=now;
+    need(stages.includes(x.exposure),k+'.exposure','expected 5, 25 or 100');
+    list(x.signals,0,12,k+'.signals');unique(x.signals.map(x=>x?.segment),k+'.signals');
+    for(const s of x.signals){
+      const z=k+'.signals';
+      shape(s,['segment','commit','exposure','observedAt','candidate','control'],z);
+      need(p.segments.includes(s.segment),z+'.segment','not in policy');match(s.commit,rev,z+'.commit');
+      need(stages.includes(s.exposure),z+'.exposure','expected 5, 25 or 100');time(s.observedAt,z+'.observedAt');pair(s.candidate,z+'.candidate');pair(s.control,z+'.control');
+    }
+    list(x.checks,0,8,k+'.checks');unique(x.checks.map(x=>x?.id),k+'.checks');
+    for(const s of x.checks){
+      const z=k+'.checks';
+      shape(s,['id','commit','observedAt','status'],z);
+      need(p.lanes.critical.checks.includes(s.id),z+'.id','not in policy');match(s.commit,rev,z+'.commit');time(s.observedAt,z+'.observedAt');
+      need(['pass','fail','unknown'].includes(s.status),z+'.status','expected pass, fail or unknown');
+    }
+  }
+}
+function relBreach(c,b,limit){
+  return 10000n*(BigInt(c.errors)*BigInt(b.requests)-BigInt(b.errors)*BigInt(c.requests)) >
+    BigInt(limit)*BigInt(c.requests)*BigInt(b.requests);
+}
+const absBreach=(c,limit)=>10000n*BigInt(c.errors)>BigInt(limit)*BigInt(c.requests);
+const pct=p=>p.requests?100*p.errors/p.requests:null;
+function ageStatus(signal,release,at,max){
+  if(signal.commit!==release.commit)return 'wrong-commit';
+  const age=time(at,'at')-time(signal.observedAt,'observedAt');
+  return age<0?'future':age>60000*max?'stale':null;
+}
+const hard = new Set(['absolute-error','relative-error','failed-check']);
+const whyText={
+  'missing-signal':'No signal received', 'missing-check':'Required check is absent',
+  'wrong-commit':'Evidence belongs to another commit','wrong-exposure':'Measurement belongs to another rollout stage','future':'Evidence timestamp is after this checkpoint',
+  'stale':'Evidence is older than policy allows','small-candidate':'Too few candidate requests',
+  'small-control':'Too few control requests','absolute-error':'Candidate error rate exceeds its ceiling',
+  'relative-error':'Candidate error rate exceeds the allowed increase over control',
+  'failed-check':'Required check failed','unknown-check':'Required check did not produce a verdict'
+};
+function replay(run,{through=run?.checkpoints?.length}={}){
+  checkRun(run); integer(through,1,run.checkpoints.length,'through');
+  let expected=5,terminal=false;
+  const r=run.release,p=run.policy,l=p.lanes[r.risk],reports=[];
+  for(const x of run.checkpoints.slice(0,through)){
+    need(!terminal,'checkpoint '+x.id,'cannot continue a completed or rolled-back release; start a new replay');
+    need(x.exposure===expected,'checkpoint '+x.id,'expected '+expected+'% exposure after prior decision');
+    const findings=[],segments=[],checks=[];
+    function add(code,subject,owner){findings.push({code,subject,owner,message:whyText[code]})}
+    let pooled={candidate:{errors:0,requests:0},control:{errors:0,requests:0}};
+    let observed=0;
+    for(const seg of p.segments){
+      const s=x.signals.find(n=>n.segment===seg);
+      const out={id:seg,status:'clear',candidate:null,control:null,candidateRate:null,controlRate:null,evidence:s?{commit:s.commit,exposure:s.exposure,observedAt:s.observedAt}:null};
+      segments.push(out);
+      const first=findings.length;
+      const invalid=!s?'missing-signal':ageStatus(s,r,x.at,p.maxAgeMinutes)??(s.exposure!==x.exposure?'wrong-exposure':null);
+      if(invalid)add(invalid,seg,r.observer);
+      else{
+        observed++;
+        for(const k of ['candidate','control']){
+          const copy={requests:s[k].requests,errors:s[k].errors};
+          out[k]=copy;out[k+'Rate']=pct(copy);
+          pooled[k].requests+=copy.requests;pooled[k].errors+=copy.errors;
+        }
+        if(s.candidate.requests<l.minCandidate)add('small-candidate',seg,r.observer);
+        if(s.control.requests<l.minControl)add('small-control',seg,r.observer);
+        if(s.candidate.requests>=l.minCandidate){
+          if(absBreach(s.candidate,l.maxErrorBps))add('absolute-error',seg,r.owner);
+          if(s.control.requests>=l.minControl&&relBreach(s.candidate,s.control,l.maxIncreaseBps))add('relative-error',seg,r.owner);
+        }
+      }
+      const codes=findings.slice(first).map(x=>x.code);
+      out.status=codes.some(c=>hard.has(c))?'breach':codes.length?'insufficient':'clear';
+    }
+    for(const id of l.checks){
+      const s=x.checks.find(n=>n.id===id);
+      const bad=!s?'missing-check':ageStatus(s,r,x.at,p.maxAgeMinutes);
+      if(bad)add(bad,id,r.owner);
+      else if(s.status!=='pass')add(s.status==='fail'?'failed-check':'unknown-check',id,r.owner);
+      checks.push({id,status:bad?'unusable':s.status,evidence:s?{commit:s.commit,observedAt:s.observedAt}:null});
+    }
+    const decision=findings.some(f=>hard.has(f.code))?'ROLLBACK':findings.length?'HOLD':x.exposure===100?'COMPLETE':'ADVANCE';
+    const next=decision==='ADVANCE'?stages[stages.indexOf(x.exposure)+1]:decision==='HOLD'?x.exposure:null;
+    reports.push({id:x.id,at:x.at,exposure:x.exposure,decision,next,findings,segments,checks,aggregate:{segmentsObserved:observed,segmentsRequired:p.segments.length,candidate:pct(pooled.candidate),control:pct(pooled.control)}});
+    terminal=decision==='ROLLBACK'||decision==='COMPLETE'; expected=next;
+  }
+  return {schema:'hyper-agile.rollout-report/v1',release:{...r},policy:{...l,id:p.id,maxAgeMinutes:p.maxAgeMinutes,segments:[...p.segments],checks:[...l.checks]},reports};
+}
+function parsePack(text){
+  need(typeof text==='string'&&new TextEncoder().encode(text).length<=MAX_BYTES,'input','expected JSON under 256 KiB');
+  let o;try{o=JSON.parse(text)}catch{throw new TypeError('input: invalid JSON')}
+  replay(o);return o;
+}
+function exitCode(report){return [0,2,3,0][band.indexOf(report.reports.at(-1).decision)]}
+
+const md = t=>String(t).replace(/[^a-zA-Z0-9 .,:;_%+@/()–→-]/g,c=>'\\'+c);
+const rate = n=>n===null?'not available':(n>0&&n<.01?'<0.01':n.toFixed(2))+'%';
+function decisionMemo(report){
+  const x=report.reports.at(-1),r=report.release,p=report.policy;
+  const lines=['# Rollout decision record','','**Rehearsal only.** Not an authorization to deploy or roll back.','',
+    '- Release: '+md(r.id)+' · '+md(r.risk)+' risk','- Candidate: `'+r.commit+'`','- Policy: '+md(p.id),
+    '- Decision owner: '+md(r.owner),'- Checkpoint: '+x.at+' · '+x.exposure+'% exposure',
+    '- Recommendation: **'+x.decision+'**'+(x.next?' · next exposure '+x.next+'%':''),
+    '', '## Decisions in this replay','',...report.reports.map(x=>'- '+x.at+' · '+x.exposure+'% · '+x.decision),
+    '','## What the policy checked','',
+    'Minimum requests per group: '+p.minCandidate+' candidate / '+p.minControl+' control. Error ceiling: '+p.maxErrorBps/100+'%. Maximum increase: '+p.maxIncreaseBps/100+' percentage points. Freshness: '+p.maxAgeMinutes+' minutes.',
+    '',...x.segments.map(s=>'- '+md(s.id)+': candidate '+rate(s.candidateRate)+'; control '+rate(s.controlRate)+'; '+s.status+(s.evidence?' · observed '+s.evidence.observedAt:'')+(s.evidence&&s.evidence.commit!==r.commit?' · different commit: `'+s.evidence.commit+'`':'')),
+    '',...x.checks.map(c=>'- Required check '+md(c.id)+': '+c.status), '', '## Owner handoff',''];
+  for(const f of x.findings)lines.push('- **'+md(f.subject)+':** '+md(f.message)+'. Owner: '+md(f.owner)+'.');
+  if(!x.findings.length)lines.push('- Review the proposed next step and continue watching the configured cohorts.');
+  lines.push('','## Carry forward into the quality loop','');
+  if(x.decision==='ROLLBACK')lines.push('- Decision owner: confirm impact and recovery actions in the approved release process.','- After triage: add a regression case for the affected cohort or failed operating check. Record what would have caught it earlier.');
+  else if(x.decision==='HOLD')lines.push('- Recollect or repair the missing evidence at the same exposure. Do not convert missing evidence into a passing result.');
+  else lines.push('- Keep the observed cohort baselines. Revisit the policy if these thresholds are noisy or miss user harm.');
+  lines.push('- Human decision and rationale: ____________________','- Follow-up owner and tracking reference: ____________________','','Data and policy were supplied, not authenticated. Threshold breaches are signals, not a root-cause finding.','');
+  return lines.join('\n');
+}
+
+const fixtures = {"hidden-cohort":{"schema":"hyper-agile.rollout/v1","title":"The green average hides an Android regression","release":{"id":"checkout-v27","commit":"0123456789abcdef0123456789abcdef01234567","risk":"elevated","owner":"Checkout release lead","observer":"On-call engineer"},"policy":{"id":"checkout-rollout-v1","maxAgeMinutes":15,"segments":["web","android"],"lanes":{"low":{"minCandidate":100,"minControl":100,"maxErrorBps":150,"maxIncreaseBps":100,"checks":["rollback-ready"]},"elevated":{"minCandidate":200,"minControl":200,"maxErrorBps":100,"maxIncreaseBps":50,"checks":["rollback-ready","checkout-contract"]},"critical":{"minCandidate":500,"minControl":500,"maxErrorBps":80,"maxIncreaseBps":30,"checks":["rollback-ready","checkout-contract","recovery-rehearsal"]}}},"checkpoints":[{"id":"pilot","at":"2026-12-05T15:05:00Z","exposure":5,"signals":[{"segment":"web","exposure":5,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:04:00Z","candidate":{"requests":4000,"errors":12},"control":{"requests":4000,"errors":12}},{"segment":"android","exposure":5,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:04:00Z","candidate":{"requests":400,"errors":1},"control":{"requests":400,"errors":1}}],"checks":[{"id":"rollback-ready","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:04:00Z","status":"pass"},{"id":"checkout-contract","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:04:00Z","status":"pass"}]},{"id":"widen","at":"2026-12-05T15:15:00Z","exposure":25,"signals":[{"segment":"web","exposure":25,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:14:00Z","candidate":{"requests":4000,"errors":12},"control":{"requests":4000,"errors":12}},{"segment":"android","exposure":25,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:14:00Z","candidate":{"requests":400,"errors":12},"control":{"requests":400,"errors":1}}],"checks":[{"id":"rollback-ready","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:14:00Z","status":"pass"},{"id":"checkout-contract","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:14:00Z","status":"pass"}]}]},"not-enough-traffic":{"schema":"hyper-agile.rollout/v1","title":"Zero errors, but too little evidence","release":{"id":"checkout-v27","commit":"0123456789abcdef0123456789abcdef01234567","risk":"elevated","owner":"Checkout release lead","observer":"On-call engineer"},"policy":{"id":"checkout-rollout-v1","maxAgeMinutes":15,"segments":["web","android"],"lanes":{"low":{"minCandidate":100,"minControl":100,"maxErrorBps":150,"maxIncreaseBps":100,"checks":["rollback-ready"]},"elevated":{"minCandidate":200,"minControl":200,"maxErrorBps":100,"maxIncreaseBps":50,"checks":["rollback-ready","checkout-contract"]},"critical":{"minCandidate":500,"minControl":500,"maxErrorBps":80,"maxIncreaseBps":30,"checks":["rollback-ready","checkout-contract","recovery-rehearsal"]}}},"checkpoints":[{"id":"early","at":"2026-12-05T15:05:00Z","exposure":5,"signals":[{"segment":"web","exposure":5,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:04:00Z","candidate":{"requests":4000,"errors":12},"control":{"requests":4000,"errors":12}},{"segment":"android","exposure":5,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:04:00Z","candidate":{"requests":31,"errors":0},"control":{"requests":400,"errors":1}}],"checks":[{"id":"rollback-ready","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:04:00Z","status":"pass"},{"id":"checkout-contract","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:04:00Z","status":"pass"}]},{"id":"retry","at":"2026-12-05T15:15:00Z","exposure":5,"signals":[{"segment":"web","exposure":5,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:14:00Z","candidate":{"requests":4000,"errors":12},"control":{"requests":4000,"errors":12}},{"segment":"android","exposure":5,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:14:00Z","candidate":{"requests":400,"errors":1},"control":{"requests":400,"errors":1}}],"checks":[{"id":"rollback-ready","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:14:00Z","status":"pass"},{"id":"checkout-contract","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:14:00Z","status":"pass"}]},{"id":"widen","at":"2026-12-05T15:25:00Z","exposure":25,"signals":[{"segment":"web","exposure":25,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:24:00Z","candidate":{"requests":4000,"errors":12},"control":{"requests":4000,"errors":12}},{"segment":"android","exposure":25,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:24:00Z","candidate":{"requests":400,"errors":1},"control":{"requests":400,"errors":1}}],"checks":[{"id":"rollback-ready","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:24:00Z","status":"pass"},{"id":"checkout-contract","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:24:00Z","status":"pass"}]},{"id":"full","at":"2026-12-05T15:35:00Z","exposure":100,"signals":[{"segment":"web","exposure":100,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:34:00Z","candidate":{"requests":4000,"errors":12},"control":{"requests":4000,"errors":12}},{"segment":"android","exposure":100,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:34:00Z","candidate":{"requests":400,"errors":1},"control":{"requests":400,"errors":1}}],"checks":[{"id":"rollback-ready","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:34:00Z","status":"pass"},{"id":"checkout-contract","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:34:00Z","status":"pass"}]}]},"previous-build":{"schema":"hyper-agile.rollout/v1","title":"A green signal from the previous commit","release":{"id":"checkout-v27","commit":"0123456789abcdef0123456789abcdef01234567","risk":"elevated","owner":"Checkout release lead","observer":"On-call engineer"},"policy":{"id":"checkout-rollout-v1","maxAgeMinutes":15,"segments":["web","android"],"lanes":{"low":{"minCandidate":100,"minControl":100,"maxErrorBps":150,"maxIncreaseBps":100,"checks":["rollback-ready"]},"elevated":{"minCandidate":200,"minControl":200,"maxErrorBps":100,"maxIncreaseBps":50,"checks":["rollback-ready","checkout-contract"]},"critical":{"minCandidate":500,"minControl":500,"maxErrorBps":80,"maxIncreaseBps":30,"checks":["rollback-ready","checkout-contract","recovery-rehearsal"]}}},"checkpoints":[{"id":"wrong-build","at":"2026-12-05T15:05:00Z","exposure":5,"signals":[{"segment":"web","exposure":5,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:04:00Z","candidate":{"requests":4000,"errors":12},"control":{"requests":4000,"errors":12}},{"segment":"android","exposure":5,"commit":"ffffffffffffffffffffffffffffffffffffffff","observedAt":"2026-12-05T15:04:00Z","candidate":{"requests":400,"errors":1},"control":{"requests":400,"errors":1}}],"checks":[{"id":"rollback-ready","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:04:00Z","status":"pass"},{"id":"checkout-contract","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:04:00Z","status":"pass"}]},{"id":"recollected","at":"2026-12-05T15:15:00Z","exposure":5,"signals":[{"segment":"web","exposure":5,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:14:00Z","candidate":{"requests":4000,"errors":12},"control":{"requests":4000,"errors":12}},{"segment":"android","exposure":5,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:14:00Z","candidate":{"requests":400,"errors":1},"control":{"requests":400,"errors":1}}],"checks":[{"id":"rollback-ready","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:14:00Z","status":"pass"},{"id":"checkout-contract","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:14:00Z","status":"pass"}]},{"id":"widen","at":"2026-12-05T15:25:00Z","exposure":25,"signals":[{"segment":"web","exposure":25,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:24:00Z","candidate":{"requests":4000,"errors":12},"control":{"requests":4000,"errors":12}},{"segment":"android","exposure":25,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:24:00Z","candidate":{"requests":400,"errors":1},"control":{"requests":400,"errors":1}}],"checks":[{"id":"rollback-ready","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:24:00Z","status":"pass"},{"id":"checkout-contract","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:24:00Z","status":"pass"}]},{"id":"full","at":"2026-12-05T15:35:00Z","exposure":100,"signals":[{"segment":"web","exposure":100,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:34:00Z","candidate":{"requests":4000,"errors":12},"control":{"requests":4000,"errors":12}},{"segment":"android","exposure":100,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:34:00Z","candidate":{"requests":400,"errors":1},"control":{"requests":400,"errors":1}}],"checks":[{"id":"rollback-ready","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:34:00Z","status":"pass"},{"id":"checkout-contract","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:34:00Z","status":"pass"}]}]},"healthy":{"schema":"hyper-agile.rollout/v1","title":"The rollout clears each checkpoint","release":{"id":"checkout-v27","commit":"0123456789abcdef0123456789abcdef01234567","risk":"elevated","owner":"Checkout release lead","observer":"On-call engineer"},"policy":{"id":"checkout-rollout-v1","maxAgeMinutes":15,"segments":["web","android"],"lanes":{"low":{"minCandidate":100,"minControl":100,"maxErrorBps":150,"maxIncreaseBps":100,"checks":["rollback-ready"]},"elevated":{"minCandidate":200,"minControl":200,"maxErrorBps":100,"maxIncreaseBps":50,"checks":["rollback-ready","checkout-contract"]},"critical":{"minCandidate":500,"minControl":500,"maxErrorBps":80,"maxIncreaseBps":30,"checks":["rollback-ready","checkout-contract","recovery-rehearsal"]}}},"checkpoints":[{"id":"pilot","at":"2026-12-05T15:05:00Z","exposure":5,"signals":[{"segment":"web","exposure":5,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:04:00Z","candidate":{"requests":4000,"errors":12},"control":{"requests":4000,"errors":12}},{"segment":"android","exposure":5,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:04:00Z","candidate":{"requests":400,"errors":1},"control":{"requests":400,"errors":1}}],"checks":[{"id":"rollback-ready","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:04:00Z","status":"pass"},{"id":"checkout-contract","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:04:00Z","status":"pass"}]},{"id":"widen","at":"2026-12-05T15:15:00Z","exposure":25,"signals":[{"segment":"web","exposure":25,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:14:00Z","candidate":{"requests":4000,"errors":12},"control":{"requests":4000,"errors":12}},{"segment":"android","exposure":25,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:14:00Z","candidate":{"requests":400,"errors":1},"control":{"requests":400,"errors":1}}],"checks":[{"id":"rollback-ready","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:14:00Z","status":"pass"},{"id":"checkout-contract","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:14:00Z","status":"pass"}]},{"id":"full","at":"2026-12-05T15:25:00Z","exposure":100,"signals":[{"segment":"web","exposure":100,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:24:00Z","candidate":{"requests":4000,"errors":12},"control":{"requests":4000,"errors":12}},{"segment":"android","exposure":100,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:24:00Z","candidate":{"requests":400,"errors":1},"control":{"requests":400,"errors":1}}],"checks":[{"id":"rollback-ready","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:24:00Z","status":"pass"},{"id":"checkout-contract","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:24:00Z","status":"pass"}]}]},"guardrail-failed":{"schema":"hyper-agile.rollout/v1","title":"Healthy metrics, but the rollback drill failed","release":{"id":"checkout-v27","commit":"0123456789abcdef0123456789abcdef01234567","risk":"elevated","owner":"Checkout release lead","observer":"On-call engineer"},"policy":{"id":"checkout-rollout-v1","maxAgeMinutes":15,"segments":["web","android"],"lanes":{"low":{"minCandidate":100,"minControl":100,"maxErrorBps":150,"maxIncreaseBps":100,"checks":["rollback-ready"]},"elevated":{"minCandidate":200,"minControl":200,"maxErrorBps":100,"maxIncreaseBps":50,"checks":["rollback-ready","checkout-contract"]},"critical":{"minCandidate":500,"minControl":500,"maxErrorBps":80,"maxIncreaseBps":30,"checks":["rollback-ready","checkout-contract","recovery-rehearsal"]}}},"checkpoints":[{"id":"failed-drill","at":"2026-12-05T15:05:00Z","exposure":5,"signals":[{"segment":"web","exposure":5,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:04:00Z","candidate":{"requests":4000,"errors":12},"control":{"requests":4000,"errors":12}},{"segment":"android","exposure":5,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:04:00Z","candidate":{"requests":400,"errors":1},"control":{"requests":400,"errors":1}}],"checks":[{"id":"rollback-ready","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:04:00Z","status":"fail"},{"id":"checkout-contract","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:04:00Z","status":"pass"}]}]},"stale-data":{"schema":"hyper-agile.rollout/v1","title":"The dashboard stopped updating","release":{"id":"checkout-v27","commit":"0123456789abcdef0123456789abcdef01234567","risk":"elevated","owner":"Checkout release lead","observer":"On-call engineer"},"policy":{"id":"checkout-rollout-v1","maxAgeMinutes":15,"segments":["web","android"],"lanes":{"low":{"minCandidate":100,"minControl":100,"maxErrorBps":150,"maxIncreaseBps":100,"checks":["rollback-ready"]},"elevated":{"minCandidate":200,"minControl":200,"maxErrorBps":100,"maxIncreaseBps":50,"checks":["rollback-ready","checkout-contract"]},"critical":{"minCandidate":500,"minControl":500,"maxErrorBps":80,"maxIncreaseBps":30,"checks":["rollback-ready","checkout-contract","recovery-rehearsal"]}}},"checkpoints":[{"id":"stale","at":"2026-12-05T15:25:00Z","exposure":5,"signals":[{"segment":"web","exposure":5,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:00:00Z","candidate":{"requests":4000,"errors":12},"control":{"requests":4000,"errors":12}},{"segment":"android","exposure":5,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:00:00Z","candidate":{"requests":400,"errors":1},"control":{"requests":400,"errors":1}}],"checks":[{"id":"rollback-ready","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:24:00Z","status":"pass"},{"id":"checkout-contract","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:24:00Z","status":"pass"}]},{"id":"refreshed","at":"2026-12-05T15:35:00Z","exposure":5,"signals":[{"segment":"web","exposure":5,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:34:00Z","candidate":{"requests":4000,"errors":12},"control":{"requests":4000,"errors":12}},{"segment":"android","exposure":5,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:34:00Z","candidate":{"requests":400,"errors":1},"control":{"requests":400,"errors":1}}],"checks":[{"id":"rollback-ready","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:34:00Z","status":"pass"},{"id":"checkout-contract","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:34:00Z","status":"pass"}]},{"id":"widen","at":"2026-12-05T15:45:00Z","exposure":25,"signals":[{"segment":"web","exposure":25,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:44:00Z","candidate":{"requests":4000,"errors":12},"control":{"requests":4000,"errors":12}},{"segment":"android","exposure":25,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:44:00Z","candidate":{"requests":400,"errors":1},"control":{"requests":400,"errors":1}}],"checks":[{"id":"rollback-ready","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:44:00Z","status":"pass"},{"id":"checkout-contract","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:44:00Z","status":"pass"}]},{"id":"full","at":"2026-12-05T15:55:00Z","exposure":100,"signals":[{"segment":"web","exposure":100,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:54:00Z","candidate":{"requests":4000,"errors":12},"control":{"requests":4000,"errors":12}},{"segment":"android","exposure":100,"commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:54:00Z","candidate":{"requests":400,"errors":1},"control":{"requests":400,"errors":1}}],"checks":[{"id":"rollback-ready","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:54:00Z","status":"pass"},{"id":"checkout-contract","commit":"0123456789abcdef0123456789abcdef01234567","observedAt":"2026-12-05T15:54:00Z","status":"pass"}]}]}};
+const el=id=>document.getElementById(id);
+const labels={
+  'hidden-cohort':['The green dashboard','Start with the pooled error rate. Would you widen from this checkpoint?'],
+  'not-enough-traffic':['The quiet canary','No Android candidate requests failed in the first window. Is that enough?'],
+  'previous-build':['The wrong build','A green measurement only helps if it came from the candidate being evaluated.'],
+  'healthy':['The steady rollout','Follow the candidate through three observation checkpoints.'],
+  'guardrail-failed':['The failed recovery check','App metrics pass. What happens when a mandatory recovery check fails?'],
+  'stale-data':['The stale dashboard','Are these readings current enough to use at the checkpoint?']
+};
+let key='hidden-cohort',pack=fixtures[key],stage=0,revealed=false,inspecting=false,guess='';
+const htmlEscape=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pctText=n=>n===null?'Unavailable':(n===0?'0':n<.01?'<0.01':n.toFixed(2))+'%';
+const e=htmlEscape,pretty=s=>s==='web'?'Web':s==='android'?'Android':s.replaceAll('-',' ');
+const phrasing={ADVANCE:'Advance',HOLD:'Hold',ROLLBACK:'Roll back',COMPLETE:'Complete'};
+function download(name,object){
+  const url=URL.createObjectURL(new Blob([typeof object==='string'?object:JSON.stringify(object,null,2)+'\n'],{type:name.endsWith('.md')?'text/markdown':'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function library(){
+  el('cases').replaceChildren();
+  for(const [i,k] of Object.keys(fixtures).entries()){
+    const b=document.createElement('button');b.type='button';b.className='case';
+    b.setAttribute('aria-current',String(k===key));
+    b.innerHTML='<em aria-hidden="true">'+String(i+1).padStart(2,'0')+'</em><span>'+e(labels[k][0])+'</span>';
+    b.addEventListener('click',()=>{select(k,fixtures[k]);el('deck').focus()});
+    el('cases').append(b);
+  }
+}
+function select(k,scenario){
+  key=k;pack=scenario;stage=0;revealed=false;inspecting=false;guess='';
+  el('error').hidden=true;library();render();
+}
+function segmentCards(segments,withVerdict){
+  return segments.map(s=>{
+    const bar=(v,bad)=>'<div aria-hidden="true" class="meter'+(bad?' bad':'')+'"><i style="width:'+Math.min(100,Math.max(0,(v??0)*25))+'%"></i></div>';
+    const has=s.candidate;
+    return '<article class="signal'+(withVerdict&&s.status==='breach'?' breach':'')+'"><h4>'+e(pretty(s.id))+'</h4>'+
+      (has?'<div>Candidate <strong>'+e(pctText(s.candidateRate))+'</strong> · '+s.candidate.errors+'/'+s.candidate.requests+bar(s.candidateRate,withVerdict&&s.status==='breach')+
+      '</div><div>Control <strong>'+e(pctText(s.controlRate))+'</strong> · '+s.control.errors+'/'+s.control.requests+bar(s.controlRate,false)+'</div>'
+      :'<p class="note">No usable measurement at this checkpoint.</p>')+'</article>';
+  }).join('');
+}
+function report(){
+  return replay(pack,{through:stage+1});
+}
+function render(){
+  const r=report(),x=r.reports.at(-1),p=r.policy;
+  const [title,hint]=key?labels[key]:[pack.title,'Imported scenario. Review its policy before drawing a conclusion.'];
+  const cohortCount=x.aggregate.segmentsObserved+'/'+x.aggregate.segmentsRequired;
+  const aggregateLabel=x.aggregate.segmentsObserved<x.aggregate.segmentsRequired?'Partial pooled error rate':'Pooled error rate';
+  const result=phrasing[x.decision];const guesses=x.exposure===100?['COMPLETE','HOLD','ROLLBACK']:['ADVANCE','HOLD','ROLLBACK'];
+  const next=r.reports.length<pack.checkpoints.length;
+  let feedback=guess?(guess===x.decision?'You made the same call as the policy.':'The policy recommends '+result.toLowerCase()+'.'):'Policy recommendation: '+result.toLowerCase()+'.';
+  if(x.decision==='ROLLBACK')feedback+=' Review the breached evidence with the release owner; this lab never executes a rollback.';
+  else if(x.decision==='HOLD')feedback+=' Stay at '+x.exposure+'% and resolve the evidence gap before widening.';
+  else if(x.decision==='COMPLETE')feedback+=' All configured checks cleared at full exposure. Continue monitoring.';
+  else feedback+=' The checks clear this checkpoint for a proposed move to '+x.next+'%.';
+  el('deck').innerHTML=
+    '<header class="deck-head"><p class="eyebrow">'+(key?'RECORDED SIMULATION':'IMPORTED REHEARSAL')+'</p><h2 id="scenario-title">'+e(title)+'</h2><p class="context">'+e(hint)+'</p>'+
+    '<ol class="checkpoints" aria-label="Checkpoints">'+pack.checkpoints.map((d,i)=>'<li class="cp'+(i===stage?' current':'')+'"'+(i===stage?' aria-current="step"':'')+'>'+(i+1)+'. '+(i<=stage?d.exposure+'% exposure':'Checkpoint')+'</li>').join('')+'</ol></header>'+
+    '<div class="content"><p class="eyebrow">CHECKPOINT '+(stage+1)+' OF '+pack.checkpoints.length+' · '+e(r.release.risk.toUpperCase())+' RISK</p>'+
+    '<h3>'+aggregateLabel+'</h3><div class="numbers"><div class="number"><span class="label">CANDIDATE</span><strong>'+e(pctText(x.aggregate.candidate))+'</strong></div><div class="number"><span class="label">REFERENCE CONTROL</span><strong>'+e(pctText(x.aggregate.control))+'</strong></div></div>'+
+    '<p class="note">'+cohortCount+' customer groups reported usable measurements. The pooled rate is context, not a release gate.</p>'+
+    '<details class="policy-box"'+(inspecting?' open':'')+'><summary>Inspect per-group evidence and criteria</summary><p>Per group: at least '+p.minCandidate+' candidate and '+p.minControl+' control requests. Ceiling: '+p.maxErrorBps/100+'% errors; no more than '+p.maxIncreaseBps/100+' percentage points over control. Evidence must match the candidate commit and stage, and be at most '+p.maxAgeMinutes+' minutes old. Bars show 0–4%; larger values are clipped at the right edge.</p>'+
+    '<div class="signal-grid">'+segmentCards(x.segments,revealed)+'</div>'+
+    '<p>Required checks: '+x.checks.map(c=>e(pretty(c.id)+': '+c.status)).join(' · ')+'</p></details>'+
+    (revealed?'<div id="verdict" tabindex="-1" class="result '+(x.decision==='ROLLBACK'?'bad':x.decision==='HOLD'?'hold':'')+'"><p class="eyebrow">RECOMMENDATION · '+e(x.at)+'</p><h3>'+result+'</h3><p>'+e(feedback)+'</p></div>'+
+      (x.findings.length?'<h3>What drove the decision</h3><ul class="finding-list">'+x.findings.map(f=>'<li><b>'+e(pretty(f.subject))+'</b> · '+e(f.message)+'<br><small>Next owner: '+e(f.owner)+'</small></li>').join('')+'</ul>':
+        '<p class="note">All configured checks passed for this checkpoint. That is not a guarantee of future performance.</p>')+
+      '<div class="actions">'+(next?'<button id="continue" type="button" class="primary">Open next checkpoint</button>':'')+'<button id="export" type="button" class="secondary">Download JSON receipt</button><button id="export-memo" type="button" class="secondary">Download handoff note</button><button id="restart" type="button" class="secondary">Replay from start</button></div>'
+      :'<fieldset class="guess"><legend>What would you recommend?</legend><div class="actions">'+
+        guesses.map(g=>'<button class="option'+(g===guess?' active':'')+'" type="button" data-guess="'+g+'" aria-pressed="'+(g===guess)+'">'+phrasing[g]+'</button>').join('')+'</div></fieldset>'+
+      '<button type="button" id="reveal" class="primary">Reveal policy decision</button>')+'</div>';
+  const details=el('deck').querySelector('details');
+  details.addEventListener('toggle',()=>{inspecting=details.open});
+  el('deck').querySelectorAll('[data-guess]').forEach(b=>b.addEventListener('click',()=>{
+    guess=b.dataset.guess;
+    el('deck').querySelectorAll('[data-guess]').forEach(item=>{const on=item.dataset.guess===guess;item.classList.toggle('active',on);item.setAttribute('aria-pressed',String(on))});
+    el('announcement').textContent='Prediction: '+phrasing[guess];
+  }));
+  el('reveal')?.addEventListener('click',()=>{revealed=true;inspecting=details.open;render();el('verdict').focus()});
+  el('continue')?.addEventListener('click',()=>{stage++;revealed=false;guess='';inspecting=false;render();el('deck').focus()});
+  el('export')?.addEventListener('click',()=>download(r.release.id+'-receipt.json',{...r,usage:'historical-rehearsal',attribution:'supplied and not authenticated',lastPrediction:guess||null}));
+  el('export-memo')?.addEventListener('click',()=>download(r.release.id+'-decision.md',decisionMemo(r)));
+  el('restart')?.addEventListener('click',()=>{select(key,pack);el('deck').focus()});
+}
+el('download-pack').addEventListener('click',()=>download(pack.release.id+'-scenario.json',pack));
+el('import-pack').addEventListener('change',async ev=>{
+  const f=ev.target.files[0];if(!f)return;
+  try{
+    if(f.size>MAX_BYTES)throw Error('Import must be under 256 KiB.');
+    const incoming=parsePack(await f.text());select(null,incoming);el('deck').focus();el('announcement').textContent='Imported scenario: '+incoming.title;
+  }catch(error){el('error').textContent=error.message;el('error').hidden=false}
+  finally{ev.target.value=''}
+});
+library();render();
+</script>
+</body></html>

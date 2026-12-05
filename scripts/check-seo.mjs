@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile, readdir } from "node:fs/promises";
+import { readFile, readdir, stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { labRouteAliases } from "./export-lab-route-aliases.mjs";
 
@@ -69,8 +69,8 @@ for (const url of urls) {
 
 // Catch new exported pages accidentally omitted from the sitemap.
 const toolPreviews = [
-  ...["toolkit","workbench","scenario-studio","eval-pack-builder","judge-calibration","eval-regression","release-confidence"].map(route=>`tools/${route}.html`),
-  ...["toolkit","workbench","scenario","pack","judge","regression","brief"].map(asset=>`tools-assets/${asset}.html`),
+  ...["toolkit","workbench","scenario-studio","eval-pack-builder","judge-calibration","eval-regression","release-confidence","rollout-lab"].map(route=>`tools/${route}.html`),
+  ...["toolkit","workbench","scenario","pack","judge","regression","brief","rollout"].map(asset=>`tools-assets/${asset}.html`),
 ];
 for (const file of toolPreviews) {
   assert.ok(!exportedPages.has(file), `Preview indexed in sitemap: ${file}`);
@@ -93,6 +93,7 @@ for (const route of ["consulting", "training"]) {
   assert.ok(!urls.some((url) => new URL(url).pathname === `/${route}`), `Retired route in sitemap: ${route}`);
 }
 for (const file of files.filter((file) => /\.(html|txt|xml|js)$/.test(file))) {
+  if (!(await stat(`${output}/${file}`)).isFile()) continue;
   const content = await read(file);
   assert.doesNotMatch(content, /consulting|consultation|organizational-consulting/i, `Retired sales content: ${file}`);
   assert.doesNotMatch(content, /href=["']\/(consulting|training)(?:[/?#"'])/i, `Retired sales link: ${file}`);

@@ -1,3 +1,4 @@
+import {renderHtml as renderRollout} from '../tools-src/rollout/build.mjs';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
@@ -35,3 +36,9 @@ for (const [id,scripts] of Object.entries(tools)) {
     if(await readFile(file,'utf8')!==html)throw new Error(`Outdated ${id} browser build`);
   }else await writeFile(file,html);
 }
+
+const rolloutFile=new URL('rollout.html',dest);
+const rollout=renderRollout();
+if(process.argv.includes('--check')){
+  if(await readFile(rolloutFile,'utf8')!==rollout)throw new Error('Outdated rollout browser build');
+}else await writeFile(rolloutFile,rollout);

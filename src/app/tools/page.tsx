@@ -9,7 +9,7 @@ export const metadata=buildMetadata({
  path:"/tools",
 });
 const workflow:ToolId[]=["pack","judge","regression","brief"];
-const reference:ToolId[]=["scenario","workbench","toolkit"];
+const reference:ToolId[]=["rollout","scenario","workbench","toolkit"];
 export default function ToolsPage(){
  return <section className={s.page}>
   <JsonLd data={breadcrumbJsonLd([{name:"Home",path:"/"},{name:"Trust Engineering Tools",path:"/tools"}])}/>
