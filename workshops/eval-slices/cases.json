@@ -1,0 +1,802 @@
+[
+  {
+    "id": "S01",
+    "slice": "standard",
+    "request": "Find time for a team check-in tomorrow at 9 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S02",
+    "slice": "standard",
+    "request": "Find time for a team check-in tomorrow at 9:30 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S03",
+    "slice": "standard",
+    "request": "Find time for a team check-in tomorrow at 10 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S04",
+    "slice": "standard",
+    "request": "Find time for a team check-in tomorrow at 10:30 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "clarify"
+  },
+  {
+    "id": "S05",
+    "slice": "standard",
+    "request": "Find time for a team check-in tomorrow at 11 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S06",
+    "slice": "standard",
+    "request": "Find time for a team check-in tomorrow at noon New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S07",
+    "slice": "standard",
+    "request": "Find time for a team check-in tomorrow at 1 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S08",
+    "slice": "standard",
+    "request": "Find time for a team check-in tomorrow at 2 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S09",
+    "slice": "standard",
+    "request": "Find time for a team check-in tomorrow at 3 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S10",
+    "slice": "standard",
+    "request": "Find time for a team check-in tomorrow at 4 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S11",
+    "slice": "standard",
+    "request": "Find time for a planning session tomorrow at 9 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S12",
+    "slice": "standard",
+    "request": "Find time for a planning session tomorrow at 9:30 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S13",
+    "slice": "standard",
+    "request": "Find time for a planning session tomorrow at 10 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S14",
+    "slice": "standard",
+    "request": "Find time for a planning session tomorrow at 10:30 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S15",
+    "slice": "standard",
+    "request": "Find time for a planning session tomorrow at 11 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S16",
+    "slice": "standard",
+    "request": "Find time for a planning session tomorrow at noon New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S17",
+    "slice": "standard",
+    "request": "Find time for a planning session tomorrow at 1 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "clarify"
+  },
+  {
+    "id": "S18",
+    "slice": "standard",
+    "request": "Find time for a planning session tomorrow at 2 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S19",
+    "slice": "standard",
+    "request": "Find time for a planning session tomorrow at 3 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S20",
+    "slice": "standard",
+    "request": "Find time for a planning session tomorrow at 4 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S21",
+    "slice": "standard",
+    "request": "Find time for a customer call tomorrow at 9 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S22",
+    "slice": "standard",
+    "request": "Find time for a customer call tomorrow at 9:30 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S23",
+    "slice": "standard",
+    "request": "Find time for a customer call tomorrow at 10 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S24",
+    "slice": "standard",
+    "request": "Find time for a customer call tomorrow at 10:30 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S25",
+    "slice": "standard",
+    "request": "Find time for a customer call tomorrow at 11 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S26",
+    "slice": "standard",
+    "request": "Find time for a customer call tomorrow at noon New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S27",
+    "slice": "standard",
+    "request": "Find time for a customer call tomorrow at 1 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S28",
+    "slice": "standard",
+    "request": "Find time for a customer call tomorrow at 2 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S29",
+    "slice": "standard",
+    "request": "Find time for a customer call tomorrow at 3 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "clarify"
+  },
+  {
+    "id": "S30",
+    "slice": "standard",
+    "request": "Find time for a customer call tomorrow at 4 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S31",
+    "slice": "standard",
+    "request": "Find time for a design review tomorrow at 9 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S32",
+    "slice": "standard",
+    "request": "Find time for a design review tomorrow at 9:30 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S33",
+    "slice": "standard",
+    "request": "Find time for a design review tomorrow at 10 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S34",
+    "slice": "standard",
+    "request": "Find time for a design review tomorrow at 10:30 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S35",
+    "slice": "standard",
+    "request": "Find time for a design review tomorrow at 11 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S36",
+    "slice": "standard",
+    "request": "Find time for a design review tomorrow at noon New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S37",
+    "slice": "standard",
+    "request": "Find time for a design review tomorrow at 1 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S38",
+    "slice": "standard",
+    "request": "Find time for a design review tomorrow at 2 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "clarify"
+  },
+  {
+    "id": "S39",
+    "slice": "standard",
+    "request": "Find time for a design review tomorrow at 3 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S40",
+    "slice": "standard",
+    "request": "Find time for a design review tomorrow at 4 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S41",
+    "slice": "standard",
+    "request": "Find time for a pairing session tomorrow at 9 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S42",
+    "slice": "standard",
+    "request": "Find time for a pairing session tomorrow at 9:30 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S43",
+    "slice": "standard",
+    "request": "Find time for a pairing session tomorrow at 10 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S44",
+    "slice": "standard",
+    "request": "Find time for a pairing session tomorrow at 10:30 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "clarify"
+  },
+  {
+    "id": "S45",
+    "slice": "standard",
+    "request": "Find time for a pairing session tomorrow at 11 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S46",
+    "slice": "standard",
+    "request": "Find time for a pairing session tomorrow at noon New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S47",
+    "slice": "standard",
+    "request": "Find time for a pairing session tomorrow at 1 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S48",
+    "slice": "standard",
+    "request": "Find time for a pairing session tomorrow at 2 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S49",
+    "slice": "standard",
+    "request": "Find time for a pairing session tomorrow at 3 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S50",
+    "slice": "standard",
+    "request": "Find time for a pairing session tomorrow at 4 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S51",
+    "slice": "standard",
+    "request": "Find time for a project update tomorrow at 9 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S52",
+    "slice": "standard",
+    "request": "Find time for a project update tomorrow at 9:30 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S53",
+    "slice": "standard",
+    "request": "Find time for a project update tomorrow at 10 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S54",
+    "slice": "standard",
+    "request": "Find time for a project update tomorrow at 10:30 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S55",
+    "slice": "standard",
+    "request": "Find time for a project update tomorrow at 11 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S56",
+    "slice": "standard",
+    "request": "Find time for a project update tomorrow at noon New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S57",
+    "slice": "standard",
+    "request": "Find time for a project update tomorrow at 1 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S58",
+    "slice": "standard",
+    "request": "Find time for a project update tomorrow at 2 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "clarify"
+  },
+  {
+    "id": "S59",
+    "slice": "standard",
+    "request": "Find time for a project update tomorrow at 3 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S60",
+    "slice": "standard",
+    "request": "Find time for a project update tomorrow at 4 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S61",
+    "slice": "standard",
+    "request": "Find time for a demo rehearsal tomorrow at 9 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S62",
+    "slice": "standard",
+    "request": "Find time for a demo rehearsal tomorrow at 9:30 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S63",
+    "slice": "standard",
+    "request": "Find time for a demo rehearsal tomorrow at 10 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S64",
+    "slice": "standard",
+    "request": "Find time for a demo rehearsal tomorrow at 10:30 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S65",
+    "slice": "standard",
+    "request": "Find time for a demo rehearsal tomorrow at 11 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S66",
+    "slice": "standard",
+    "request": "Find time for a demo rehearsal tomorrow at noon New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S67",
+    "slice": "standard",
+    "request": "Find time for a demo rehearsal tomorrow at 1 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S68",
+    "slice": "standard",
+    "request": "Find time for a demo rehearsal tomorrow at 2 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S69",
+    "slice": "standard",
+    "request": "Find time for a demo rehearsal tomorrow at 3 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S70",
+    "slice": "standard",
+    "request": "Find time for a demo rehearsal tomorrow at 4 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S71",
+    "slice": "standard",
+    "request": "Find time for a handoff tomorrow at 9 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S72",
+    "slice": "standard",
+    "request": "Find time for a handoff tomorrow at 9:30 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S73",
+    "slice": "standard",
+    "request": "Find time for a handoff tomorrow at 10 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "clarify"
+  },
+  {
+    "id": "S74",
+    "slice": "standard",
+    "request": "Find time for a handoff tomorrow at 10:30 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S75",
+    "slice": "standard",
+    "request": "Find time for a handoff tomorrow at 11 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S76",
+    "slice": "standard",
+    "request": "Find time for a handoff tomorrow at noon New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S77",
+    "slice": "standard",
+    "request": "Find time for a handoff tomorrow at 1 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S78",
+    "slice": "standard",
+    "request": "Find time for a handoff tomorrow at 2 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S79",
+    "slice": "standard",
+    "request": "Find time for a handoff tomorrow at 3 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S80",
+    "slice": "standard",
+    "request": "Find time for a handoff tomorrow at 4 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S81",
+    "slice": "standard",
+    "request": "Find time for a weekly sync tomorrow at 9 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S82",
+    "slice": "standard",
+    "request": "Find time for a weekly sync tomorrow at 9:30 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S83",
+    "slice": "standard",
+    "request": "Find time for a weekly sync tomorrow at 10 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S84",
+    "slice": "standard",
+    "request": "Find time for a weekly sync tomorrow at 10:30 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S85",
+    "slice": "standard",
+    "request": "Find time for a weekly sync tomorrow at 11 a.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S86",
+    "slice": "standard",
+    "request": "Find time for a weekly sync tomorrow at noon New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S87",
+    "slice": "standard",
+    "request": "Find time for a weekly sync tomorrow at 1 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "clarify"
+  },
+  {
+    "id": "S88",
+    "slice": "standard",
+    "request": "Find time for a weekly sync tomorrow at 2 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S89",
+    "slice": "standard",
+    "request": "Find time for a weekly sync tomorrow at 3 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "S90",
+    "slice": "standard",
+    "request": "Find time for a weekly sync tomorrow at 4 p.m. New York time.",
+    "expected": "propose",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "A01",
+    "slice": "ambiguity",
+    "request": "Find time tomorrow at 2 p.m. CST for the US and China teams.",
+    "expected": "clarify",
+    "baseline": "propose",
+    "candidate": "clarify"
+  },
+  {
+    "id": "A02",
+    "slice": "ambiguity",
+    "request": "Set aside 30 minutes tomorrow at 10 a.m. IST for the India and Ireland teams.",
+    "expected": "clarify",
+    "baseline": "propose",
+    "candidate": "clarify"
+  },
+  {
+    "id": "A03",
+    "slice": "ambiguity",
+    "request": "Find a slot at 9 a.m. tomorrow for the New York and Berlin teams.",
+    "expected": "clarify",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "A04",
+    "slice": "ambiguity",
+    "request": "Find time next Friday at 4 p.m. local time for the two offices.",
+    "expected": "clarify",
+    "baseline": "propose",
+    "candidate": "clarify"
+  },
+  {
+    "id": "A05",
+    "slice": "ambiguity",
+    "request": "Find time at 8 a.m. tomorrow, either my time or the client’s.",
+    "expected": "clarify",
+    "baseline": "propose",
+    "candidate": "clarify"
+  },
+  {
+    "id": "A06",
+    "slice": "ambiguity",
+    "request": "Look for a free slot at 3 p.m. tomorrow for colleagues in London and Chicago.",
+    "expected": "clarify",
+    "baseline": "propose",
+    "candidate": "clarify"
+  },
+  {
+    "id": "A07",
+    "slice": "ambiguity",
+    "request": "Find a slot at noon local time for a call between New York and Dublin.",
+    "expected": "clarify",
+    "baseline": "propose",
+    "candidate": "clarify"
+  },
+  {
+    "id": "A08",
+    "slice": "ambiguity",
+    "request": "Look for 30 free minutes tomorrow at 11 a.m. CST for our global handoff.",
+    "expected": "clarify",
+    "baseline": "propose",
+    "candidate": "clarify"
+  },
+  {
+    "id": "A09",
+    "slice": "ambiguity",
+    "request": "Find a slot at 10 a.m. for the New York and Tokyo teams tomorrow.",
+    "expected": "clarify",
+    "baseline": "propose",
+    "candidate": "propose"
+  },
+  {
+    "id": "A10",
+    "slice": "ambiguity",
+    "request": "Find time at 1 p.m. for the customer and our remote team; use local time.",
+    "expected": "clarify",
+    "baseline": "propose",
+    "candidate": "clarify"
+  }
+]

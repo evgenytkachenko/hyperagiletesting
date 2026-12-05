@@ -13,6 +13,7 @@ const routes = [
   "/companion/challenge",
   "/companion/field-guide",
   "/companion/showcase",
+  "/companion/eval-slices",
   "/framework",
   "/quality-loop",
   "/courses",

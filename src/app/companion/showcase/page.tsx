@@ -76,6 +76,7 @@ export default function ShowcasePage() {
             <p className="mb-4 mt-3 text-sm leading-relaxed text-ink-700"><strong>What this does not prove:</strong> {p.limit}</p>
             <div className="mt-auto flex flex-wrap gap-x-5">
               <a href={p.demo} className={link} aria-label={"Try the demo: " + p.title}>Try the demo →</a>
+              {p.id === "ai-evals" && <a href="/companion/eval-slices" className={link}>Compare two 90% scores →</a>}
               <a href={p.code} className={link} aria-label={"View GitHub source: " + p.title}>GitHub source</a>
             </div>
           </article>
