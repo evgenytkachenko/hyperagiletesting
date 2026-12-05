@@ -23,7 +23,9 @@ export function Footer() {
                 <ul className="space-y-2">
                   {group.items.map((item) => (
                     <li key={item.href} className={item.subordinate ? "pl-3" : undefined}>
-                      <Link
+                      {item.href === "/companion" ? (
+                        <a href={item.href} className="hover:text-paper">{item.label}</a>
+                      ) : <Link
                         href={item.href}
                         className={
                           item.subordinate
@@ -32,7 +34,7 @@ export function Footer() {
                         }
                       >
                         {item.label}
-                      </Link>
+                      </Link>}
                     </li>
                   ))}
                 </ul>

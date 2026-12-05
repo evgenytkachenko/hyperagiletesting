@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "check:seo": "node scripts/check-seo.mjs",
+    "test:companion": "node --test tests/companion/*.test.mjs",
     "test:labs": "node --test tests/labs/*.test.mjs",
     "preview:static": "node scripts/preview-static.mjs",
     "validate:scenario": "node scripts/validate-lab-scenario.mjs",

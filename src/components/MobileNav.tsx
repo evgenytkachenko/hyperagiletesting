@@ -57,7 +57,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
           role="dialog"
           aria-modal="true"
           aria-label="Site navigation"
-          className="fixed inset-0 z-50 flex flex-col bg-charcoal-950 text-paper"
+          className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-charcoal-950 text-paper"
         >
           <div className="flex items-center justify-between px-6 py-5">
             <span className="font-serif text-lg font-semibold">Menu</span>

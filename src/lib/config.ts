@@ -91,6 +91,7 @@ export type NavItem = {
 
 export const primaryNav: NavItem[] = [
   { label: "Book", href: "/book" },
+  { label: "Companion", href: "/companion" },
   { label: "Framework", href: "/framework" },
   { label: "In Practice", href: "/in-practice" },
   { label: "Labs", href: "/labs" },
@@ -109,6 +110,7 @@ export const footerGroups: { heading: string; items: NavItem[] }[] = [
     heading: "Site",
     items: [
       { label: "Book", href: "/book" },
+      { label: "Book Companion", href: "/companion" },
       { label: "Speaking", href: "/speaking" },
       { label: "About", href: "/about" },
       { label: "Contact", href: "/contact" },
@@ -119,7 +121,7 @@ export const footerGroups: { heading: string; items: NavItem[] }[] = [
 
 export const ctaLabels = {
   preorder: "View on Amazon",
-  preorderAccessibleName: "View Hyper-Agile Testing on Amazon",
+  preorderAccessibleName: "View on Amazon: Hyper-Agile Testing",
   buyDirect: "Buy Direct from Springer Nature",
   buyDirectAccessibleName: "Buy Hyper-Agile Testing direct from Springer Nature",
   exploreFramework: "Explore the Operating Model",

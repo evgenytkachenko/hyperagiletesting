@@ -69,6 +69,7 @@ export default function Home() {
                 from the start.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+                <a href="/companion" className="inline-flex min-h-11 items-center rounded-md bg-paper px-4 py-2 font-semibold text-charcoal-950 hover:bg-gold-300">Try the Book Companion</a>
                 <PreorderButton />
                 <Link href="/framework" className={linkClassOnDark}>
                   {ctaLabels.exploreFramework}

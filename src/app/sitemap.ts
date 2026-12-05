@@ -7,6 +7,10 @@ export const dynamic = "force-static";
 const routes = [
   "",
   "/book",
+  "/companion",
+  "/companion/plan",
+  "/companion/checkout",
+  "/companion/challenge",
   "/framework",
   "/quality-loop",
   "/courses",

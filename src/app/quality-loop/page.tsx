@@ -48,6 +48,12 @@ export default function QualityLoopPage() {
           >
             ← Explore the Framework Overview
           </Link>
+          <a
+            href="/companion/checkout"
+            className="mt-5 block text-sm font-semibold text-paper underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-gold-300"
+          >
+            Follow one change through the Quality Loop →
+          </a>
         </PageHeader>
       </div>
 

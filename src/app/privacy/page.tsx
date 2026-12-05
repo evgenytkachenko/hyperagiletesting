@@ -56,8 +56,9 @@ export default function PrivacyPage() {
               or block cookies in your browser settings.
             </p>
             <p className="mt-3 leading-relaxed">
-              Labs and Trust Tools do not load the Google tag. These tools process
-              imported files in the browser and do not upload their contents.
+              Labs, Trust Tools, and the Book Companion do not load the Google tag.
+              Imported files and validation-planner inputs are processed in the
+              browser and are not uploaded.
             </p>
             <p className="mt-3 leading-relaxed">
               The Google tag is not loaded for visitors in the European

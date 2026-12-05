@@ -27,8 +27,8 @@ export function NavLink({
   const pathname = usePathname();
   const active = isActivePath(pathname, href);
 
-  if (href === "/labs") return (
-    // A full navigation prevents the marketing analytics runtime from following learners into the lab.
+  if (href === "/labs" || href === "/companion") return (
+    // A full navigation prevents the marketing analytics runtime from following learners into a no-tracking workspace.
     <a href={href} onClick={onClick} aria-current={active ? "page" : undefined} className={className + " " + (active ? activeClassName : "")}>{children}</a>
   );
 

@@ -42,7 +42,7 @@ jobs:
         run: npm ci
 
       - name: Run browser-independent eval tests
-        run: npm run test:tools && npm run test:labs
+        run: npm run test:tools && npm run test:labs && npm run test:companion
 
       - name: Build
         env:

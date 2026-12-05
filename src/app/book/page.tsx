@@ -163,6 +163,7 @@ export default function BookPage() {
 
             <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
               <PreorderButton />
+              <a href="/companion" className="font-semibold text-ink-900 underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-gold-600">Apply the book with the companion →</a>
               <Link href="/framework" className="font-semibold text-ink-900 underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-gold-600">
                 Explore the framework →
               </Link>
@@ -173,7 +174,7 @@ export default function BookPage() {
       </Section>
 
       <Section tone="dim">
-        <h2 className="font-serif text-3xl font-semibold text-ink-900">
+        <h2 id="inside-the-book" className="scroll-mt-28 font-serif text-3xl font-semibold text-ink-900">
           Inside the Book
         </h2>
         <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -186,6 +187,10 @@ export default function BookPage() {
             </li>
           ))}
         </ol>
+        <p className="mt-6 text-ink-700">
+          Reading Chapters 3 or 8? <a href="/companion/plan" className="font-semibold underline decoration-gold-500 underline-offset-4">Build a validation plan.</a>
+          {" "}To see the full Quality Loop in action, <a href="/companion/checkout" className="font-semibold underline decoration-gold-500 underline-offset-4">follow the checkout release.</a>
+        </p>
       </Section>
 
       <Section tone="paper" ariaLabelledby="praise-heading">
