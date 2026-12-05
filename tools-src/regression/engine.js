@@ -129,17 +129,39 @@ function createExamples(){
   id,criterion,expected,actual:isCandidate?(next??actual):actual,trace:isCandidate?nextTrace:trace,verdict:isCandidate?newVerdict:verdict
  }))}));
 }
+function comparisonCoverage(r){
+ const excluded=r.rows.filter(row=>['new','missing','incompatible'].includes(row.type)||
+  row.baseline.verdict==='INCONCLUSIVE'||row.candidate.verdict==='INCONCLUSIVE');
+ return {
+  total:r.rows.length,paired:r.matched.baseline.scored,excluded:excluded.length,
+  missingFailures:r.rows.filter(row=>row.type==='missing'&&row.baseline.verdict==='FAIL').map(row=>row.id),
+  persistentFailures:r.rows.filter(row=>row.type==='unchanged'&&row.candidate.verdict==='FAIL').map(row=>row.id),
+ };
+}
+function createCoverageExample(){
+ const [baseline]=createExamples();
+ const cases=baseline.cases.filter(row=>row.id!=='calendar.after-last').map(row=>{
+  if(row.id==='calendar.deadline')return {...row,criterion:'deadline-inclusive-v2'};
+  if(row.id==='calendar.overlap')return {...row,verdict:'INCONCLUSIVE',trace:'No availability record was supplied.'};
+  return {...row};
+ });
+ return [baseline,{schemaVersion:RUN_VERSION,cases}];
+}
 const asJson=value=>JSON.stringify(value,null,2)+'\n';
 const escapeCsv=value=>'"'+value.replace(/"/g,'""')+'"';
 function asCsv(run){return FIELDS.join(',')+'\r\n'+validateRun(run).cases.map(row=>FIELDS.map(key=>escapeCsv(row[key])).join(',')).join('\r\n')+'\r\n'}
 function summaryLine(label,x){return `- ${label}: ${x.passed}/${x.scored} conclusive cases passed; ${x.inconclusive} inconclusive, ${x.total} total.`}
 function asMarkdown(r){
- const changes=r.rows.filter(row=>row.type!=='unchanged');
+ const changes=r.rows.filter(row=>row.type!=='unchanged'),covered=comparisonCoverage(r);
  // Keep imported evidence out of the shareable brief; allowed IDs render only in code spans.
  return ['# AI eval regression brief','',summaryLine('Baseline',r.baseline),summaryLine('Candidate',r.candidate),
   `- Matched conclusive cases: baseline ${r.matched.baseline.passed}/${r.matched.baseline.scored}, candidate ${r.matched.candidate.passed}/${r.matched.candidate.scored}.`,'',
   'Matching requires the same case ID, criterion, and expected outcome. Inconclusive cases are not counted as passes or failures. This report summarizes supplied grades; it does not independently validate them.','',
+  '## Comparison coverage','',
+  `- Matched and conclusive: ${covered.paired}/${covered.total} distinct case IDs. Excluded from paired score: ${covered.excluded}.`,
+  ...covered.missingFailures.map(id=>`- Baseline failure missing from candidate: \`${id}\`.`),
+  ...covered.persistentFailures.map(id=>`- Still failing under the same criterion: \`${id}\`.`),'',
   '## Case changes','',...(changes.length?changes.map(row=>`- ${CATEGORIES[row.type]}: \`${row.id}\` (${row.baseline?.verdict??'absent'} → ${row.candidate?.verdict??'absent'})`):['No change in the supplied case verdicts.']),''].join('\n');
 }
-return {RUN_VERSION,REPORT_VERSION,MAX_BYTES,MAX_CASES,CATEGORIES,parse,compare,createExamples,asJson,asCsv,asMarkdown};
+return {RUN_VERSION,REPORT_VERSION,MAX_BYTES,MAX_CASES,CATEGORIES,parse,compare,comparisonCoverage,createExamples,createCoverageExample,asJson,asCsv,asMarkdown};
 });

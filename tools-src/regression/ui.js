@@ -77,6 +77,14 @@ function show(r,doFocus){
   (comparableIssue?`${plural(comparableIssue,'case')} could not be paired or changed definition. `:'')+
   (counts.gained?`${counts.gained} previously inconclusive ${counts.gained===1?'case now has':'cases now have'} a verdict. `:'')+
   (!counts.regression?'No PASS → FAIL change was found on comparable cases.':'');
+ const coverage=R.comparisonCoverage(r);
+ $('reg-coverage').textContent=`${coverage.paired} of ${coverage.total} distinct cases contributed to the paired score. ${coverage.excluded} did not: they were missing, new, changed definition, or inconclusive.`;
+ const warnings=$('reg-coverage-warnings');
+ warnings.replaceChildren(...[
+  ...coverage.missingFailures.map(id=>`Baseline failure missing from candidate: ${id}`),
+  ...coverage.persistentFailures.map(id=>`Still failing under the same criterion: ${id}`),
+ ].map(text=>make('li',text)));
+ warnings.hidden=!warnings.childElementCount;
  const filter=$('reg-filter');filter.replaceChildren(new Option('All changes','changed'),new Option('All cases','all'));
  for(const [type,label] of Object.entries(R.CATEGORIES))if(type!=='unchanged'&&counts[type])filter.add(new Option(`${label} (${counts[type]})`,type));
  $('reg-results').hidden=false;renderRows();if(doFocus)$('reg-result-heading').focus();
@@ -110,6 +118,7 @@ function loadDemo(data){
 }
 $('reg-demo').onclick=()=>loadDemo(example);
 $('reg-pack-demo').onclick=()=>loadDemo(globalThis.TrustPackDemo);
+$('reg-coverage-demo').onclick=()=>loadDemo(R.createCoverageExample());
 $('reg-demo-base').onclick=()=>download('example-baseline.json',R.asJson(example[0]),'application/json');
 $('reg-demo-candidate').onclick=()=>download('example-candidate.csv',R.asCsv(example[1]),'text/csv');
 $('reg-clear').onclick=()=>{for(const [i,input] of inputs.entries()){fileRevs[i]++;input.value='';}invalidate();status('Inputs and results cleared.');inputs[0].focus()};

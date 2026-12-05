@@ -69,3 +69,12 @@ test('portable JSON retains evidence and PR brief excludes it',()=>{
  a.equal(JSON.parse(R.asJson(report)).schemaVersion,R.REPORT_VERSION);
  a.match(row(JSON.parse(R.asJson(report)),'calendar.deadline').candidate.trace,/#secret/);
 });
+
+test('comparison coverage exposes a full candidate score with missing failures or incomparable cases',()=>{
+ const pair=R.createCoverageExample(),r=R.compare(...pair),coverage=R.comparisonCoverage(r);
+ a.deepEqual([r.baseline.passed,r.baseline.scored,r.candidate.passed,r.candidate.scored],[9,10,8,8]);
+ a.deepEqual(coverage,{total:10,paired:7,excluded:3,missingFailures:['calendar.after-last'],persistentFailures:[]});
+ a.match(R.asMarkdown(r),/Baseline failure missing from candidate: `calendar.after-last`/);
+ const [base]=R.createExamples();
+ a.deepEqual(R.comparisonCoverage(R.compare(base,base)).persistentFailures,['calendar.after-last']);
+});
