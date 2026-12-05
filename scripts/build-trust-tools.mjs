@@ -2,7 +2,7 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 const read = path => readFile(new URL('../'+path, import.meta.url), 'utf8');
 const dest = new URL('../public/tools-assets/', import.meta.url);
 await mkdir(dest,{recursive:true});
-for (const [id,scripts] of Object.entries({toolkit:{CORE:'core.js',UI:'ui.js'},workbench:{ENGINE:'engine.js',UI:'ui.js'}})) {
+for (const [id,scripts] of Object.entries({toolkit:{CORE:'core.js',UI:'ui.js'},workbench:{ENGINE:'engine.js',UI:'ui.js'},scenario:{ENGINE:'engine.js',UI:'ui.js'}})) {
   let html=await read(`tools-src/${id}/template.html`);
   for (const [key,name] of Object.entries(scripts)) {
     const source=await read(`tools-src/${id}/${name}`);

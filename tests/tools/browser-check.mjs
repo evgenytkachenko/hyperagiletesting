@@ -58,8 +58,33 @@ try{
   }
   assert.ok(await t.locator("body").evaluate(e=>e.scrollWidth<=e.clientWidth+1));
   if(process.env.TOOL_SHOTS)await page.screenshot({path:`${process.env.TOOL_SHOTS}/toolkit-${width}.png`});
+  interacted=false;await page.goto(base+"/tools/scenario-studio");const a=page.frameLocator("iframe");
+  const late=a.getByRole("row",{name:/Ends one minute after the deadline/});
+  const alt=a.getByRole("row",{name:/Another valid slot/});
+  assert.match(await late.innerText(),/15:01[\s\S]+ESCAPED/);
+  interacted=true;
+  await a.getByRole("button",{name:"Select all checks"}).click();
+  assert.match(await alt.innerText(),/15:00[\s\S]+CONTROL PASSED/);
+  assert.match(await late.innerText(),/15:01[\s\S]+CAUGHT/);
+  await a.getByLabel("Scenario title").fill("Half-hour exercise");
+  await a.getByLabel("Duration (min)").fill("30");
+  await a.getByLabel("Latest finish").fill("14:30");
+  assert.equal(await a.getByRole("button",{name:"Export scenario and results"}).isDisabled(),true);
+  await a.getByRole("button",{name:"Run the suite"}).click();
+  assert.match(await late.innerText(),/14:31[\s\S]+CAUGHT/);
+  const saved=page.waitForEvent("download");
+  await a.getByRole("button",{name:"Export scenario and results"}).click();
+  const scenario=JSON.parse(await readFile(await (await saved).path(),"utf8"));
+  assert.equal(scenario.scenario.duration,30);
+  scenario.observed.caught=0;
+  await a.getByRole("button",{name:"Reset example"}).click();
+  await a.getByLabel("Reopen a scenario JSON").setInputFiles({name:"scenario.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(scenario))});
+  await a.getByText("Recomputed from the imported scenario",{exact:false}).waitFor();
+  assert.match(await late.innerText(),/14:31[\s\S]+CAUGHT/);
+  assert.ok(await a.locator("body").evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+  if(process.env.TOOL_SHOTS)await page.screenshot({path:`${process.env.TOOL_SHOTS}/scenario-${width}.png`});
   assert.deepEqual(errors,[]);assert.deepEqual(outbound,[]);
   await page.close();
-  console.log(`Preview ${width}px: workbench timeout, review, replay, download and Toolkit keyboard checks passed; no interaction network.`);
+  console.log(`Preview ${width}px: workbench timeout, review, replay, download and Toolkit keyboard and Scenario Studio author/replay checks passed; no interaction network.`);
  }
 }finally{await browser.close()}

@@ -28,10 +28,18 @@ PORT=8796 npm run preview:static
 
 Load `/tools/workbench` or `/tools` at that preview origin. Browser smoke runner: `node tests/tools/browser-check.mjs` with `playwright-core` available and a supported Chromium binary (optionally set `TOOL_PLAYWRIGHT` and `CHROMIUM_PATH`). The generated tool HTML files also open directly in a desktop browser.
 
+## Scenario Studio vertical slice
+
+Preview at `/tools/scenario-studio`. Author a fixed-day scheduling case, choose bounded outcome checks, and evaluate valid alternatives and controlled defects. The default duration-only suite lets a one-minute-late slot escape; selecting the deadline check catches it without rejecting a valid slot at the boundary. Other controlled defects cover wrong day, duration, too early, overlap and a false empty result. Applicable defects are counted separately from controls. Save portable version `calendar-scenario-v1` JSON and replay locally; stored grades are advisory and are regenerated on import.
+
+The authoring form supports a single synthetic day, 1–480 minute duration, 12 busy blocks and a 32 KiB import cap. Cases must admit at least one valid slot. This is bounded outcome assertion authoring, not a general trace DSL, production calendar integration, or a measured agent benchmark.
+
 ## Before production
 
-Check Safari/iOS and assistive technology, complete data and licensing review, and verify production deploy and rollback. Do not publicize the preview as an audited benchmark or as evidence of model reliability. Next vertical slice: a bounded authoring path with typed outcome assertions, positive controls and a re-importable evidence contract.
+Check Safari/iOS and assistive technology, complete data and licensing review, and verify production deploy and rollback. Do not publicize the preview as an audited benchmark or as evidence of model reliability. Next vertical slice: multi-scenario packs and version-to-version comparisons, with separate scenario-family grouping.
 
 ## Verified on this candidate
 
 24 Trust Tools tests and 15 existing Labs tests passed. A fresh static export and sitemap/SEO validation passed. Chromium checks passed at 1280 px and 390 px, including the missing-timeout trace, all nine reference passes, download and import with a tampered verdict, unsupported version rejection, keyboard navigation across the six Toolkit calculators and zero outbound requests during interactions. This is desktop Chromium at a narrow viewport, not a mobile Safari test.
+
+Scenario Studio extension: 29 total tools tests and 15 Labs tests passed. Static export, SEO checks, and Chromium interactions at 1280 and 390 pixels passed. Browser tests verified weak-suite escapes, deadline-boundary control, authoring a 30-minute scenario, download and recomputation after changing a saved score, and no interaction network requests.

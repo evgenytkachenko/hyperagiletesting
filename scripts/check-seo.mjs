@@ -67,7 +67,7 @@ for (const url of urls) {
 }
 
 // Catch new exported pages accidentally omitted from the sitemap.
-const toolPreviews = ["tools.html", "tools/workbench.html", "tools-assets/toolkit.html", "tools-assets/workbench.html"];
+const toolPreviews = ["tools.html", "tools/workbench.html", "tools/scenario-studio.html", "tools-assets/toolkit.html", "tools-assets/workbench.html", "tools-assets/scenario.html"];
 for (const file of toolPreviews) {
   assert.ok(!exportedPages.has(file), `Preview indexed in sitemap: ${file}`);
   assert.ok(tags(await read(file), "meta").some(tag=>tag.name==="robots" && /\bnoindex\b/.test(tag.content)), `Preview missing noindex: ${file}`);
