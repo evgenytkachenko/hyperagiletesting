@@ -20,67 +20,67 @@
   {
     "id": "L04",
     "title": "Find recurring failures with error analysis",
-    "exercise": "Annotate 12 traces, cluster discrepancies, prioritize with evidence, and practice on six additional variants.",
+    "exercise": "Find the main problem in 12 guided examples, then try six more on your own.",
     "release": "included"
   },
   {
     "id": "L05",
     "title": "Build a golden dataset with human labels",
-    "exercise": "Author ten cases, preserve acceptable alternatives, group related variants, document disagreement, and validate split membership.",
+    "exercise": "Describe ten cases with agreed answers. Keep similar cases together and mark any answer you’re still unsure about.",
     "release": "included"
   },
   {
     "id": "L06",
     "title": "Write deterministic evals with pytest",
-    "exercise": "Build typed assertions over dates, durations, overlap, outcomes, and state; export equivalent starter Python and fixtures for local practice.",
+    "exercise": "Write checks for the deadline, meeting length, and busy times. Download a Python starter if you want to try it locally.",
     "release": "included"
   },
   {
     "id": "L07",
     "title": "Write a rubric for semantic evaluation",
-    "exercise": "Create an outcome-specific rubric, label four supplied examples, cite evidence, and abstain when appropriate.",
+    "exercise": "Write a scoring guide and use it on four examples. Point to what supports the score, or say when you can’t tell.",
     "release": "included"
   },
   {
     "id": "L08",
     "title": "Use mutation tests to evaluate your evals",
-    "exercise": "Run learner checks against defective and valid variants; inspect surviving faults; strengthen the evaluation without rejecting valid behavior.",
+    "exercise": "Try your checks on good results and deliberate mistakes. See what slips through without rejecting valid answers.",
     "release": "included"
   },
   {
     "id": "L09",
     "title": "Explain a low failure rate with probability and slices",
-    "exercise": "Calculate counts, rates, mix effects, and timing summaries over fixed datasets; inspect the records behind each chart.",
+    "exercise": "See how the overall failure rate can change just because the mix of requests changed.",
     "release": "included"
   },
   {
     "id": "L10",
     "title": "Build a confidence interval and plan sample size",
-    "exercise": "Compute intervals and zero-failure bounds; explore a stated sampling model and reproducible simulation; explain limits.",
+    "exercise": "Compare zero failures in 20 runs with zero in 200. See what each sample can tell you.",
     "release": "included"
   },
   {
     "id": "L11",
     "title": "Run a paired model comparison with bootstrap intervals",
-    "exercise": "Compare supplied A/B records by the same case families; seeded paired resampling and evidence export.",
+    "exercise": "Compare two versions on the same requests. Keep rewrites of one scenario together when estimating uncertainty.",
     "release": "included"
   },
   {
     "id": "L12",
     "title": "Decide whether a measured improvement is worth shipping",
-    "exercise": "Compare practical margins, uncertainty, and an authored release policy; draft an experiment plan.",
+    "exercise": "Set the smallest improvement worth shipping, then see whether the evidence clears that bar.",
     "release": "included"
   },
   {
     "id": "L13",
     "title": "Measure repeated-trial reliability with pass at k and pass to the k",
-    "exercise": "Compute observed any-pass and all-pass results from supplied trial matrices with explicit denominators.",
+    "exercise": "Compare tasks with at least one success against tasks where every attempt works.",
     "release": "included"
   },
   {
     "id": "L14",
     "title": "Handle multiple comparisons and group effects",
-    "exercise": "Use a seeded synthetic null experiment and compare unadjusted and adjusted conclusions.",
+    "exercise": "See how checking six outcomes or counting the same case more than once can overstate confidence.",
     "release": "included"
   },
   {

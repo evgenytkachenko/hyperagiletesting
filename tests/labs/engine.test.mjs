@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {L01,SCHEMA_CASES,MUTATION_CASE,TRACES,RUBRIC,replay,statisticsData} from '../../src/labs/content.mjs';
 import {execute,makeCase,raw,evaluate,verdict,mutationReport,PRESET,wilson,zeroBound,sampleSize,simulate,timezoneExamples,datasetIssues,validateCheck,summarize,fingerprint,time} from '../../src/labs/engine.mjs';
 
-import {actualL01Guess,validL01Guess,L01_GUESSES} from '../../src/labs/prediction.mjs';
+import {actualL01Guess,l01ResultExplanation,validL01Guess,L01_GUESSES} from '../../src/labs/prediction.mjs';
 
 const trials=JSON.parse(readFileSync(new URL('../../src/labs/trials.json',import.meta.url),'utf8'));
 const courses=JSON.parse(readFileSync(new URL('../../src/labs/course.json',import.meta.url),'utf8'));
@@ -33,6 +33,14 @@ test('guided predictions compare actual independent verdicts and are optional fo
   assert.ok(Object.keys(L01_GUESSES).every(validL01Guess));
   assert.equal(validL01Guess('constructor'),false);
   assert.equal(validL01Guess({label:'Both pass'}),false);
+});
+test('L01 feedback describes the observed correction without asserting causation',()=>{
+  const after=execute(L01[0]), last=execute(L01[1]), by=execute(L01[2]);
+  assert.match(l01ResultExplanation('time',after.raw,after.applied),/calendar removed it/);
+  assert.match(l01ResultExplanation('both',last.raw,last.applied),/rule you asked for/);
+  assert.match(l01ResultExplanation('time',by.raw,by.applied),/calendar used it as a deadline/);
+  assert.match(l01ResultExplanation(null,null,null),/isn’t enough evidence/);
+  assert.doesNotMatch(l01ResultExplanation('time',after.raw,after.applied),/only because|most people/i);
 });
 test('transfer duration changes, all other deadline constraints still apply',()=>{
   const s=L01[3],o=execute(s);

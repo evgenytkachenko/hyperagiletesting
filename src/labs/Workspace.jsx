@@ -6,7 +6,7 @@ import {CLOCK,DATE,EDITION,VERSION,ZONE,OPERATORS,PRESET,execute,evaluate,verdic
 import {L01,SCHEMA_CASES,MUTATION_CASE,replay,TRACES,RUBRIC,statisticsData} from './content.mjs';
 import {TraceLab, DatasetLab, RubricLab, MutationLab, SliceLab, IntervalLab, CheckBuilder} from './Activities.jsx';
 import styles from './labs.module.css';
-import {L01_GUESSES,actualL01Guess,validL01Guess} from './prediction.mjs';
+import {L01_GUESSES,actualL01Guess,l01ResultExplanation,validL01Guess} from './prediction.mjs';
 
 import AdvancedActivities from './AdvancedActivities.jsx';
 import {advancedEvidence,validAdvanced} from './advanced.mjs';
@@ -111,14 +111,16 @@ function FirstLesson({d,set,presentation,practice}) {
       <p className={styles.hint}>{checks?'Read the two verdicts below.':practice?'Choose what to inspect first. Nothing is booked.':demoStep(d)}</p>
       {d.busySet&&!practice&&<div className={styles.buttons}><button disabled={d.step===0} onClick={()=>set({step:d.step-1,run:false})}>Previous step</button>
       {d.step<3&&<button className={styles.primary} onClick={()=>set({step:d.step+1})}>{['Find options','Show decision trace','Get ready to check'][d.step]}</button>}</div>}
-      {d.busySet&&(d.step===3||practice)&&<button className={styles.primary} onClick={()=>set({run:true})}>Run checks</button>}
+      {d.busySet&&(d.step===3||practice)&&<button className={checks?undefined:styles.primary} onClick={()=>set({run:true})}>{checks?'Run again':'Run checks'}</button>}
     </section><aside className={styles.rail}><section className={styles.card}><span className={styles.kicker}>Investigation</span><h2>{presentation?'Recording cues':'Exercise steps'}</h2>
       <ol>{STEPS.map((x,i)=><li key={x} aria-current={d.step===i?'step':undefined}>{x}</li>)}</ol>
       <p>The proposed times and the model’s reading are checked separately.</p></section>
       {showTrace&&<Observation scenario={s} observation={o} showChanges={!!checks}/>}</aside></div>
     {checks&&<section className={styles.card} aria-live="polite"><h2>Independent check results</h2>
-      {d.prediction&&actual&&<p className={styles.hint}>Your guess: <strong>{L01_GUESSES[d.prediction]}</strong>. Result: <strong>{L01_GUESSES[actual]}</strong>.</p>}
-      {d.prediction&&!actual&&<p className={styles.hint}>There isn’t enough evidence to grade your guess.</p>}
+      <div className={styles.hint}>
+        {d.prediction&&actual&&<p>Your guess: <strong>{L01_GUESSES[d.prediction]}</strong>. Result: <strong>{L01_GUESSES[actual]}</strong>.</p>}
+        <p>{d.prediction&&actual===d.prediction&&<strong>Nice catch. </strong>}{l01ResultExplanation(actual,o.raw,o.applied)}</p>
+      </div>
       <div className={styles.metrics}><div>Format <Badge value={checks[0].verdict}/></div><div>Interpretation <Badge value={checks[1].verdict}/></div>
       <div>Final slots <Badge value={verdict(checks.slice(2))}/></div></div><ResultRows rows={checks}/>
     </section>}
@@ -200,11 +202,24 @@ export default function Workspace(){
   const [sessions,setSessions]=useState({});
   const [message,setMessage]=useState('');
   const titleRef=useRef(null);
+  const focusOnHash=useRef(null);
   useEffect(()=>{
     if(!/^#L(?:0[1-9]|1[0-4])(?:-(presentation|practice))?$/.test(hash))return;
     window.scrollTo({top:0,behavior:'instant'});
-    titleRef.current?.focus({preventScroll:true});
+    if(focusOnHash.current===hash)titleRef.current?.focus({preventScroll:true});
+    focusOnHash.current=null;
   },[hash]);
+  function onLessonLink(event,target){
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
+    // Keyboard and assistive-technology clicks have no pointer click count.
+    const keyboard=event.detail===0;
+    focusOnHash.current=keyboard?target:null;
+    if(target===window.location.hash){
+      window.scrollTo({top:0,behavior:'instant'});
+      if(keyboard)titleRef.current?.focus({preventScroll:true});
+      focusOnHash.current=null;
+    }
+  }
   const d=sessions[id]??BASE();
   const set=(patch)=>setSessions(prev=>({...prev,[id]:{...(prev[id]??BASE()),...patch}}));
   const href=(target,newMode=mode)=>'#'+target+(newMode==='Guided'?'':'-'+newMode.toLowerCase());
@@ -222,7 +237,7 @@ export default function Workspace(){
       if(bundle.edition!==EDITION||bundle.version!==VERSION)throw Error('This bundle needs a different course edition or engine version. Your existing work was not changed.');
       if(!included.some(x=>x.id===bundle.lesson)||!validateData(bundle.data))throw Error('The file contains unsupported lesson inputs.');
       setSessions(old=>({...old,[bundle.lesson]:bundle.data}));window.location.hash=href(bundle.lesson);
-      setMessage('Imported lesson inputs. Check results were recomputed from the current versioned evidence, not trusted from the file.');
+      setMessage('Imported lesson inputs. The app uses those inputs, not the saved verdicts.');
     } catch(e){setMessage(e.message||'Could not read a Labs bundle.');}
   }
   function exportBundle(markdown=false){
@@ -232,7 +247,7 @@ export default function Workspace(){
     if(markdown)download('trust-calendar-'+id+'.md',['# Trust Calendar · '+lesson.title,'','Edition '+EDITION+' · engine '+VERSION+' · fingerprint '+stamp,
       '','Frozen scenario clock '+CLOCK+' · '+ZONE,'','Reopen: '+metadata.reproducibleAt,'','## Finding',d.finding||'Not recorded.',
       '','## Decision and limits',d.decision||'Not recorded.','',
-      'Supplied examples and computed observations are separate. A fingerprint identifies these inputs and results; it is not a certification.',
+      'The report separates supplied examples from results computed in the browser. Its fingerprint identifies the report’s inputs and results; it does not certify them.',
       '','## Inspectable evidence','', '    '+JSON.stringify(evidence,null,2).replaceAll('\n','\n    ')].join('\n'),'text/markdown');
     else download('trust-calendar-'+id+'.json',JSON.stringify(metadata,null,2),'application/json');
     setMessage('Downloaded the '+id+' report.');
@@ -240,8 +255,8 @@ export default function Workspace(){
   return <div className={styles.shell} data-mode={mode.toLowerCase()}>
     <header className={styles.workHeader}><div><a className={styles.kicker} href="/labs">Hyper-Agile Labs</a><h1>Trust Calendar</h1>
       <p>Practice with a real scheduler and supplied AI evidence. Nothing connects to a personal calendar.</p></div><span className={styles.local}>Browser-local practice</span></header>
-    <nav className={styles.lessonNav} aria-label="Lab lessons">{included.map(x=><a key={x.id} href={href(x.id)} aria-current={id===x.id?'page':undefined} title={x.title}>{x.id}</a>)}</nav>
-    <div className={styles.toolbar}><span ref={titleRef} tabIndex={-1} className={styles.meta}>{id} · {lesson.title}</span><div className={styles.buttons}>{MODES.map(x=><a href={href(id,x)} key={x} aria-current={x===mode?'page':undefined}>{x}</a>)}</div></div>
+    <nav className={styles.lessonNav} aria-label="Lab lessons">{included.map(x=><a key={x.id} href={href(x.id)} onClick={event=>onLessonLink(event,href(x.id))} aria-current={id===x.id?'page':undefined} title={x.title}>{x.id}</a>)}</nav>
+    <div className={styles.toolbar}><span ref={titleRef} tabIndex={-1} className={styles.meta}>{id} · {lesson.title}</span><div className={styles.buttons}>{MODES.map(x=><a href={href(id,x)} onClick={event=>onLessonLink(event,href(id,x))} key={x} aria-current={x===mode?'page':undefined}>{x}</a>)}</div></div>
     <div className={styles.stack} key={id}>
       {id==='L01'&&<FirstLesson d={d} set={set} presentation={mode==='Presentation'} practice={mode==='Practice'}/>}
       {id==='L02'&&<SecondLesson d={d} set={set}/>}

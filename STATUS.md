@@ -77,3 +77,7 @@ The Regression Workbench now reports comparison coverage and flags missing basel
 ## Guided prediction and a shorter workspace
 
 L01 lets learners predict the model and scheduling verdicts before seeing the output. The guess is optional, stays separate from the actual check results, and is reset when the scenario changes. The checks reveal both verdicts and compare the guess only after running. Older saved work and evidence bundles without a guess are still supported. Lesson changes return to the top and focus the lesson label. Browser save, restore, export and import are still available under a collapsed Save or share panel. The first three labs use plain-language prompts and leave raw JSON and the extra L03 format exercise behind disclosures.
+
+## Feedback and plain-language pass (candidate)
+
+The first lab gives a short explanation based on the observed model reply and calendar rules, then changes Run checks to a secondary Run again action. Keyboard or assistive-technology activation focuses the lesson label; pointer navigation and direct links still scroll to the top without moving focus there. L04–L14 introduce the task before terms, use readable evidence labels, and retain raw data and report fingerprints for inspection and export. The live host advertises a 600-second HTML cache. Do not force-refresh visitors or discard unsaved work; the normal cache can outlast a deploy.
