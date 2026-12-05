@@ -70,7 +70,9 @@ Exit status: **0** complete match, **1** mismatched or missing decisions, **2** 
 
 ## Compare two versions of your guard
 
-Run both implementations against the same labeled fixtures. To open the results in the AI Eval Regression Workbench, normalize the two emitted decision files:
+Run both implementations against the same labeled fixtures. In the browser, load each decision file and choose **Download regression run**. Open both exports in the Workbench. For a no-setup version, choose **Load deadline guard demo** in the Workbench: removing the deadline check only breaks the isolated case; the overlap check still catches the other one.
+
+The command-line workflow produces the same run format:
 
 ```sh
 node scripts/run-eval-pack.cjs normalize pack.json baseline-decisions.json > baseline-run.json

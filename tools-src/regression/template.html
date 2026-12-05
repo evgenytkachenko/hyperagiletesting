@@ -37,7 +37,7 @@ input[type=file],textarea,select{max-width:100%}
 <section class="panel reg-section" aria-labelledby="reg-inputs">
 <h2 id="reg-inputs">1. Bring two runs</h2>
 <p class="hint">Paste JSON or CSV, or open a file. Files are read in this browser; no account, model call, or server upload is used. Use redacted or synthetic evidence for anything you intend to share.</p>
-<div class="actions"><button id="reg-demo" type="button">Load 90% → 90% demo</button></div>
+<div class="actions"><button id="reg-demo" type="button">Load 90% → 90% demo</button><button id="reg-pack-demo" type="button">Load deadline guard demo</button></div>
 <div class="reg-pair">
 <div><label for="reg-base">Baseline run</label><textarea id="reg-base" rows="7" spellcheck="false" placeholder="Paste baseline JSON or CSV"></textarea><label for="reg-base-file">Open baseline run file</label><input id="reg-base-file" type="file" accept=".json,.csv,text/csv,application/json"></div>
 <div><label for="reg-candidate">Candidate run</label><textarea id="reg-candidate" rows="7" spellcheck="false" placeholder="Paste candidate JSON or CSV"></textarea><label for="reg-candidate-file">Open candidate run file</label><input id="reg-candidate-file" type="file" accept=".json,.csv,text/csv,application/json"></div>
@@ -75,5 +75,6 @@ input[type=file],textarea,select{max-width:100%}
 </section>
 </main>
 <script>/*ENGINE*/</script>
+<script>/*PACK_DEMO*/</script>
 <script>/*UI*/</script>
 </body></html>

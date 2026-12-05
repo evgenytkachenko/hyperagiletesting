@@ -1,4 +1,14 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {createRequire} from 'node:module';
+import {createHash} from 'node:crypto';
+const require=createRequire(import.meta.url);
+const P=require('../tools-src/pack/engine.js');
+const R=require('../tools-src/regression/engine.js');
+const sampleChecks=P.suites.calendar.map(([id])=>id);
+const sampleRuns=await Promise.all([sampleChecks,sampleChecks.filter(id=>id!=='deadline')].map(async checks=>{
+  const pack=P.create(P.sample('calendar'),checks);
+  return R.parse(JSON.stringify(await P.regressionRun(pack,P.builtIn(pack),x=>createHash('sha256').update(x).digest('hex'))));
+}));
 const read = path => readFile(new URL('../'+path, import.meta.url), 'utf8');
 const dest = new URL('../public/tools-assets/', import.meta.url);
 const newTools=['regression','pack','judge','brief'];
@@ -13,6 +23,12 @@ for (const [id,scripts] of Object.entries(tools)) {
     const marker=`/*${key}*/`;
     if(html.split(marker).length!==2)throw new Error(`Expected exactly one ${marker} in ${id}`);
     html=html.replace(marker,()=>source);
+  }
+  if(id==='regression'){
+    const marker='/*PACK_DEMO*/';
+    if(html.split(marker).length!==2)throw new Error('Expected one pack demo marker');
+    const data=JSON.stringify(sampleRuns).replace(/</g,'\\u003c');
+    html=html.replace(marker,()=>`globalThis.TrustPackDemo=${data};`);
   }
   const file=new URL(`${id}.html`,dest);
   if(process.argv.includes('--check')){

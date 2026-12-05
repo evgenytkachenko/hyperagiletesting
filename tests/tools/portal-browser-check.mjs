@@ -81,10 +81,14 @@ try{
 
   f=await go('eval-pack-builder');
   assert.match(await f.locator('#pack-score').innerText(),/FAIL/);
+  const weakRun=JSON.parse(await download(page,f.locator('#run-export')));
+  assert.equal(weakRun.cases.find(x=>x.id==='calendar.late-isolated').verdict,'FAIL');
   assert.match(await f.getByRole('row',{name:/Late on a clear calendar/}).innerText(),/FAIL/);
   await f.getByRole('button',{name:'Enable all checks'}).focus();
   await f.getByRole('button',{name:'Enable all checks'}).press('Enter');
   assert.match(await f.locator('#pack-score').innerText(),/PASS/);
+  const strongRun=JSON.parse(await download(page,f.locator('#run-export')));
+  assert.equal(E.compare(strongRun,weakRun).counts.regression,1);
   const exportedPack=await download(page,f.locator('#pack-export'));
   const decisions=await download(page,f.locator('#decisions-export'));
   await f.getByLabel('Reopen an eval pack').setInputFiles(accept('pack.json',exportedPack));
@@ -97,6 +101,14 @@ try{
   await f.getByRole('button',{name:'Enable all checks'}).click();
   assert.match(await f.locator('#pack-score').innerText(),/PASS/);
   await checkFrame(tools[0]);
+  f=await go('eval-regression');
+  await f.getByRole('button',{name:'Load deadline guard demo'}).focus();
+  await f.getByRole('button',{name:'Load deadline guard demo'}).press('Enter');
+  assert.match(await f.locator('#reg-callout').innerText(),/1 regression, 0 improvements/);
+  const demo=JSON.parse(await download(page,f.locator('#reg-export-json')));
+  assert.deepEqual(demo,E.compare(strongRun,weakRun));
+  await f.getByRole('button',{name:'Inspect evidence for calendar.late-isolated'}).click();
+  assert.match(await f.locator('#reg-evidence').innerText(),/Guard reported reject[\s\S]+Guard reported accept/);
 
   f=await go('judge-calibration');
   assert.equal(await f.locator('#judge-holdout').isHidden(),true);

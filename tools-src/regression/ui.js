@@ -104,10 +104,12 @@ for(const [i,input] of files.entries()) input.addEventListener('change',async()=
  }catch(err){if(token===fileRevs[i])status(err.message);}
  finally{pending--;$('reg-compare').disabled=pending>0;if(input.files[0]===file)input.value='';}
 });
-$('reg-demo').onclick=()=>{
- for(const [i,input] of inputs.entries()){fileRevs[i]++;input.value=R.asJson(example[i]);}
+function loadDemo(data){
+ for(const [i,input] of inputs.entries()){fileRevs[i]++;input.value=R.asJson(data[i]);}
  compare();
-};
+}
+$('reg-demo').onclick=()=>loadDemo(example);
+$('reg-pack-demo').onclick=()=>loadDemo(globalThis.TrustPackDemo);
 $('reg-demo-base').onclick=()=>download('example-baseline.json',R.asJson(example[0]),'application/json');
 $('reg-demo-candidate').onclick=()=>download('example-candidate.csv',R.asCsv(example[1]),'text/csv');
 $('reg-clear').onclick=()=>{for(const [i,input] of inputs.entries()){fileRevs[i]++;input.value='';}invalidate();status('Inputs and results cleared.');inputs[0].focus()};

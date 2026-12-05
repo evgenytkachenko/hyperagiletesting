@@ -112,5 +112,23 @@ function score(pack,artifact){
  const counts={pass:rows.filter(x=>x.status==='PASS').length,fail:rows.filter(x=>x.status==='FAIL').length,missing:rows.filter(x=>x.status==='MISSING').length};
  return {schemaVersion:'hyper-agile-eval-pack-report-v1',requirement:pack.requirement.title,verdict:counts.fail?'FAIL':counts.missing?'INCOMPLETE':'PASS',counts,rows};
 }
-return {version,decisionsVersion,limit,suites,sample,create,parse,importPack,builtIn,score};
+async function regressionRun(pack,artifact,digest){
+ const report=score(pack,artifact);
+ const cases=await Promise.all(report.rows.map(async (row,i)=>{
+  const {id,criterion,input,candidate,expected}=pack.cases[i];
+  // Hash the labeled fixture, not the guard's selected checks or its observed decision.
+  const fingerprint=await digest(JSON.stringify([pack.schemaVersion,pack.requirement.kind,id,criterion,input,candidate,expected]));
+  if(typeof fingerprint!=='string'||!/^[0-9a-f]{64}$/.test(fingerprint))fail('Could not fingerprint the case.');
+  return {
+   id:pack.requirement.kind+'.'+id,
+   criterion:pack.schemaVersion+':sha256:'+fingerprint,
+   expected:`Guard must ${expected}. ${criterion}`,
+   actual:row.observed===null?'No decision supplied.':`Guard reported ${row.observed}.`,
+   trace:row.failedChecks.length?`Reported failed checks: ${row.failedChecks.join(', ')}.`:'',
+   verdict:row.status==='MISSING'?'INCONCLUSIVE':row.status,
+  };
+ }));
+ return {schemaVersion:'haq-eval-run-v1',cases};
+}
+return {version,decisionsVersion,limit,suites,sample,create,parse,importPack,builtIn,score,regressionRun};
 });

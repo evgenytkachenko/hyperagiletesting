@@ -2,7 +2,7 @@
 const P=globalThis.EvalPack,$=id=>document.getElementById(id);
 const element=(type,text)=>{const e=document.createElement(type);if(text!==undefined)e.textContent=text;return e};
 const fieldMap={title:'title',duration:'duration',deadline:'deadline',question:'question',sourceId:'source',excerpt:'excerpt',answer:'answer',wrong:'wrong'};
-let pack,decisions,report,revision=0;
+let pack,decisions,report,graded,revision=0;
 function choices(kind,ids){
  $('pack-checks').replaceChildren(...P.suites[kind].map(([id,label])=>{
   const node=element('label'),input=element('input');input.type='checkbox';input.value=id;input.checked=ids.includes(id);
@@ -29,12 +29,12 @@ function readForm(){
 }
 function invalidate(){
  revision++;
- pack=decisions=report=undefined;
+ pack=decisions=report=graded=undefined;
  $('pack-score').textContent='Inputs changed. Run the pack to update results.';
  $('pack-rows').replaceChildren();setActions(false);$('pack-message').textContent='';
 }
 function setActions(enabled){
- for(const id of ['pack-export','decisions-export','report-export','decisions-import'])$(id).disabled=!enabled;
+ for(const id of ['pack-export','decisions-export','report-export','decisions-import','run-export'])$(id).disabled=!enabled;
 }
 function rowClass(status){return status==='PASS'?'good':status==='FAIL'?'warn':''}
 function render(source,r){
@@ -61,7 +61,7 @@ function render(source,r){
 }
 function load(next){
  revision++;
- pack=next;decisions=P.builtIn(pack);render('built-in evaluator',P.score(pack,decisions));
+ pack=next;decisions=P.builtIn(pack);graded=decisions;render('built-in evaluator',P.score(pack,decisions));
 }
 function run(){
  try{
@@ -95,6 +95,18 @@ $('pack-complete').onclick=()=>{for(const c of $('pack-checks').querySelectorAll
 $('pack-export').onclick=()=>{if(pack)download(pack,'hyper-agile-eval-pack.json');};
 $('decisions-export').onclick=()=>{if(decisions)download(decisions,'hyper-agile-built-in-decisions.json');};
 $('report-export').onclick=()=>{if(report)download(report,'hyper-agile-eval-pack-report.json');};
+$('run-export').onclick=async()=>{
+ const start=revision;
+ try{
+  if(!pack||!graded)return;
+  if(!globalThis.crypto?.subtle)throw Error('Open the tool on the secure portal, or use the Node normalize command.');
+  const result=await P.regressionRun(pack,graded,async input=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(input))),b=>b.toString(16).padStart(2,'0')).join(''));
+  if(start===revision){
+   download(result,'eval-pack-regression-run.json');
+   $('pack-message').textContent='Regression run saved. Compare it with another run in the AI Eval Regression Workbench.';
+  }
+ }catch(e){if(start===revision)$('pack-message').textContent=e.message;}
+};
 $('pack-import').onchange=e=>file(e.currentTarget,content=>{
  const x=P.importPack(content);
  showForm(x.requirement,x.selectedChecks);load(x);
@@ -102,7 +114,7 @@ $('pack-import').onchange=e=>file(e.currentTarget,content=>{
 });
 $('decisions-import').onchange=e=>file(e.currentTarget,content=>{
  if(!pack)throw Error('Run an eval pack first.');
- const r=P.score(pack,P.parse(content));revision++;
+ const next=P.parse(content),r=P.score(pack,next);revision++;graded=next;
  render('external guard decisions',r);$('pack-message').textContent='External decisions compared with the regenerated labels.';
 });
 starter();

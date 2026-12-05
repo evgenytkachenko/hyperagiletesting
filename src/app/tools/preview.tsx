@@ -20,6 +20,8 @@ export function ToolPreview({tool}:{tool:ToolId}){
       <a href="/tools">All trust tools</a>
       <a href={asset} target="_blank" rel="noreferrer">Open full workspace (new tab)</a>
       <a href={asset} download>Download offline HTML</a>
+      {tool==="pack"&&<a href={tools.regression.path}>Compare exported runs</a>}
+      {tool==="regression"&&<a href={tools.pack.path}>Build a labeled eval pack</a>}
       <a href={`/labs/trust-calendar#${item.lesson}`}>Practice in Trust Calendar</a>
     </nav>
     <p className={s.privacy}>Analysis stays in your browser. Start with the synthetic demo or use sanitized files. Exported reports may contain imported evidence.</p>

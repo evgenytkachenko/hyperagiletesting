@@ -35,7 +35,8 @@
 <p id="pack-guide">Compare the two one-minute-late slots below. The overlap check catches only the case with a busy block. Enable the deadline check and verify that the isolated case is caught while the on-time slot is still accepted.</p>
 <p class="hint pack-note">A passing row means the evaluator agreed with the case label. It does not mean a live app or model was tested.</p>
 <div id="pack-score" class="score" role="status"></div>
-<div class="actions"><button type="button" id="pack-export" disabled>Download eval pack</button><button type="button" id="decisions-export" disabled>Download built-in decisions</button><button type="button" id="report-export" disabled>Download comparison report</button></div>
+<div class="actions"><button type="button" id="pack-export" disabled>Download eval pack</button><button type="button" id="decisions-export" disabled>Download built-in decisions</button><button type="button" id="report-export" disabled>Download comparison report</button><button type="button" id="run-export" disabled>Download regression run</button></div>
+<p class="hint">Save a baseline and a candidate, then compare the two files in the AI Eval Regression Workbench. These exports omit source excerpts and candidate text.</p>
 <div class="pack-files">
 <label>Reopen an eval pack<input id="pack-import" type="file" accept=".json,application/json"></label>
 <label>Compare external guard decisions<input id="decisions-import" type="file" accept=".json,application/json" disabled aria-describedby="decision-hint"></label>

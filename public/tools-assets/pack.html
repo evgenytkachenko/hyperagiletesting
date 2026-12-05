@@ -68,7 +68,8 @@ hr{border:0;border-top:1px solid var(--line);margin:1rem 0}[hidden]{display:none
 <p id="pack-guide">Compare the two one-minute-late slots below. The overlap check catches only the case with a busy block. Enable the deadline check and verify that the isolated case is caught while the on-time slot is still accepted.</p>
 <p class="hint pack-note">A passing row means the evaluator agreed with the case label. It does not mean a live app or model was tested.</p>
 <div id="pack-score" class="score" role="status"></div>
-<div class="actions"><button type="button" id="pack-export" disabled>Download eval pack</button><button type="button" id="decisions-export" disabled>Download built-in decisions</button><button type="button" id="report-export" disabled>Download comparison report</button></div>
+<div class="actions"><button type="button" id="pack-export" disabled>Download eval pack</button><button type="button" id="decisions-export" disabled>Download built-in decisions</button><button type="button" id="report-export" disabled>Download comparison report</button><button type="button" id="run-export" disabled>Download regression run</button></div>
+<p class="hint">Save a baseline and a candidate, then compare the two files in the AI Eval Regression Workbench. These exports omit source excerpts and candidate text.</p>
 <div class="pack-files">
 <label>Reopen an eval pack<input id="pack-import" type="file" accept=".json,application/json"></label>
 <label>Compare external guard decisions<input id="decisions-import" type="file" accept=".json,application/json" disabled aria-describedby="decision-hint"></label>
@@ -191,13 +192,31 @@ function score(pack,artifact){
  const counts={pass:rows.filter(x=>x.status==='PASS').length,fail:rows.filter(x=>x.status==='FAIL').length,missing:rows.filter(x=>x.status==='MISSING').length};
  return {schemaVersion:'hyper-agile-eval-pack-report-v1',requirement:pack.requirement.title,verdict:counts.fail?'FAIL':counts.missing?'INCOMPLETE':'PASS',counts,rows};
 }
-return {version,decisionsVersion,limit,suites,sample,create,parse,importPack,builtIn,score};
+async function regressionRun(pack,artifact,digest){
+ const report=score(pack,artifact);
+ const cases=await Promise.all(report.rows.map(async (row,i)=>{
+  const {id,criterion,input,candidate,expected}=pack.cases[i];
+  // Hash the labeled fixture, not the guard's selected checks or its observed decision.
+  const fingerprint=await digest(JSON.stringify([pack.schemaVersion,pack.requirement.kind,id,criterion,input,candidate,expected]));
+  if(typeof fingerprint!=='string'||!/^[0-9a-f]{64}$/.test(fingerprint))fail('Could not fingerprint the case.');
+  return {
+   id:pack.requirement.kind+'.'+id,
+   criterion:pack.schemaVersion+':sha256:'+fingerprint,
+   expected:`Guard must ${expected}. ${criterion}`,
+   actual:row.observed===null?'No decision supplied.':`Guard reported ${row.observed}.`,
+   trace:row.failedChecks.length?`Reported failed checks: ${row.failedChecks.join(', ')}.`:'',
+   verdict:row.status==='MISSING'?'INCONCLUSIVE':row.status,
+  };
+ }));
+ return {schemaVersion:'haq-eval-run-v1',cases};
+}
+return {version,decisionsVersion,limit,suites,sample,create,parse,importPack,builtIn,score,regressionRun};
 });
 </script><script>'use strict';
 const P=globalThis.EvalPack,$=id=>document.getElementById(id);
 const element=(type,text)=>{const e=document.createElement(type);if(text!==undefined)e.textContent=text;return e};
 const fieldMap={title:'title',duration:'duration',deadline:'deadline',question:'question',sourceId:'source',excerpt:'excerpt',answer:'answer',wrong:'wrong'};
-let pack,decisions,report,revision=0;
+let pack,decisions,report,graded,revision=0;
 function choices(kind,ids){
  $('pack-checks').replaceChildren(...P.suites[kind].map(([id,label])=>{
   const node=element('label'),input=element('input');input.type='checkbox';input.value=id;input.checked=ids.includes(id);
@@ -224,12 +243,12 @@ function readForm(){
 }
 function invalidate(){
  revision++;
- pack=decisions=report=undefined;
+ pack=decisions=report=graded=undefined;
  $('pack-score').textContent='Inputs changed. Run the pack to update results.';
  $('pack-rows').replaceChildren();setActions(false);$('pack-message').textContent='';
 }
 function setActions(enabled){
- for(const id of ['pack-export','decisions-export','report-export','decisions-import'])$(id).disabled=!enabled;
+ for(const id of ['pack-export','decisions-export','report-export','decisions-import','run-export'])$(id).disabled=!enabled;
 }
 function rowClass(status){return status==='PASS'?'good':status==='FAIL'?'warn':''}
 function render(source,r){
@@ -256,7 +275,7 @@ function render(source,r){
 }
 function load(next){
  revision++;
- pack=next;decisions=P.builtIn(pack);render('built-in evaluator',P.score(pack,decisions));
+ pack=next;decisions=P.builtIn(pack);graded=decisions;render('built-in evaluator',P.score(pack,decisions));
 }
 function run(){
  try{
@@ -290,6 +309,18 @@ $('pack-complete').onclick=()=>{for(const c of $('pack-checks').querySelectorAll
 $('pack-export').onclick=()=>{if(pack)download(pack,'hyper-agile-eval-pack.json');};
 $('decisions-export').onclick=()=>{if(decisions)download(decisions,'hyper-agile-built-in-decisions.json');};
 $('report-export').onclick=()=>{if(report)download(report,'hyper-agile-eval-pack-report.json');};
+$('run-export').onclick=async()=>{
+ const start=revision;
+ try{
+  if(!pack||!graded)return;
+  if(!globalThis.crypto?.subtle)throw Error('Open the tool on the secure portal, or use the Node normalize command.');
+  const result=await P.regressionRun(pack,graded,async input=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(input))),b=>b.toString(16).padStart(2,'0')).join(''));
+  if(start===revision){
+   download(result,'eval-pack-regression-run.json');
+   $('pack-message').textContent='Regression run saved. Compare it with another run in the AI Eval Regression Workbench.';
+  }
+ }catch(e){if(start===revision)$('pack-message').textContent=e.message;}
+};
 $('pack-import').onchange=e=>file(e.currentTarget,content=>{
  const x=P.importPack(content);
  showForm(x.requirement,x.selectedChecks);load(x);
@@ -297,7 +328,7 @@ $('pack-import').onchange=e=>file(e.currentTarget,content=>{
 });
 $('decisions-import').onchange=e=>file(e.currentTarget,content=>{
  if(!pack)throw Error('Run an eval pack first.');
- const r=P.score(pack,P.parse(content));revision++;
+ const next=P.parse(content),r=P.score(pack,next);revision++;graded=next;
  render('external guard decisions',r);$('pack-message').textContent='External decisions compared with the regenerated labels.';
 });
 starter();

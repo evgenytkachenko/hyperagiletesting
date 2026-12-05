@@ -63,3 +63,7 @@ The release adds discovery through Labs and indexes only the curated `/tools` hu
 Release checks: 57 Trust Tools and 15 Labs tests; static export and SEO; browser import, analysis and export through the public-beta build at 1280 px and 390 px in Chromium and WebKit; scoped automated axe checks in Chromium. No outbound requests from the portal during browser checks. This is not native Safari/iOS or a formal assistive-technology audit.
 
 Deploy from a verified fast-forward of the known production base. If a live check finds a material regression, preserve history and revert the release range in one commit, then verify Pages rebuilt. Record the exact live revision separately from this candidate.
+
+## Eval Pack to Regression handoff
+
+The workshop now exports Workbench-compatible runs directly from the Pack Builder and offers a built-in deadline guard comparison. The CLI and browser use the same normalizer. Each case's labeled input and candidate fixture determine its compatibility fingerprint; changes to selected guard checks do not. Missing decisions are inconclusive. The run export omits source excerpts and candidate output text. No case contents are placed in links, browser persistence, or requests.
