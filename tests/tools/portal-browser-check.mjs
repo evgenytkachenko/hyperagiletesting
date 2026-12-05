@@ -5,9 +5,12 @@ const require=createRequire(import.meta.url);
 const E=require('../../tools-src/regression/engine.js');
 const R=require('../../tools-src/brief/engine.js');
 const base=process.env.TOOL_PREVIEW_URL??'http://127.0.0.1:8796';
-const {chromium}=await import(process.env.TOOL_PLAYWRIGHT??'playwright-core');
-const packBin=process.env.TOOL_CHROMIUM?(await import(process.env.TOOL_CHROMIUM)).default:null;
-const browser=await chromium.launch(packBin?{executablePath:await packBin.executablePath(),args:packBin.args,headless:true}:{executablePath:process.env.CHROMIUM_PATH,headless:true});
+const playwright=await import(process.env.TOOL_PLAYWRIGHT??'playwright-core');
+const engine=process.env.TOOL_BROWSER??'chromium';
+assert.ok(['chromium','webkit'].includes(engine));
+const browserType=playwright[engine];
+const packBin=engine==='chromium'&&process.env.TOOL_CHROMIUM?(await import(process.env.TOOL_CHROMIUM)).default:null;
+const browser=await browserType.launch(packBin?{executablePath:await packBin.executablePath(),args:packBin.args,headless:true}:{executablePath:engine==='chromium'?process.env.CHROMIUM_PATH:process.env.WEBKIT_PATH,headless:true});
 const accept=(name,data,type='application/json')=>({name,mimeType:type,buffer:Buffer.from(typeof data==='string'?data:JSON.stringify(data))});
 async function download(page,button){
  const waiting=page.waitForEvent('download');
@@ -138,7 +141,7 @@ try{
 
   assert.equal(checked.size,4);
   assert.deepEqual(errors,[]);assert.deepEqual(outbound,[]);
-  console.log(`Portal ${width}px verified: navigation, all four import/analysis/export paths, malformed input and no outbound requests.`);
+  console.log(`Portal ${engine} ${width}px verified: navigation, all four import/analysis/export paths, malformed input and no outbound requests.`);
   await page.close();
  }
 }finally{await browser.close();}

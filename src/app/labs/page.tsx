@@ -19,6 +19,11 @@ export default function Labs(){
     <aside className={s.heroTrace}><span className={s.kicker}>What you will investigate</span><h2>A usable slot. An interpretation error.</h2>
     <div><span>Requested</span><strong>Finish by 15:00</strong></div><div><span>Model artifact</span><strong>Start at 15:00</strong></div>
     <div><span>Calendar rule</span><strong>Correct the deadline</strong></div><p>Check the original interpretation and the computed outcome separately.</p></aside></div>
+    <h2>Bring your own evals</h2>
+    <div className={s.libraryGrid}><article className={s.card}>
+      <div><span className={s.kicker}>Public beta</span><h3>Trust Engineering Tools</h3><p>Build a labeled eval pack, calibrate a judge, or compare two runs case by case. Start with a synthetic example, then use your own sanitized results.</p></div>
+      <a href="/tools">Open Trust Engineering Tools</a>
+    </article></div>
     <h2>Choose a practice lab</h2>
     <div className={s.libraryGrid}>{course.filter(x=>x.release!=="planned").map(x=><article className={s.card} key={x.id}>
       <div><span className={s.kicker}>{x.id}</span><h3>{x.title}</h3><p>{x.exercise}</p></div>

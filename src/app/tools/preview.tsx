@@ -13,7 +13,7 @@ export function ToolPreview({tool}:{tool:ToolId}){
   const item=tools[tool];
   const asset=`/tools-assets/${tool}.html`;
   return <section className={s.page}>
-    <span className={s.mark}>Hyper-Agile Trust Tools · Review preview</span>
+    <span className={s.mark}>Hyper-Agile Trust Tools · Public beta</span>
     <h1>{item.name}</h1>
     <p className={s.description}>{item.description}</p>
     <nav aria-label="Workspace links" className={s.links}>

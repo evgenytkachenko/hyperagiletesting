@@ -55,3 +55,11 @@ Verified: 31 Trust Tools and 15 Labs tests, static export and SEO check, and key
 The preview home at `/tools` now connects the Eval Pack Builder, Judge Calibration Lab, AI Eval Regression Workbench, and Release Confidence Brief. It retains the earlier Scenario Studio, Trust Engineering Workbench, and Trust Toolkit. The four additions accept bounded, local inputs and produce portable artifacts. Synthetic demos are labeled, inconclusive and incompatible evidence stays separate, and no tool approves a release. The regression and pack CLIs reuse the browser engines. See [Trust Tools guide](docs/trust-tools.md).
 
 The build remains on the isolated preview branch, with no public navigation change, public indexing, or deploy. The preview routes explicitly bypass the root Google Ads script; the browser checks observed no external traffic. The Release Confidence Brief was checked with a real Playwright reporter artifact and schema-based k6 fixtures. A live k6 run, Safari/iOS, and manual assistive-technology reviews were not part of this validation.
+
+## Public beta release candidate
+
+The release adds discovery through Labs and indexes only the curated `/tools` hub. Individual tool workspaces and standalone assets remain noindex. The Pages workflow runs the Labs and Trust Tools suites before generating the site. The deployed examples are synthetic or explicitly labeled replays, use author-owned/generated content, and do not need a model key, account, or calendar connection. Existing Labs exercises and course materials are unchanged.
+
+Release checks: 57 Trust Tools and 15 Labs tests; static export and SEO; browser import, analysis and export through the public-beta build at 1280 px and 390 px in Chromium and WebKit; scoped automated axe checks in Chromium. No outbound requests from the portal during browser checks. This is not native Safari/iOS or a formal assistive-technology audit.
+
+Deploy from a verified fast-forward of the known production base. If a live check finds a material regression, preserve history and revert the release range in one commit, then verify Pages rebuilt. Record the exact live revision separately from this candidate.

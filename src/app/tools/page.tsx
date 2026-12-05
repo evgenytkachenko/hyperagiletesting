@@ -1,13 +1,20 @@
-import type { Metadata } from "next";
+import {buildMetadata} from "@/lib/metadata";
+import {JsonLd} from "@/components/JsonLd";
+import {breadcrumbJsonLd} from "@/lib/jsonld";
 import { tools, type ToolId } from "./preview";
 import s from "./preview.module.css";
-export const metadata:Metadata={title:"Hyper-Agile Trust Tools preview",robots:{index:false,follow:false}};
+export const metadata=buildMetadata({
+ title:"Trust Engineering Tools",
+ description:"Build AI eval packs, calibrate judges, compare regressions, and review Playwright and k6 release evidence in your browser.",
+ path:"/tools",
+});
 const workflow:ToolId[]=["pack","judge","regression","brief"];
 const reference:ToolId[]=["scenario","workbench","toolkit"];
 export default function ToolsPage(){
  return <section className={s.page}>
+  <JsonLd data={breadcrumbJsonLd([{name:"Home",path:"/"},{name:"Trust Engineering Tools",path:"/tools"}])}/>
   <header className={s.hero}>
-   <span className={s.mark}>Hyper-Agile Quality Engineering · Preview</span>
+   <span className={s.mark}>Hyper-Agile Quality Engineering · Public beta</span>
    <h1>Trust Engineering Tools</h1>
    <p className={s.description}>Build better evals and see what changed before you ship. Bring your own sanitized results or start with the synthetic examples.</p>
    <a className={s.cta} href={tools.regression.path}>Try the 90% vs. 90% regression demo</a>

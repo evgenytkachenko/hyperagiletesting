@@ -68,7 +68,6 @@ for (const url of urls) {
 
 // Catch new exported pages accidentally omitted from the sitemap.
 const toolPreviews = [
-  "tools.html",
   ...["toolkit","workbench","scenario-studio","eval-pack-builder","judge-calibration","eval-regression","release-confidence"].map(route=>`tools/${route}.html`),
   ...["toolkit","workbench","scenario","pack","judge","regression","brief"].map(asset=>`tools-assets/${asset}.html`),
 ];

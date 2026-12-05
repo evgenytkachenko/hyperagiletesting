@@ -12,6 +12,7 @@ const routes = [
   "/courses",
   "/labs",
   "/labs/trust-calendar",
+  "/tools",
   "/in-practice",
   ...referencePatterns.map((pattern) => `/in-practice/${pattern.slug}`),
   "/speaking",
