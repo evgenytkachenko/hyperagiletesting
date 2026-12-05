@@ -33,6 +33,12 @@ test('inclusive deadline, half-open overlaps, independent outcomes',()=>{
   assert.deepEqual([o.slots[0].start,o.slots[0].end],[540,585]);
   assert.equal(verdict(evaluate(s,o,[{kind:'clear'}])),'PASS');
 });
+test('the overlap mutation fails the busy-block check without failing the deadline',()=>{
+  const observed=execute(MUTATION_CASE,'overlap');
+  assert.deepEqual(evaluate(MUTATION_CASE,observed,[{kind:'clear'},{kind:'finish'},{kind:'duration'}]).map(row=>row.verdict),
+    ['FAIL','PASS','PASS']);
+  assert.equal(evaluate(MUTATION_CASE,execute(MUTATION_CASE),[{kind:'clear'}])[0].verdict,'PASS');
+});
 test('empty, missing, malformed, checker error and no-availability are distinct',()=>{
   const k=[{kind:'collection'},{kind:'finish'}],s=MUTATION_CASE;
   const empty=evaluate(s,execute(s,'empty'),k);

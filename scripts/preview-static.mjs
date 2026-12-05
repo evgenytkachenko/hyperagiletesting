@@ -11,7 +11,8 @@ const server=createServer((req,res)=>{
     const url=new URL(req.url,'http://localhost');
     const path=resolve(root,'.'+decodeURIComponent(url.pathname));
     if(path!==root&&!path.startsWith(root+sep)){res.writeHead(400);res.end();return;}
-    const usable=[path,path+'.html',join(path,'index.html')].find(x=>existsSync(x)&&statSync(x).isFile());
+    const candidates=url.pathname.endsWith('/')?[join(path,'index.html')]:[path,path+'.html',join(path,'index.html')];
+    const usable=candidates.find(x=>existsSync(x)&&statSync(x).isFile());
     const output=usable||join(root,'404.html');
     res.writeHead(usable?200:404,{'Content-Type':mime[extname(output)]||'application/octet-stream','X-Content-Type-Options':'nosniff'});
     if(req.method==='HEAD')res.end();else createReadStream(output).pipe(res);

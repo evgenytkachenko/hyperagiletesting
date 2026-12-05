@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import { labRouteAliases } from "./export-lab-route-aliases.mjs";
 
 // Check the actual static export, including metadata inherited from layouts.
 // Run after `npm run build`; no network requests or credentials are needed.
@@ -75,8 +76,13 @@ for (const file of toolPreviews) {
   assert.ok(!exportedPages.has(file), `Preview indexed in sitemap: ${file}`);
   assert.ok(tags(await read(file), "meta").some(tag=>tag.name==="robots" && /\bnoindex\b/.test(tag.content)), `Preview missing noindex: ${file}`);
 }
+const slashAliases = labRouteAliases.map(route => `${route}/index.html`);
+for (const route of labRouteAliases) {
+  assert.ok(exportedPages.has(`${route}.html`), `Alias must have a sitemap canonical: ${route}`);
+  assert.equal(await read(`${route}/index.html`), await read(`${route}.html`), `Alias differs from canonical: ${route}`);
+}
 for (const file of await readdir(output, { recursive: true })) {
-  if (file.endsWith(".html") && ![...toolPreviews, "404.html", "_not-found.html", "_not-found/index.html"].includes(file)) {
+  if (file.endsWith(".html") && ![...slashAliases, ...toolPreviews, "404.html", "_not-found.html", "_not-found/index.html"].includes(file)) {
     assert.ok(exportedPages.has(file), `Exported page missing from sitemap: ${file}`);
   }
 }

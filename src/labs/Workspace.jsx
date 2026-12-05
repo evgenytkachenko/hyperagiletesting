@@ -93,6 +93,7 @@ function FirstLesson({d,set,presentation,practice}) {
   const showSlots=d.busySet&&(d.step>=1||practice), showTrace=d.busySet&&(d.step>=2||practice);
   return <>
     <div className={styles.split}><section className={styles.card}><span className={styles.kicker}>Calendar workspace · L01</span><h2>Run your first AI eval</h2>
+      <p>Can the calendar give you a valid time even when the AI misunderstands you? Make a prediction, then reveal the result.</p>
       <p className={styles.meta}>{DATE} · Eastern (New York) · synthetic availability</p>
       <div className={styles.buttons}>{['After 3','Explicit after last meeting','By 3','Transfer: 30 minutes'].map((label,i)=><button key={label} type="button" aria-pressed={s===L01[i]} onClick={()=>set({caseId:L01[i].id,step:0,run:false})}>{label}</button>)}</div>
       <blockquote>{s.request}</blockquote><Calendar busy={d.busySet?s.busy:[]} slots={showSlots?o.slots:null} work={s.work}/>
@@ -121,7 +122,7 @@ function SecondLesson({d,set}){
   const rawPass=computed.filter(x=>x.checks[1].verdict==='PASS').length;
   return <><section className={styles.card}><span className={styles.kicker}>Recorded locally · replayed here</span><h2>Same request, different results</h2>
     <blockquote>{row.request}</blockquote>
-    <p>Compare two recorded profiles. Choosing a profile loads saved responses; it does not change a live model setting.</p>
+    <p>Compare ten saved runs: five at each temperature, using the same five seeds. Choosing a profile loads saved responses; it does not change a live model setting.</p>
     <div className={styles.buttons}>{['0.95','0'].map(x=><button aria-pressed={d.profile===x} key={x} onClick={()=>set({profile:x,trial:0,run:false})}>Temperature {x}</button>)}</div>
     <div className={styles.buttons}>{items.map((x,i)=><button aria-pressed={i===d.trial} key={x.seed} onClick={()=>set({trial:i,run:false})}>Trial {i+1}</button>)}</div>
     <p className={styles.meta}>{row.model} · seed {row.seed} · {DATE} New York · stored output, no new call</p>

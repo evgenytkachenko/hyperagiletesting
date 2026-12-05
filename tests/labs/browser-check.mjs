@@ -19,6 +19,27 @@ const text=async needle=>{await page.getByText(needle,{exact:false}).filter({vis
 const ctrl=async(key,value)=>page.getByLabel(key,{exact:false}).fill(value);
 const visit=async(id,name)=>{await page.goto(base+'/labs/trust-calendar#'+id);await heading(name).waitFor();};
 try{
+  const coursePage=await context.newPage();
+  // The standalone course catalog shares the main site's tag policy.
+  // Block its external requests in the fixture; keep the Labs assertion strict.
+  await coursePage.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
+  for (const suffix of ['', '/']) {
+    const labsResponse=await page.goto(base+'/labs'+suffix);
+    assert.equal(labsResponse.status(),200);
+    await heading('Hyper-Agile Labs').waitFor();
+    await heading('Start here').waitFor();
+    assert.equal(await page.getByRole('link',{name:/^Open L(?:0[1-9]|1[0-4])$/}).count(),14);
+    const courseResponse=await coursePage.goto(base+'/courses'+suffix);
+    assert.equal(courseResponse.status(),200);
+    await coursePage.getByRole('heading',{name:'Become an AI Trust Engineer',exact:true}).waitFor();
+    assert.equal(await coursePage.locator('main li a[href^="/labs/trust-calendar#"]').count(),14);
+    assert.equal(await coursePage.getByText('· Planned',{exact:true}).count(),0);
+    const calendarResponse=await page.goto(base+'/labs/trust-calendar'+suffix+'#L02');
+    assert.equal(calendarResponse.status(),200);
+    await heading('Same request, different results').waitFor();
+    await text('Compare ten saved runs: five at each temperature');
+  }
+  await coursePage.close();
   await page.goto(base+'/labs');
   await heading('Hyper-Agile Labs').waitFor();
   await page.getByRole('link',{name:'Start with Trust Calendar'}).click();

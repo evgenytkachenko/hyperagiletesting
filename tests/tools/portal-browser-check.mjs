@@ -64,6 +64,10 @@ try{
   const md=await download(page,f.locator('#reg-export'));
   assert.match(md,/Regressed: `calendar.deadline`/);
   assert.doesNotMatch(md,/14:16/);
+  await f.locator('#reg-coverage-demo').press('Enter');
+  assert.match(await f.locator('#reg-headline').innerText(),/90(?:\.0)?%[\s\S]+100(?:\.0)?%/);
+  assert.match(await f.locator('#reg-coverage').innerText(),/7 of 10 distinct cases/);
+  assert.match(await f.locator('#reg-coverage-warnings').innerText(),/Baseline failure missing from candidate/);
   const [a,b]=E.createExamples();
   b.cases[0].trace='<img src=https://example.invalid/oops>';
   await f.locator('#reg-base-file').setInputFiles(accept('baseline.json',a));

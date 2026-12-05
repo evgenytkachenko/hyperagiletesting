@@ -67,3 +67,9 @@ Deploy from a verified fast-forward of the known production base. If a live chec
 ## Eval Pack to Regression handoff
 
 The workshop now exports Workbench-compatible runs directly from the Pack Builder and offers a built-in deadline guard comparison. The CLI and browser use the same normalizer. Each case's labeled input and candidate fixture determine its compatibility fingerprint; changes to selected guard checks do not. Missing decisions are inconclusive. The run export omits source excerpts and candidate output text. No case contents are placed in links, browser persistence, or requests.
+
+## Labs onboarding and comparison coverage
+
+All 14 published browser labs remain available. Labs highlights the first three, the course page separates available practice from future topics, and L02 labels the actual replay size (ten recorded runs, five per setting). The duplicate static directory indexes repair slash-form Labs and course links while keeping their existing sitemap canonicals and hashes. The overlap regression test checks that an overlap fails the busy-block assertion without depending on the deadline.
+
+The Regression Workbench now reports comparison coverage and flags missing baseline failures, newly failing cases, and persistent failures. The CLI keeps paired-regression enforcement separate from the optional requirement for a clean candidate. No calendar fixtures, stored model runs, or private recording material are published by this change.

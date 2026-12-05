@@ -2,19 +2,19 @@
   {
     "id": "L01",
     "title": "Run Your First AI Eval",
-    "exercise": "Compare \u201cafter 3\u201d and \u201cby 3\u201d; inspect raw and repaired fields; run format, interpretation, and slot checks; complete 30-minute transfer.",
+    "exercise": "A time slot fits. Did the AI understand the request? Compare the calendar with what the model actually returned.",
     "release": "included"
   },
   {
     "id": "L02",
-    "title": "Repeat a model call and measure variability",
-    "exercise": "Inspect five supplied trials at pinned settings; distinguish wording variation, semantic variation, and consistent error; export a run manifest.",
+    "title": "Same request, different results",
+    "exercise": "Replay ten saved runs, five at each temperature, and check which differences affected the suggested times.",
     "release": "included"
   },
   {
     "id": "L03",
     "title": "Write an eval that catches the right failure",
-    "exercise": "Validate malformed, missing-field, correct, and structurally valid wrong-time artifacts; separate schema from intent.",
+    "exercise": "Two free slots are 45 minutes long. One misses the deadline by a minute. Build the check that catches it.",
     "release": "included"
   },
   {
