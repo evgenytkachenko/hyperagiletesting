@@ -67,3 +67,17 @@ Example CI shell step after checking out the repository and making Node availabl
 ```
 
 Exit status: **0** complete match, **1** mismatched or missing decisions, **2** invalid arguments or invalid artifacts. The CLI uses only local files. No test here replaces independently authored cases or a separate end-to-end test on your app.
+
+## Compare two versions of your guard
+
+Run both implementations against the same labeled fixtures. To open the results in the AI Eval Regression Workbench, normalize the two emitted decision files:
+
+```sh
+node scripts/run-eval-pack.cjs normalize pack.json baseline-decisions.json > baseline-run.json
+node scripts/run-eval-pack.cjs normalize pack.json candidate-decisions.json > candidate-run.json
+node scripts/compare-eval-runs.cjs --gate baseline-run.json candidate-run.json > eval-comparison.md
+```
+
+You can also import the two `*-run.json` files in [AI Eval Regression Workbench](https://hyperagiletesting.com/tools/eval-regression). The conversion independently scores each decision against the regenerated expectation. A missing decision becomes inconclusive, not a pass or a failure. Changed case semantics are fingerprinted so the comparison does not accidentally match different tasks by ID alone. Source excerpts and candidate text are not copied into the exported run. Keep the original pack and decision files locally for detailed inspection.
+
+A report produced by `normalize` does not itself apply a quality gate. Use `validate` on individual runs or `compare-eval-runs.cjs --gate` for the before-and-after check.
