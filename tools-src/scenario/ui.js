@@ -25,7 +25,7 @@ function invalidate(){
  $('matrix').replaceChildren();$('export').disabled=true;$('message').textContent='';
 }
 function render(r){
- result=r;const summary=create('strong',r.verdict);
+ result=r;const summary=create('strong',r.verdict==='CONTROLS AND MUTATIONS PASS'?'All tested controls and defects scored as expected':r.verdict);
  $('score').replaceChildren(summary,document.createTextNode(`${r.caught} of ${r.applicable} applicable defects caught. Not-applicable rows are excluded.`));
  const table=create('table'),head=create('thead'),h=create('tr'),body=create('tbody');
  table.append(create('caption',r.scenario.title));
@@ -65,3 +65,36 @@ $('import').onchange=async e=>{
  finally{if(input.files[0]===f)input.value='';}
 };
 initialize(S.sample(),['duration']);run();
+
+function renderContrast(){
+ const withDeadline=$('contrast-deadline').checked;
+ const runs=S.compareDeadlineFixtures(withDeadline);
+ const table=create('table'),caption=create('caption','Same checks, different calendars');
+ const head=create('thead'),heading=create('tr'),body=create('tbody');
+ caption.id='contrast-caption';
+ for(const h of ['What we checked','A · No afternoon block','B · Afternoon block']){const c=create('th',h);c.scope='col';heading.append(c)}
+ head.append(heading);table.append(caption,head,body);
+ const details=[
+  ['Valid slot: 14:15–15:00',r=>r.rows.find(x=>x.id==='alternate')],
+  ['Late slot: 14:16–15:01',r=>r.rows.find(x=>x.id==='late')],
+  ['Defects caught on this calendar',r=>({status:`${r.caught}/${r.applicable}`})],
+ ];
+ for(const [label,getRow] of details){
+  const tr=create('tr'),th=create('th',label);th.scope='row';tr.append(th);
+  for(const run of runs){
+   const row=getRow(run),td=create('td'),badge=create('strong',row.status==='CONTROL PASSED'?'Accepted':row.status==='CAUGHT'?'Caught':row.status==='ESCAPED'?'Escaped':row.status);
+   badge.className=['CAUGHT','CONTROL PASSED'].includes(row.status)?'good':row.status==='ESCAPED'?'warn':'';
+   td.append(badge);
+   const reasons=row.checks?.filter(c=>c.verdict==='FAIL').map(c=>name(c.id));
+   if(reasons?.length)td.append(document.createTextNode(reasons.join('; ')));
+   tr.append(td);
+  }
+  body.append(tr);
+ }
+ $('contrast-table').replaceChildren(table);
+ $('contrast-note').textContent=withDeadline?
+  'The deadline check now catches 15:01 on both calendars. The valid 15:00 slot still passes. Calendar A isolates the deadline because the late slot does not overlap a busy block.':
+  'Calendar B caught all six inserted defects, but overlap alone caught the late slot. Calendar A exposes the missing deadline check: without that busy block, 15:01 slips through.';
+}
+$('contrast-deadline').onchange=renderContrast;
+renderContrast();

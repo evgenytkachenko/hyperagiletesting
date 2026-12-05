@@ -81,6 +81,18 @@ try{
   await a.getByLabel("Reopen a scenario JSON").setInputFiles({name:"scenario.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(scenario))});
   await a.getByText("Recomputed from the imported scenario",{exact:false}).waitFor();
   assert.match(await late.innerText(),/14:31[\s\S]+CAUGHT/);
+  const reveal=a.getByText("Can a perfect mutation score hide a missing check?",{exact:true});
+  await reveal.focus();
+  await reveal.press("Enter");
+  const contrast=a.getByRole("table",{name:"Same checks, different calendars"});
+  const lateRow=contrast.getByRole("row",{name:/Late slot/});
+  assert.match(await lateRow.innerText(),/Escaped[\s\S]+Caught[\s\S]+Avoid every busy block/);
+  assert.match(await contrast.getByRole("row",{name:/Defects caught/}).innerText(),/5\/6[\s\S]+6\/6/);
+  await a.getByRole("checkbox",{name:"Add the deadline check to both calendars"}).focus();
+  await a.getByRole("checkbox",{name:"Add the deadline check to both calendars"}).press("Space");
+  assert.match(await lateRow.innerText(),/Caught[\s\S]+Finish at or before the deadline[\s\S]+Caught/);
+  assert.equal(await contrast.getByRole("row",{name:/Valid slot/}).getByText("Accepted",{exact:true}).count(),2);
+  assert.match(await late.innerText(),/14:31[\s\S]+CAUGHT/);
   assert.ok(await a.locator("body").evaluate(e=>e.scrollWidth<=e.clientWidth+1));
   if(process.env.TOOL_SHOTS)await page.screenshot({path:`${process.env.TOOL_SHOTS}/scenario-${width}.png`});
   assert.deepEqual(errors,[]);assert.deepEqual(outbound,[]);

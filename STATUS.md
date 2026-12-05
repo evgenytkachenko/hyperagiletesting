@@ -43,3 +43,9 @@ Check Safari/iOS and assistive technology, complete data and licensing review, a
 24 Trust Tools tests and 15 existing Labs tests passed. A fresh static export and sitemap/SEO validation passed. Chromium checks passed at 1280 px and 390 px, including the missing-timeout trace, all nine reference passes, download and import with a tampered verdict, unsupported version rejection, keyboard navigation across the six Toolkit calculators and zero outbound requests during interactions. This is desktop Chromium at a narrow viewport, not a mobile Safari test.
 
 Scenario Studio extension: 29 total tools tests and 15 Labs tests passed. Static export, SEO checks, and Chromium interactions at 1280 and 390 pixels passed. Browser tests verified weak-suite escapes, deadline-boundary control, authoring a 30-minute scenario, download and recomputation after changing a saved score, and no interaction network requests.
+
+### Paired deadline exercise
+
+Open **Can a perfect mutation score hide a missing check?** in Scenario Studio. The same suite catches 5/6 defects in Calendar A and 6/6 in Calendar B, even though neither has a deadline check. The only fixture difference is a 15:00–15:30 busy block in B. The results show that overlap, not the deadline, caught 14:16–15:01 there. Add the deadline check to both calendars. The late slot is now caught on both and 14:15–15:00 remains accepted. The tally is scoped to these inserted defects, not to overall requirement coverage. This dedicated exercise is separate from the authoring form and does not change the existing single-scenario replay format.
+
+Verified: 31 Trust Tools and 15 Labs tests, static export and SEO check, and keyboard operation of the paired exercise in desktop Chromium at 1280 px and 390 px.

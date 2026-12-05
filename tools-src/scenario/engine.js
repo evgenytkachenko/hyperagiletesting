@@ -88,6 +88,12 @@ function execute(input,chosen){
  const caught=bad.filter(r=>r.status==='CAUGHT').length;
  return {scenario,selectedChecks:ids,rows,caught,applicable:bad.length,verdict:!ids.length?'NOT SCORED':rows.some(r=>r.status==='CONTROL REJECTED')||caught!==bad.length?'SUITE HAS GAPS':'CONTROLS AND MUTATIONS PASS'};
 }
+function compareDeadlineFixtures(withDeadline){
+ const ids=checks.map(([id])=>id).filter(id=>id!=='deadline'||withDeadline===true);
+ const isolated={...sample,title:'Deadline only at 15:00'};
+ const masked={...sample,title:'Busy block starts at 15:00',busy:[...sample.busy,['15:00','15:30']]};
+ return [isolated,masked].map(scenario=>execute(scenario,ids));
+}
 function readReplay(text){
  if(typeof text!=='string'||text.length>MAX_BYTES)fail('Use a scenario JSON file no larger than 32 KiB.');
  const data=JSON.parse(text);
@@ -95,5 +101,5 @@ function readReplay(text){
  return execute(data.scenario,data.selectedChecks);
 }
 const exportReplay=result=>JSON.stringify({schemaVersion:version,scenario:result.scenario,selectedChecks:result.selectedChecks,observed:result},null,2);
-return {version,MAX_BYTES,checks,sample:()=>JSON.parse(JSON.stringify(sample)),execute,readReplay,exportReplay};
+return {version,MAX_BYTES,checks,sample:()=>JSON.parse(JSON.stringify(sample)),execute,compareDeadlineFixtures,readReplay,exportReplay};
 });

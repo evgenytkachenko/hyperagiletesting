@@ -38,3 +38,21 @@ test('export and import reproduce grades, never accepting a stored score',()=>{
  a.throws(()=>s.readReplay(' '.repeat(s.MAX_BYTES+1)),/32 KiB/);
  a.throws(()=>s.readReplay(JSON.stringify({...x,schemaVersion:'two'})),/not a supported/);
 });
+test('paired fixtures expose the deadline check hidden by an overlap',()=>{
+ const [clear,masked]=s.compareDeadlineFixtures(false);
+ a.deepEqual(clear.selectedChecks,masked.selectedChecks);
+ a.equal(clear.selectedChecks.includes('deadline'),false);
+ a.deepEqual(masked.scenario.busy,[...clear.scenario.busy,['15:00','15:30']]);
+ a.deepEqual(row(clear,'late').slot,row(masked,'late').slot);
+ a.equal(row(clear,'late').status,'ESCAPED');
+ a.deepEqual(row(masked,'late').checks.filter(x=>x.verdict==='FAIL').map(x=>x.id),['overlap']);
+ a.deepEqual([clear.caught,masked.caught],[5,6]);
+});
+test('paired fixture repair catches 15:01 without rejecting the 15:00 control',()=>{
+ for(const [i,result] of s.compareDeadlineFixtures(true).entries()){
+  a.deepEqual(row(result,'alternate').slot,{day:1,start:'14:15',end:'15:00'});
+  a.equal(row(result,'alternate').status,'CONTROL PASSED');
+  a.equal(row(result,'late').status,'CAUGHT');
+  a.deepEqual(row(result,'late').checks.filter(x=>x.verdict==='FAIL').map(x=>x.id),i===0?['deadline']:['deadline','overlap']);
+ }
+});
