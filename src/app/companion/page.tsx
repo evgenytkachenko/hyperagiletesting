@@ -92,6 +92,7 @@ export default function CompanionPage() {
         </ul>
         <div className="mt-7 flex flex-wrap gap-5">
           <a href="/book#inside-the-book" className={linkStyle}>See the book chapters</a>
+          <a href="/companion/break-green-build" className={linkStyle}>Play Break the Green Build</a>
           <a href="/companion/ci-evidence-gate" className={linkStyle}>Try the CI evidence gate</a>
           <a href="/companion/rehearsal" className={linkStyle}>Run a team release rehearsal</a>
           <a href="/companion/eval-slices" className={linkStyle}>See what 90% accuracy hides</a>

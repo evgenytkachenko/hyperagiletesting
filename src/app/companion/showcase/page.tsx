@@ -94,6 +94,7 @@ export default function ShowcasePage() {
         <div className="mt-3 flex flex-wrap gap-x-6">
           <a href="/companion-assets/checkout-v27-workshop.zip" className={link} download>Download workshop ZIP</a>
           <a href={source + "/workshops/checkout-v27"} className={link}>Workshop on GitHub</a>
+          <a href="/companion/break-green-build" className={link}>Play Break the Green Build</a>
           <a href="/companion/ci-evidence-gate" className={link}>Run a CI evidence gate</a>
           <a href="/companion/rehearsal" className={link}>Try the team release rehearsal</a>
           <a href="/companion/checkout" className={link}>Follow the full checkout release</a>

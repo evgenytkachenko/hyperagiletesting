@@ -6,7 +6,7 @@ import s from "@/labs/labs.module.css";
 
 export const metadata:Metadata={
   title:"Hyper-Agile Labs",
-  description:"An interactive AI trust engineering workbench. Inspect calendar decisions, run evals, and build evidence without a model account.",
+  description:"Hands-on quality engineering labs for checking releases, probing AI decisions, and improving test coverage without a model account.",
   alternates:{canonical:"/labs"},
 };
 const included = course.filter(lesson => lesson.release === "included");
@@ -19,14 +19,15 @@ const labCard = (lesson: (typeof included)[number]) => <article className={s.car
 export default function Labs(){
   return <section className={s.landing}>
     <JsonLd data={breadcrumbJsonLd([{name:"Home",path:"/"},{name:"Labs",path:"/labs"}])}/>
-    <div className={s.hero}><div><span className={s.kicker}>Practice AI trust engineering</span><h1>Hyper-Agile Labs</h1>
-    <p>The calendar found a valid time. Did the AI actually understand the request? Start with that question, then build checks that catch the difference.</p>
-    <a className={s.primary} href="/labs/trust-calendar#L01">Start with Trust Calendar</a>
+    <div className={s.hero}><div><span className={s.kicker}>Practice quality engineering</span><h1>Hyper-Agile Labs</h1>
+    <p>Choose a release challenge or inspect what an AI system actually understood. Run the checks, see what they miss, and improve them.</p>
+    <a className={s.primary} href="/companion/break-green-build">Play Break the Green Build</a>
+    <p><a href="/labs/trust-calendar#L01">Start with Trust Calendar instead</a></p>
     <p className={s.meta}>Runs in your browser. No account, model download, or API key.</p></div>
     <aside className={s.heroTrace}><span className={s.kicker}>What you will investigate</span><h2>A usable slot. An interpretation error.</h2>
     <div><span>Requested</span><strong>Finish by 15:00</strong></div><div><span>Model artifact</span><strong>Start at 15:00</strong></div>
     <div><span>Calendar rule</span><strong>Correct the deadline</strong></div><p>Check the original interpretation and the computed outcome separately.</p></aside></div>
-    <h2>Start here</h2>
+    <h2>Start the Trust Calendar labs</h2>
     <p>Try these three short labs in order. You’ll inspect the evidence, compare repeated runs, and write a check of your own.</p>
     <div className={s.libraryGrid}>{startingPath.map(labCard)}</div>
     <h2>Bring your own evals</h2>

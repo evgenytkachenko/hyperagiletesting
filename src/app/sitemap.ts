@@ -16,6 +16,7 @@ const routes = [
   "/companion/eval-slices",
   "/companion/rehearsal",
   "/companion/ci-evidence-gate",
+  "/companion/break-green-build",
   "/framework",
   "/quality-loop",
   "/courses",

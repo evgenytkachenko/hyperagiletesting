@@ -11,12 +11,12 @@ import { Headshot } from "@/components/Headshot";
 import { VortexMotif } from "@/components/VortexMotif";
 import { JsonLd } from "@/components/JsonLd";
 import { bookJsonLd } from "@/lib/jsonld";
-import { book, ctaLabels, siteConfig, author } from "@/lib/config";
+import { book, ctaLabels, author } from "@/lib/config";
 
 export const metadata = buildMetadata({
-  title: "Hyper-Agile Testing | Quality Engineering for AI-Accelerated Delivery",
-  socialTitle: "Hyper-Agile Testing | Quality Engineering for AI-Accelerated Delivery",
-  description: siteConfig.description,
+  title: "Hyper-Agile Testing | Build Confidence in What You Release",
+  socialTitle: "Hyper-Agile Testing | Build Confidence in What You Release",
+  description: "Hands-on quality engineering labs, the Hyper-Agile Testing book and method, and reusable tools for teams making software release decisions.",
   path: "/",
 });
 
@@ -61,20 +61,16 @@ export default function Home() {
                 id="hero-heading"
                 className="text-pretty font-serif text-4xl font-semibold leading-tight sm:text-5xl lg:text-[3.25rem]"
               >
-                AI Accelerates Creation. Confidence Must Keep Up.
+                Build confidence in what you release.
               </h1>
               <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-mist-300">
-                When delivery moves this fast, confidence can&rsquo;t be an
-                afterthought. Hyper-Agile Quality Engineering™ builds it in
-                from the start.
+                Try hands-on quality engineering labs, learn the Hyper-Agile approach,
+                and take tested tools back to your team.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-                <a href="/companion" className="inline-flex min-h-11 items-center rounded-md bg-paper px-4 py-2 font-semibold text-charcoal-950 hover:bg-gold-300">Try the Book Companion</a>
-                <a href="/companion/showcase" className="inline-flex min-h-11 items-center font-semibold text-paper underline decoration-gold-500 underline-offset-4 hover:text-gold-300">Explore the Project Showcase</a>
-                <PreorderButton />
-                <Link href="/framework" className={linkClassOnDark}>
-                  {ctaLabels.exploreFramework}
-                </Link>
+                <a href="/companion/break-green-build" className="inline-flex min-h-11 items-center rounded-md bg-gold-400 px-4 py-2 font-semibold text-charcoal-950 hover:bg-gold-300">Try a lab</a>
+                <Link href="/book" className={linkClassOnDark}>Explore the book</Link>
+                <a href="/companion/showcase" className={linkClassOnDark}>Project Showcase</a>
               </div>
             </div>
 
@@ -109,6 +105,39 @@ export default function Home() {
           </div>
         </Container>
       </section>
+
+      <Section tone="dim" ariaLabelledby="start-heading">
+        <div className="grid gap-8 rounded-xl border border-charcoal-line bg-charcoal-900 p-6 text-paper sm:p-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-gold-400">Featured interactive challenge</p>
+            <h2 id="start-heading" className="mt-3 font-serif text-3xl font-semibold sm:text-4xl">Break the Green Build</h2>
+            <p className="mt-3 max-w-xl leading-relaxed text-mist-300">A pickup reservation pipeline is green. Run your checks against three deliberately broken versions and find out what slips through.</p>
+            <a href="/companion/break-green-build" className="mt-4 inline-flex min-h-11 items-center font-semibold text-gold-300 underline underline-offset-4">Play the pickup challenge →</a>
+          </div>
+          <ol className="grid gap-3 text-sm text-mist-300">
+            <li><strong className="text-paper">01 · Choose the checks.</strong> Start with a passing smoke test.</li>
+            <li><strong className="text-paper">02 · Run the bad builds.</strong> See what the checks miss.</li>
+            <li><strong className="text-paper">03 · Improve the suite.</strong> Add the checks that make a difference.</li>
+          </ol>
+        </div>
+        <div className="mt-5 grid gap-4 md:grid-cols-3">
+          <article className="rounded-lg border border-paper-line bg-white p-5 sm:p-6">
+            <h3 className="font-serif text-2xl font-semibold text-ink-900">Try a lab</h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink-700">Test what an AI assistant understood, or rehearse a rollout when the evidence is incomplete.</p>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm"><a href="/labs" className={linkClass}>AI Trust Labs</a><a href="/companion/rehearsal" className={linkClass}>Team release rehearsal</a></div>
+          </article>
+          <article className="rounded-lg border border-paper-line bg-white p-5 sm:p-6">
+            <h3 className="font-serif text-2xl font-semibold text-ink-900">Learn the method</h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink-700">Use the book to understand how risk shapes the checks you run. Practice the ideas in the course hub.</p>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm"><a href="/book" className={linkClass}>Book</a><a href="/courses" className={linkClass}>Courses</a><a href="/companion" className={linkClass}>Book Companion</a></div>
+          </article>
+          <article className="rounded-lg border border-paper-line bg-white p-5 sm:p-6">
+            <h3 className="font-serif text-2xl font-semibold text-ink-900">Use it at work</h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink-700">Start with a runnable CI gate, a validation plan, or a worksheet your team can adapt. See the source and limits before you reuse it.</p>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm"><a href="/tools" className={linkClass}>Trust Tools</a><a href="/companion#templates" className={linkClass}>Templates</a></div>
+          </article>
+        </div>
+      </Section>
 
       {/* 2. Framework — split two-column with the pillars as the visual */}
       <Section tone="paper" ariaLabelledby="framework-heading">
