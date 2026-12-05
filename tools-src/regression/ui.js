@@ -81,6 +81,8 @@ function show(r,doFocus){
  $('reg-coverage').textContent=`${coverage.paired} of ${coverage.total} distinct cases contributed to the paired score. ${coverage.excluded} did not: they were missing, new, changed definition, or inconclusive.`;
  const warnings=$('reg-coverage-warnings');
  warnings.replaceChildren(...[
+  ...coverage.newFailures.map(id=>`New failing case: ${id}`),
+  ...coverage.newlyConclusiveFailures.map(id=>`Previously inconclusive, now failing: ${id}`),
   ...coverage.missingFailures.map(id=>`Baseline failure missing from candidate: ${id}`),
   ...coverage.persistentFailures.map(id=>`Still failing under the same criterion: ${id}`),
  ].map(text=>make('li',text)));

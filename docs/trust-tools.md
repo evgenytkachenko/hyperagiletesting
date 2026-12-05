@@ -61,3 +61,13 @@ node scripts/stage-trust-tools-offline.mjs /tmp/hyper-agile-trust-tools
 The destination must be new. Zip the folder or open its `index.html`. Keep the subfolders together so the tools and optional CI scripts open correctly. The preview pages exclude the site's existing Google Ads tag; hosting and page navigation still use the website when you work online. Review any exported case text before sharing.
 
 For browser verification, run `node tests/tools/portal-browser-check.mjs` against the local static preview with `playwright-core` and Chromium available. `TOOL_PLAYWRIGHT` may point to the installed Playwright module, `CHROMIUM_PATH` to a Chromium executable, and `TOOL_AXE` to an optional axe-core browser script. The browser checks exercise the four tools through the portal and assert no external HTTP requests. Automated checks are not a substitute for actual Safari, iOS, or assistive-technology testing.
+
+### Optional: require a clean candidate
+
+The differential `--gate` does not block every bad candidate result. It can pass with a new failure, a previously inconclusive case that now fails, or a known failure that stayed unchanged. Use `--require-clean-candidate` to block on any FAIL or INCONCLUSIVE result in the supplied candidate. Combine it with `--gate` to also block regressions and coverage gaps, including missing cases.
+
+```sh
+node scripts/compare-eval-runs.cjs --gate --require-clean-candidate baseline.json candidate.json > eval-comparison.md
+```
+
+Exit 0 means neither selected check blocked. A clean candidate alone cannot detect missing baseline cases. Neither check is release approval or a claim that the evals cover the product.

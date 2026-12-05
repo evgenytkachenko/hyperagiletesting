@@ -244,6 +244,8 @@ function comparisonCoverage(r){
   row.baseline.verdict==='INCONCLUSIVE'||row.candidate.verdict==='INCONCLUSIVE');
  return {
   total:r.rows.length,paired:r.matched.baseline.scored,excluded:excluded.length,
+  newFailures:r.rows.filter(row=>row.type==='new'&&row.candidate.verdict==='FAIL').map(row=>row.id),
+  newlyConclusiveFailures:r.rows.filter(row=>row.type==='gained'&&row.candidate.verdict==='FAIL').map(row=>row.id),
   missingFailures:r.rows.filter(row=>row.type==='missing'&&row.baseline.verdict==='FAIL').map(row=>row.id),
   persistentFailures:r.rows.filter(row=>row.type==='unchanged'&&row.candidate.verdict==='FAIL').map(row=>row.id),
  };
@@ -269,6 +271,8 @@ function asMarkdown(r){
   'Matching requires the same case ID, criterion, and expected outcome. Inconclusive cases are not counted as passes or failures. This report summarizes supplied grades; it does not independently validate them.','',
   '## Comparison coverage','',
   `- Matched and conclusive: ${covered.paired}/${covered.total} distinct case IDs. Excluded from paired score: ${covered.excluded}.`,
+  ...covered.newFailures.map(id=>`- New failing case: \`${id}\`.`),
+  ...covered.newlyConclusiveFailures.map(id=>`- Previously inconclusive, now failing: \`${id}\`.`),
   ...covered.missingFailures.map(id=>`- Baseline failure missing from candidate: \`${id}\`.`),
   ...covered.persistentFailures.map(id=>`- Still failing under the same criterion: \`${id}\`.`),'',
   '## Case changes','',...(changes.length?changes.map(row=>`- ${CATEGORIES[row.type]}: \`${row.id}\` (${row.baseline?.verdict??'absent'} → ${row.candidate?.verdict??'absent'})`):['No change in the supplied case verdicts.']),''].join('\n');
@@ -360,6 +364,8 @@ function show(r,doFocus){
  $('reg-coverage').textContent=`${coverage.paired} of ${coverage.total} distinct cases contributed to the paired score. ${coverage.excluded} did not: they were missing, new, changed definition, or inconclusive.`;
  const warnings=$('reg-coverage-warnings');
  warnings.replaceChildren(...[
+  ...coverage.newFailures.map(id=>`New failing case: ${id}`),
+  ...coverage.newlyConclusiveFailures.map(id=>`Previously inconclusive, now failing: ${id}`),
   ...coverage.missingFailures.map(id=>`Baseline failure missing from candidate: ${id}`),
   ...coverage.persistentFailures.map(id=>`Still failing under the same criterion: ${id}`),
  ].map(text=>make('li',text)));
