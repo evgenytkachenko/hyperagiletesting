@@ -21,10 +21,14 @@ export default function Handoff() {
   const [id,setId]=useState('by-45');
   const [policy,setPolicy]=useState('endToEnd');
   const [blocked,setBlocked]=useState('none');
-  const [owner,setOwner]=useState('');
-  const [note,setNote]=useState('');
+  const [drafts,setDrafts]=useState({});
   const [notice,setNotice]=useState('');
+  const {owner='',note=''}=drafts[id]??{};
   const report = buildHandoff(id,{policy,blocked,owner,note});
+
+  function updateDraft(patch) {
+    setDrafts(previous=>({...previous,[id]:{...previous[id],...patch}}));
+  }
 
   async function importReplay(event) {
     const input=event.currentTarget;
@@ -81,10 +85,10 @@ export default function Handoff() {
     <section className={styles.panel}>
       <h2>3. Hand off the decision</h2>
       <div className={styles.form}>
-        <label>Proposed owner (optional)<input type="text" value={owner} maxLength={100} onChange={e=>setOwner(e.target.value)} placeholder="e.g. Scheduling team"/></label>
-        <label>Reviewer note (optional)<textarea value={note} maxLength={1200} rows={2} onChange={e=>setNote(e.target.value)} placeholder="What context should the next reviewer know?"/></label>
+        <label>Proposed owner (optional)<input type="text" value={owner} maxLength={100} onChange={e=>updateDraft({owner:e.target.value})} placeholder="e.g. Scheduling team"/></label>
+        <label>Reviewer note (optional)<textarea value={note} maxLength={1200} rows={2} onChange={e=>updateDraft({note:e.target.value})} placeholder="What context should the next reviewer know?"/></label>
       </div>
-      <p className={styles.secondary}>Only use fictional or sanitized notes. Downloads stay on this device; this page does not submit a release decision.</p>
+      <p className={styles.secondary}>Each request keeps its own draft while this page is open. Only use fictional or sanitized notes. Downloads stay on this device.</p>
       <div className={styles.buttons}>
         <button type="button" onClick={()=>save('practice-release-handoff.md',handoffBrief(report),'text/markdown')}>Download decision brief</button>
         <button type="button" onClick={()=>save('practice-release-handoff.json',JSON.stringify(report,null,2),'application/json')}>Download evidence JSON</button>
