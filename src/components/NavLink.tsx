@@ -35,6 +35,7 @@ export function NavLink({
   return (
     <Link
       href={href}
+      prefetch={false}
       onClick={onClick}
       aria-current={active ? "page" : undefined}
       className={`${className} ${active ? activeClassName : ""}`}

@@ -27,7 +27,7 @@ try{
     const labsResponse=await page.goto(base+'/labs'+suffix);
     assert.equal(labsResponse.status(),200);
     await heading('Hyper-Agile Labs').waitFor();
-    await heading('Start here').waitFor();
+    await heading('Start the Trust Calendar labs').waitFor();
     assert.equal(await page.getByRole('link',{name:/^Open L(?:0[1-9]|1[0-4])$/}).count(),14);
     const courseResponse=await coursePage.goto(base+'/courses'+suffix);
     assert.equal(courseResponse.status(),200);
@@ -42,7 +42,7 @@ try{
   await coursePage.close();
   await page.goto(base+'/labs');
   await heading('Hyper-Agile Labs').waitFor();
-  await page.getByRole('link',{name:'Start with Trust Calendar'}).click();
+  await page.getByRole('link',{name:'Start with Trust Calendar instead'}).click();
   await heading('Trust Calendar').waitFor();
   // A nondefault hash can only select its lesson once the UI hydrates.
   await visit('L11','Run a paired model comparison');

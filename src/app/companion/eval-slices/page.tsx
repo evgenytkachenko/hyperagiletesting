@@ -6,6 +6,7 @@ import { buildMetadata } from "@/lib/metadata";
 import cases from "../../../../workshops/eval-slices/cases.json";
 import { score } from "../../../../workshops/eval-slices/score.mjs";
 import { SliceDemo } from "./slice-demo";
+import { CourseSlices } from "./course-slices";
 
 const path = "/companion/eval-slices";
 export const metadata = buildMetadata({
@@ -23,9 +24,14 @@ export default function EvalSlicesPage() {
         <p className="text-xs font-bold uppercase tracking-widest text-gold-400">AI Trust Engineering · Evaluation Lab</p>
         <h1 id="eval-title" className="mt-4 text-pretty font-serif text-4xl font-semibold sm:text-5xl">Same accuracy. Different failures.</h1>
         <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-mist-300">Two versions of a calendar assistant score 90%. One goes ahead and proposes a time every time the zone is ambiguous. Look at where they fail before you decide what to do.</p>
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-mist-300">Four-minute exercise. The requests and predictions are authored examples, not real model runs. The assistant never schedules anything.</p>
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-mist-300">Two short exercises with authored examples, not real model runs. The calendar workshop never schedules anything.</p>
       </Container>
     </section>
+    <Section tone="paper" ariaLabelledby="course-slices">
+      <h2 id="course-slices" className="font-serif text-3xl font-semibold">Find the failures an average hides</h2>
+      <p className="mt-3 max-w-2xl leading-relaxed text-ink-700">Course Lesson 6. An assistant routes 100 example emails. A decision passes when it matches the reference. See what happens to the overall rate if the inbox changes, even when the assistant doesn’t.</p>
+      <CourseSlices />
+    </Section>
     <Section tone="paper" ariaLabelledby="compare-variants">
       <h2 id="compare-variants" className="font-serif text-3xl font-semibold">Compare the two versions</h2>
       <p className="mt-3 max-w-2xl leading-relaxed text-ink-700">The assistant can propose a time when the zone is explicit. If multiple time zones could fit, it must ask which one the user means. There’s no default zone. The eval grades that decision, not whether the proposed slot is free.</p>

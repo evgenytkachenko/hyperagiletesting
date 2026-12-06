@@ -6,6 +6,7 @@ import {CLOCK,DATE,EDITION,VERSION,ZONE,OPERATORS,PRESET,execute,evaluate,verdic
 import {L01,SCHEMA_CASES,MUTATION_CASE,replay,TRACES,RUBRIC,statisticsData} from './content.mjs';
 import {TraceLab, DatasetLab, RubricLab, MutationLab, SliceLab, IntervalLab, CheckBuilder} from './Activities.jsx';
 import styles from './labs.module.css';
+import { CALENDAR_PACKET, parseCalendarPacket, replayCalendar } from './calendar-replay.mjs';
 import {L01_GUESSES,actualL01Guess,l01ResultExplanation,validL01Guess} from './prediction.mjs';
 
 import AdvancedActivities from './AdvancedActivities.jsx';
@@ -92,6 +93,7 @@ function demoStep(d){
 function FirstLesson({d,set,presentation,practice}) {
   const s=L01.find(x=>x.id===d.caseId)??L01[0], o=execute(s);
   const checks=d.run&&d.busySet&&(d.step===3||practice)?evaluate(s,o):null;
+  const packet=checks?replayCalendar(s.id):null;
   const actual=checks?actualL01Guess(checks[1].verdict,verdict(checks.slice(2))):null;
   const showSlots=d.busySet&&(d.step>=1||practice), showTrace=d.busySet&&(d.step>=2||practice);
   return <>
@@ -123,6 +125,7 @@ function FirstLesson({d,set,presentation,practice}) {
       </div>
       <div className={styles.metrics}><div>Format <Badge value={checks[0].verdict}/></div><div>Interpretation <Badge value={checks[1].verdict}/></div>
       <div>Final slots <Badge value={verdict(checks.slice(2))}/></div></div><ResultRows rows={checks}/>
+      <p><strong>What the evidence supports:</strong> {packet.policy.reason}</p>
     </section>}
   </>;
 }
@@ -233,7 +236,15 @@ export default function Workspace(){
     if(!file)return;
     try {
       if(file.size>1024*1024) throw Error('Choose a Labs bundle under 1 MB.');
-      const bundle=JSON.parse(await file.text());
+      const text=await file.text();
+      const bundle=JSON.parse(text);
+      if(bundle?.schema===CALENDAR_PACKET){
+        const packet=parseCalendarPacket(text);
+        setSessions(old=>({...old,L01:{...BASE(),caseId:packet.scenario.id,busySet:true,step:3,run:true,...packet.learner}}));
+        window.location.hash=href('L01','Guided');
+        setMessage('Replayed Lesson 1 from local inputs. Checks were recomputed; no saved verdict was accepted.');
+        return;
+      }
       if(bundle.edition!==EDITION||bundle.version!==VERSION)throw Error('This bundle needs a different course edition or engine version. Your existing work was not changed.');
       if(!included.some(x=>x.id===bundle.lesson)||!validateData(bundle.data))throw Error('The file contains unsupported lesson inputs.');
       setSessions(old=>({...old,[bundle.lesson]:bundle.data}));window.location.hash=href(bundle.lesson);
@@ -251,6 +262,11 @@ export default function Workspace(){
       '','## Inspectable evidence','', '    '+JSON.stringify(evidence,null,2).replaceAll('\n','\n    ')].join('\n'),'text/markdown');
     else download('trust-calendar-'+id+'.json',JSON.stringify(metadata,null,2),'application/json');
     setMessage('Downloaded the '+id+' report.');
+  }
+  function exportCalendarReplay(){
+    const packet=replayCalendar(d.caseId,{finding:d.finding,decision:d.decision});
+    download('trust-calendar-'+d.caseId+'-replay.json',JSON.stringify(packet,null,2),'application/json');
+    setMessage('Downloaded a replay for the local reference runner.');
   }
   return <div className={styles.shell} data-mode={mode.toLowerCase()}>
     <header className={styles.workHeader}><div><a className={styles.kicker} href="/labs">Hyper-Agile Labs</a><h1>Trust Calendar</h1>
@@ -276,6 +292,7 @@ export default function Workspace(){
       <div className={styles.buttons}><button onClick={save}>Save progress</button><button onClick={restore}>Restore saved progress</button>
       <button onClick={()=>{setSessions(prev=>({...prev,[id]:BASE()}));setMessage('Reset current exercise. Saved progress remains until you overwrite or clear it.');}}>Reset exercise</button>
       <button className={styles.primary} onClick={()=>exportBundle()}>Download JSON evidence</button><button onClick={()=>exportBundle(true)}>Download Markdown report</button></div>
+      {id==='L01'&&d.run&&d.busySet&&<p><button onClick={exportCalendarReplay}>Download reproducible replay</button> <small>Reopen it here or run it with the local reference CLI.</small></p>}
       <label>Import evidence JSON <input type="file" accept=".json,application/json" onChange={e=>{void importFile(e.target.files?.[0]);e.target.value='';}}/></label>
       <details><summary>Clear all locally saved progress</summary><button onClick={clear}>Confirm clear all</button></details>
     </details>}

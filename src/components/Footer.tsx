@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { footerGroups, carunel, book, author, legal, ctaLabels } from "@/lib/config";
 import { Wordmark } from "./Wordmark";
 
@@ -23,9 +22,8 @@ export function Footer() {
                 <ul className="space-y-2">
                   {group.items.map((item) => (
                     <li key={item.href} className={item.subordinate ? "pl-3" : undefined}>
-                      {item.href === "/companion" ? (
-                        <a href={item.href} className="hover:text-paper">{item.label}</a>
-                      ) : <Link
+                      {/* Static footer links should not start requests while a learner scrolls. */}
+                      <a
                         href={item.href}
                         className={
                           item.subordinate
@@ -34,7 +32,7 @@ export function Footer() {
                         }
                       >
                         {item.label}
-                      </Link>}
+                      </a>
                     </li>
                   ))}
                 </ul>

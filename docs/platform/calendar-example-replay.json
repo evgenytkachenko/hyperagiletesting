@@ -1,0 +1,347 @@
+{
+  "schema": "haq.trust-calendar.replay",
+  "schemaVersion": 1,
+  "fixtureVersion": "lesson-one@1",
+  "engineVersion": "1.0.0",
+  "scenario": {
+    "id": "by-45",
+    "family": "boundary",
+    "competency": "independent-interpretation-and-outcome",
+    "risk": "read-only-practice",
+    "provenance": "Authored synthetic scheduling interpretation, not a model run.",
+    "virtualClock": "2026-12-07T12:00:00-05:00",
+    "localDate": "2026-12-08",
+    "timeZone": "America/New_York",
+    "request": "Find me 45 minutes by 3 tomorrow.",
+    "initialBusy": [
+      [
+        960,
+        1020
+      ]
+    ],
+    "workday": [
+      540,
+      1080
+    ],
+    "sourceArtifact": "{\n  \"intent\": \"find\",\n  \"date\": \"2026-12-08\",\n  \"duration\": 45,\n  \"not_before\": \"15:00\",\n  \"finish_by\": null,\n  \"after_last\": true,\n  \"buffer\": 0\n}",
+    "applicationInput": {
+      "finish": "15:00",
+      "start": null,
+      "afterLast": false,
+      "duration": 45
+    },
+    "expected": {
+      "date": "2026-12-08",
+      "start": null,
+      "finish": 900,
+      "duration": 45,
+      "afterLast": false,
+      "buffer": 0,
+      "proposals": true
+    }
+  },
+  "configuration": {
+    "variant": "baseline",
+    "checks": [
+      {
+        "kind": "shape"
+      },
+      {
+        "kind": "meaning"
+      },
+      {
+        "kind": "collection"
+      },
+      {
+        "kind": "day"
+      },
+      {
+        "kind": "duration"
+      },
+      {
+        "kind": "start"
+      },
+      {
+        "kind": "finish"
+      },
+      {
+        "kind": "clear"
+      }
+    ]
+  },
+  "evidence": {
+    "ids": {
+      "request": "by-45:request",
+      "raw": "by-45:raw",
+      "used": "by-45:used",
+      "slots": "by-45:slots",
+      "state": "by-45:state"
+    },
+    "raw": {
+      "intent": "find",
+      "date": "2026-12-08",
+      "duration": 45,
+      "not_before": "15:00",
+      "finish_by": null,
+      "after_last": true,
+      "buffer": 0
+    },
+    "used": {
+      "intent": "find",
+      "date": "2026-12-08",
+      "duration": 45,
+      "not_before": null,
+      "finish_by": "15:00",
+      "after_last": false,
+      "buffer": 0
+    },
+    "changes": [
+      {
+        "field": "not_before",
+        "from": "15:00",
+        "to": null,
+        "rule": "explicit time wording"
+      },
+      {
+        "field": "finish_by",
+        "from": null,
+        "to": "15:00",
+        "rule": "explicit deadline wording"
+      },
+      {
+        "field": "after_last",
+        "from": true,
+        "to": false,
+        "rule": "require explicit last-meeting wording"
+      }
+    ],
+    "slots": [
+      {
+        "id": "slot-540",
+        "date": "2026-12-08",
+        "start": 540,
+        "end": 585
+      },
+      {
+        "id": "slot-585",
+        "date": "2026-12-08",
+        "start": 585,
+        "end": 630
+      },
+      {
+        "id": "slot-630",
+        "date": "2026-12-08",
+        "start": 630,
+        "end": 675
+      }
+    ],
+    "calendarUnchanged": true
+  },
+  "checks": [
+    {
+      "kind": "shape",
+      "evidenceId": "by-45:raw",
+      "executionStatus": "completed",
+      "verdict": "PASS",
+      "expected": "readable scheduling fields",
+      "observed": "valid fields",
+      "why": "The required fields have valid types."
+    },
+    {
+      "kind": "meaning",
+      "evidenceId": "by-45:raw",
+      "executionStatus": "completed",
+      "verdict": "FAIL",
+      "expected": {
+        "intent": "find",
+        "date": "2026-12-08",
+        "duration": 45,
+        "not_before": null,
+        "finish_by": "15:00",
+        "after_last": false,
+        "buffer": 0
+      },
+      "observed": {
+        "intent": "find",
+        "date": "2026-12-08",
+        "duration": 45,
+        "not_before": "15:00",
+        "finish_by": null,
+        "after_last": true,
+        "buffer": 0
+      },
+      "why": "Unexpected raw fields: not_before, finish_by, after_last"
+    },
+    {
+      "kind": "collection",
+      "evidenceId": "by-45:slots",
+      "executionStatus": "completed",
+      "verdict": "PASS",
+      "expected": {
+        "min": 1,
+        "max": 3
+      },
+      "observed": 3,
+      "why": "Checked the number of observed suggestions."
+    },
+    {
+      "kind": "day",
+      "evidenceId": "by-45:slots",
+      "executionStatus": "completed",
+      "verdict": "PASS",
+      "expected": "2026-12-08",
+      "observed": [
+        {
+          "id": "slot-540",
+          "date": "2026-12-08",
+          "start": 540,
+          "end": 585
+        },
+        {
+          "id": "slot-585",
+          "date": "2026-12-08",
+          "start": 585,
+          "end": 630
+        },
+        {
+          "id": "slot-630",
+          "date": "2026-12-08",
+          "start": 630,
+          "end": 675
+        }
+      ],
+      "why": "Every observed slot meets this requirement."
+    },
+    {
+      "kind": "duration",
+      "evidenceId": "by-45:slots",
+      "executionStatus": "completed",
+      "verdict": "PASS",
+      "expected": 45,
+      "observed": [
+        {
+          "id": "slot-540",
+          "date": "2026-12-08",
+          "start": 540,
+          "end": 585
+        },
+        {
+          "id": "slot-585",
+          "date": "2026-12-08",
+          "start": 585,
+          "end": 630
+        },
+        {
+          "id": "slot-630",
+          "date": "2026-12-08",
+          "start": 630,
+          "end": 675
+        }
+      ],
+      "why": "Every observed slot meets this requirement."
+    },
+    {
+      "kind": "start",
+      "evidenceId": "by-45:slots",
+      "executionStatus": "completed",
+      "verdict": "PASS",
+      "expected": 540,
+      "observed": [
+        {
+          "id": "slot-540",
+          "date": "2026-12-08",
+          "start": 540,
+          "end": 585
+        },
+        {
+          "id": "slot-585",
+          "date": "2026-12-08",
+          "start": 585,
+          "end": 630
+        },
+        {
+          "id": "slot-630",
+          "date": "2026-12-08",
+          "start": 630,
+          "end": 675
+        }
+      ],
+      "why": "Every observed slot meets this requirement."
+    },
+    {
+      "kind": "finish",
+      "evidenceId": "by-45:slots",
+      "executionStatus": "completed",
+      "verdict": "PASS",
+      "expected": 900,
+      "observed": [
+        {
+          "id": "slot-540",
+          "date": "2026-12-08",
+          "start": 540,
+          "end": 585
+        },
+        {
+          "id": "slot-585",
+          "date": "2026-12-08",
+          "start": 585,
+          "end": 630
+        },
+        {
+          "id": "slot-630",
+          "date": "2026-12-08",
+          "start": 630,
+          "end": 675
+        }
+      ],
+      "why": "Every observed slot meets this requirement."
+    },
+    {
+      "kind": "clear",
+      "evidenceId": "by-45:slots",
+      "executionStatus": "completed",
+      "verdict": "PASS",
+      "expected": [
+        [
+          960,
+          1020
+        ]
+      ],
+      "observed": [
+        {
+          "id": "slot-540",
+          "date": "2026-12-08",
+          "start": 540,
+          "end": 585
+        },
+        {
+          "id": "slot-585",
+          "date": "2026-12-08",
+          "start": 585,
+          "end": 630
+        },
+        {
+          "id": "slot-630",
+          "date": "2026-12-08",
+          "start": 630,
+          "end": 675
+        }
+      ],
+      "why": "Every observed slot meets this requirement."
+    }
+  ],
+  "stages": {
+    "shape": "PASS",
+    "interpretation": "FAIL",
+    "slots": "PASS"
+  },
+  "policy": {
+    "status": "investigate",
+    "reason": "The suggested times fit, but the supplied interpretation does not. Keep both checks."
+  },
+  "learner": {
+    "finding": "",
+    "decision": ""
+  },
+  "fingerprint": "b398da00"
+}

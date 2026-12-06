@@ -9,6 +9,7 @@
     "lint": "eslint",
     "check:seo": "node scripts/check-seo.mjs",
     "test:companion": "node --test tests/companion/*.test.mjs workshops/checkout-v27/case.test.mjs workshops/eval-slices/score.test.mjs",
+    "replay:calendar": "node scripts/replay-trust-calendar.mjs",
     "test:labs": "node --test tests/labs/*.test.mjs",
     "preview:static": "node scripts/preview-static.mjs",
     "validate:scenario": "node scripts/validate-lab-scenario.mjs",

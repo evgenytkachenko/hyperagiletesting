@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "note": "Match recording lessons by competency. Public Labs keep their own exercise IDs. This manifest excludes private scripts and recorded assets.",
+  "competencies": [
+    {"id":"independent-interpretation-and-outcome","video":{"module":1,"lesson":1},"practice":"/labs/trust-calendar#L01","checkpoint":"Compare supplied interpretation, applied constraints, and final slots before revealing both check verdicts."},
+    {"id":"same-task-repeated-trials","video":{"module":1,"lesson":2,"title":"Same request, different results"},"practice":"/labs/trust-calendar#L02","checkpoint":"Compare five stored trials per setting; distinguish slot validity from an invented buffer."},
+    {"id":"uncertainty-and-sample-size","video":{"module":1,"lesson":3,"title":"Same score, different evidence"},"practice":"/labs/trust-calendar#L10","checkpoint":"Show the denominator and interval; the browser lab is related practice, not a copy of the recording."},
+    {"id":"confusion-matrix","video":{"module":2,"lesson":4,"title":"Read a confusion matrix"},"practice":"/tools/judge-calibration","checkpoint":"Identify the positive class; separate missed cases from unnecessary flags."},
+    {"id":"threshold-and-review-capacity","video":{"module":2,"lesson":5,"title":"Choose a threshold"},"practice":"/tools/threshold-lab","checkpoint":"Fixed email scores; compare review workload to the three-item capacity."},
+    {"id":"slice-performance-and-traffic-mix","video":{"module":2,"lesson":6,"title":"Find the failures an average hides"},"practice":"/companion/eval-slices#course-slices","checkpoint":"Predict after 90/10; reveal a 72.2% projection at 50/50. The original 85/90 and 5/10 do not change."},
+    {"id":"paired-version-comparison","video":{"module":2,"lesson":7,"title":"Compare versions on the same cases"},"practice":"/companion/eval-slices","checkpoint":"Inspect what improved and what regressed on paired cases."},
+    {"id":"retry-success-and-reliability","video":{"module":2,"lesson":8,"title":"When do retries count as success?"},"practice":"/tools/toolkit","checkpoint":"Distinguish any-pass and all-pass using a declared denominator."}
+  ]
+}
