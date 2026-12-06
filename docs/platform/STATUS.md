@@ -36,3 +36,9 @@ First increment deployed from `d661729` through the existing [GitHub Pages run](
 - Next deeper increment: versioned fixture authoring and safe import, a reusable check library and dataset-review flow, and parity evidence across the browser and local runner. The original private recordings are outside this repository.
 
 Staged for the next portal release: evidence-handoff drafts are scoped to the selected case. A different request starts with its own blank or existing draft. Reopening the same fixture preserves its draft, without copying replay notes or changing the practice policy. The mobile Chromium regression reproduces the carryover on a3f62b2 and passes on the fix, including offline exports and valid replays. The integrated course-to-calendar-to-handoff smoke, Labs tests, static build and metadata checks also passed.
+
+## Dataset Studio increment
+
+The calendar dataset studio supports authoring bounded cases, explicit reference review, Development/Assessment isolation, layered checks, and deterministic JSON import/export. See [Dataset Studio](dataset-studio.md). The CLI and browser share the same engine. The starter is synthetic and includes an interpretation error that passes outcome checks only. This increment also includes 3448a10, which isolates handoff drafts.
+
+Verification: 62 Tools, 67 Labs, and 27 Companion checks passed. Static build, scoped ESLint and SEO (34 indexed pages plus 404) passed. Chromium covered mobile keyboard, offline edit/review, split blockage, JSON round-trip, independent notes and exact browser/CLI report parity without post-load or external requests. Future work: additional fixture families, a reusable rule library, and field guide examples grounded in the real tools.

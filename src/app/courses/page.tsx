@@ -102,6 +102,7 @@ export default function Courses() {
       </div>
       <div className="mt-4 flex flex-wrap gap-x-6">
         <a className={link} href="/labs">Explore all Labs</a>
+        <a className={link} href="/tools/calendar-datasets">Build and review a calendar eval dataset</a>
         <a className={link} href="/companion/field-guide">Look up a term in the Field Guide</a>
       </div>
     </Section>

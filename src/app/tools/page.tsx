@@ -48,6 +48,7 @@ const paths = [
   detail: "Compare what the model understood with what the product did. Use both to explain what the evidence supports.",
   links: [
    ["Explore the AI Trust Engineering course","/courses"],
+   ["Build and review an eval dataset","/tools/calendar-datasets"],
    ["Turn an eval into a decision brief","/tools/eval-evidence-handoff"],
   ],
  },
