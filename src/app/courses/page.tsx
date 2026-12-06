@@ -1,32 +1,109 @@
-import {JsonLd} from "@/components/JsonLd";
-import {breadcrumbJsonLd} from "@/lib/jsonld";
-import type {Metadata} from "next";
+import { Container } from "@/components/Container";
+import { JsonLd } from "@/components/JsonLd";
+import { Section } from "@/components/Section";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
+import { buildMetadata } from "@/lib/metadata";
 import course from "@/labs/course.json";
-import s from "@/labs/labs.module.css";
 
-export const metadata:Metadata={
-  title:"AI Trust Engineering Course",
-  description:"Start with three short interactive AI eval exercises, then practice statistics and reliability in fourteen free Trust Calendar browser labs.",
-  alternates:{canonical:"/courses"},
-};
+export const metadata = buildMetadata({
+  title: "AI Trust Engineering Course",
+  description: "Learn how to evaluate AI behavior and decide what the results support. See the course outline and try the hands-on browser exercises.",
+  path: "/courses",
+});
+
 const released = course.filter(lesson => lesson.release === "included");
-const sections = [
+const labGroups = [
   ["Start here", released.slice(0, 3)],
   ["Error analysis and eval design", released.slice(3, 8)],
   ["Statistics and reliability", released.slice(8)],
 ] as const;
 
-export default function Courses(){return <section className={s.landing}>
-  <JsonLd data={breadcrumbJsonLd([{name:"Home",path:"/"},{name:"Courses",path:"/courses"}])}/>
-  <span className={s.kicker}>Free browser labs · {released.length} available</span>
-  <h1 className="mb-4 text-4xl font-semibold sm:text-6xl">Become an AI Trust Engineer</h1>
-  <p>Learn to check what an AI understood, what the app actually did, and what the evidence supports. Start with three short exercises and keep going at your own pace. No account or model download required for the browser labs.</p>
-  <a className={s.primary} href="/labs/trust-calendar#L01">Start the first lab</a>
-  <p><a href="/companion/field-guide">Look up eval and reliability terms in the Field Guide →</a></p>
-  <div className={s.libraryGrid}>{sections.map(([label,lessons])=><section key={label} className={s.card}><h2>{label}</h2><ol>
-    {lessons.map(lesson=><li key={lesson.id}><a href={"/labs/trust-calendar#"+lesson.id}>{lesson.title}</a></li>)}
-  </ol></section>)}</div>
-  <h2>What’s next</h2>
-  <p>Future material will cover AI judges, agent workflows, guardrails, and monitoring. The browser labs above are ready to use now.</p>
-  <p><a href="/labs">Explore the Labs</a></p>
-</section>;}
+const modules = [
+  {
+    id: "01", title: "Foundations of AI evals",
+    description: "Use a practice calendar to separate model interpretation from the result a user actually sees. Then measure variation and learn how much weight to put on an eval score.",
+    lessons: [
+      { number: 1, title: "Run your first AI eval" },
+      { number: 2, title: "Same request, different results" },
+      { number: 3, title: "Same score, different evidence" },
+    ],
+  },
+  {
+    id: "02", title: "Make sense of eval results",
+    description: "Work through decisions that a single score can hide: a review queue the team can’t clear, a group of cases the model struggles with, and an improvement that trades one kind of mistake for another.",
+    lessons: [
+      { number: 4, title: "Read a confusion matrix" },
+      { number: 5, title: "Choose a threshold", href: "/tools/threshold-lab", exercise: "Try the review-queue exercise" },
+      { number: 6, title: "Find the failures an average hides", href: "/companion/eval-slices#course-slices", exercise: "Try the inbox-mix exercise" },
+      { number: 7, title: "Compare versions on the same cases" },
+      { number: 8, title: "When do retries count as success?" },
+    ],
+  },
+] as const;
+
+const link = "inline-flex min-h-11 items-center font-semibold underline decoration-gold-600 decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4";
+const panel = "min-w-0 rounded-lg border border-paper-line bg-white p-5 sm:p-6";
+
+export default function Courses() {
+  return <>
+    <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Courses", path: "/courses" }])} />
+    <section className="border-b border-charcoal-line bg-charcoal-950 text-paper" aria-labelledby="course-title">
+      <Container className="grid gap-8 py-12 sm:py-16 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-center">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-widest text-gold-400">Course and practice labs</p>
+          <h1 id="course-title" className="mt-4 text-pretty font-serif text-4xl font-semibold sm:text-6xl">Become an AI Trust Engineer</h1>
+          <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-mist-300">Learn to see what an AI system understood, what it did, and whether those results are good enough for the job.</p>
+          <p className="mt-3 max-w-2xl leading-relaxed text-mist-300">For quality engineers, developers, and leads who need to evaluate AI features and agent workflows.</p>
+        </div>
+        <div className="rounded-lg border border-charcoal-line bg-charcoal-900 p-5 sm:p-7">
+          <p className="text-xs font-bold uppercase tracking-widest text-gold-400">Try it now · Trust Calendar</p>
+          <h2 className="mt-3 text-pretty font-serif text-2xl font-semibold sm:text-3xl">The calendar found a valid time. Did the model understand the request?</h2>
+          <p className="mt-3 leading-relaxed text-mist-300">Compare what the model returned with what the app used. Then run separate checks on the interpretation and the suggested times.</p>
+          <a className="mt-5 inline-flex min-h-11 items-center rounded-md bg-gold-400 px-4 py-2 font-semibold text-charcoal-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400" href="/labs/trust-calendar#L01">Start the first lab</a>
+        </div>
+      </Container>
+    </section>
+
+    <Section tone="paper" size="compact" ariaLabelledby="course-format">
+      <h2 id="course-format" className="font-serif text-3xl font-semibold">How the course works</h2>
+      <p className="mt-3 max-w-3xl leading-relaxed text-ink-700">Short video lessons explain one idea at a time. The companion exercises let you make a prediction, inspect the evidence, and see whether you’d change your decision. You can use the labs on their own today. They don’t require an account, a model download, or an API key.</p>
+    </Section>
+
+    <Section tone="dim" size="compact" ariaLabelledby="course-outline">
+      <h2 id="course-outline" className="font-serif text-3xl font-semibold">Course outline</h2>
+      <p className="mt-3 max-w-3xl leading-relaxed text-ink-700">The first two modules are outlined below. Links open the browser exercises, not videos. The larger lab library follows its own sequence.</p>
+      <div className="mt-6 grid gap-4 md:grid-cols-2">
+        {modules.map(module => <article key={module.id} className={panel} aria-labelledby={`module-${module.id}`}>
+          <p className="text-xs font-bold uppercase tracking-widest text-ink-700">Module {Number(module.id)}</p>
+          <h3 id={`module-${module.id}`} className="mt-2 font-serif text-2xl font-semibold">{module.title}</h3>
+          <p className="mt-3 leading-relaxed text-ink-700">{module.description}</p>
+          <ol start={module.lessons[0].number} className="mt-4 list-decimal space-y-2 pl-6 marker:text-ink-700">
+            {module.lessons.map(lesson => <li key={lesson.number} className="pl-1">
+              <span className="font-semibold">{lesson.title}</span>
+              {"href" in lesson && <div><a className={link + " text-sm"} href={lesson.href}>{lesson.exercise}</a></div>}
+            </li>)}
+          </ol>
+        </article>)}
+      </div>
+    </Section>
+
+    <Section tone="paper" size="compact" ariaLabelledby="browser-labs">
+      <h2 id="browser-labs" className="font-serif text-3xl font-semibold">Keep practicing: {released.length} Trust Calendar labs</h2>
+      <p className="mt-3 max-w-3xl leading-relaxed text-ink-700">Use the standalone browser labs to build checks, see which defects they miss, and make sense of small or uneven batches of results. These aren’t additional video lessons.</p>
+      <div className="mt-6 grid gap-4 md:grid-cols-3">
+        {labGroups.map(([label, lessons]) => <section key={label} className={panel}>
+          <h3 className="font-serif text-xl font-semibold">{label}</h3>
+          <ol className="mt-3 divide-y divide-paper-line">
+            {lessons.map(lesson => <li key={lesson.id}>
+              <a className={link} href={`/labs/trust-calendar#${lesson.id}`}>{lesson.title}</a>
+            </li>)}
+          </ol>
+        </section>)}
+      </div>
+      <div className="mt-4 flex flex-wrap gap-x-6">
+        <a className={link} href="/labs">Explore all Labs</a>
+        <a className={link} href="/companion/field-guide">Look up a term in the Field Guide</a>
+      </div>
+    </Section>
+  </>;
+}

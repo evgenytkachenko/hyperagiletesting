@@ -5,7 +5,7 @@ import { tools, type ToolId } from "./preview";
 import s from "./preview.module.css";
 export const metadata=buildMetadata({
  title:"Trust Engineering Tools",
- description:"Build AI eval packs, calibrate judges, compare regressions, and review Playwright and k6 release evidence in your browser.",
+ description:"Design tests, plan automation, build AI evals, and make release decisions with working browser tools from Hyper-Agile Testing.",
  path:"/tools",
 });
 const platform = [
@@ -34,6 +34,32 @@ const platform = [
   "Check where you have evidence today and build a 30/60/90-day improvement plan."
  ]
 ] as const;
+const paths = [
+ {
+  heading: "Design tests and automation",
+  detail: "Turn a requirement into a small suite that catches real failures. Then decide which checks belong in each stage of CI.",
+  links: [
+   ["Try the Test Design Lab","/tools/test-design-lab"],
+   ["Plan a test automation strategy","/tools/automation-strategy"],
+  ],
+ },
+ {
+  heading: "Evaluate an AI system",
+  detail: "Compare what the model understood with what the product did. Use both to explain what the evidence supports.",
+  links: [
+   ["Explore the AI Trust Engineering course","/courses"],
+   ["Turn an eval into a decision brief","/tools/eval-evidence-handoff"],
+  ],
+ },
+ {
+  heading: "Lead a quality program",
+  detail: "Make an explicit release decision, then decide where your team should invest next.",
+  links: [
+   ["Review a sample release","/tools/release-workspace"],
+   ["Try the framework self-assessment","/tools/maturity-assessment"],
+  ],
+ },
+] as const;
 const workflow:ToolId[]=["pack","judge","regression","brief"];
 const reference:ToolId[]=["rollout","scenario","workbench","toolkit"];
 export default function ToolsPage(){
@@ -42,11 +68,18 @@ export default function ToolsPage(){
   <header className={s.hero}>
    <span className={s.mark}>Hyper-Agile Quality Engineering · Public beta</span>
    <h1>Trust Engineering Tools</h1>
-   <p className={s.description}>Build better evals and see what changed before you ship. Bring your own sanitized results or start with the synthetic examples.</p>
-   <a className={s.cta} href="/tools/release-workspace">Review a sample release</a>
+   <p className={s.description}>Design a test suite, evaluate an AI system, or decide what’s ready to release. Start with a worked example and take the approach back to your team.</p>
+   <a className={s.cta} href="#paths">Find your starting point</a>
    <p className={s.privacy}>Files stay in your browser. No model calls, accounts, or API keys.</p>
    <p><a href="/companion" className="underline underline-offset-4">Start with a change in the Book Companion →</a> <span aria-hidden="true"> · </span><a href="/companion/field-guide" className="underline underline-offset-4">Look up a term →</a></p>
   </header>
+  <section className={s.group} aria-labelledby="paths">
+   <h2 id="paths" className="scroll-mt-24">Start with what you need to do</h2>
+   <div className={s.cards}>{paths.map(({heading,detail,links})=><article className={s.card} key={heading}>
+    <h3>{heading}</h3><p>{detail}</p>
+    <ul className="mt-3 grid gap-1.5">{links.map(([name,href])=><li key={href}><a className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4" href={href}>{name} <span aria-hidden="true">↗</span></a></li>)}</ul>
+   </article>)}</div>
+  </section>
   <section className={s.group} aria-labelledby="engineering-lab">
    <h2 id="engineering-lab">Engineering Lab</h2>
    <div className={s.cards + " " + s.workflowCards}>

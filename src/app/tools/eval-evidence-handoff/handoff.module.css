@@ -1,0 +1,23 @@
+.workspace {display:grid;gap:1rem;max-width:64rem;overflow-wrap:anywhere}
+.panel {border:1px solid var(--color-paper-line);background:white;border-radius:12px;padding:clamp(1rem,3vw,1.6rem)}
+.panel h2 {font-weight:740;font-size:1.35rem;margin-bottom:.65rem}
+.panel h3 {font-weight:700;font-size:1.08rem;margin-top:.55rem}
+.panel p {margin:.55rem 0;line-height:1.55}
+.panel label {display:grid;align-content:start;gap:.35rem;font-size:.9rem;font-weight:700;min-width:0}
+.panel :is(select,input,textarea) {max-width:100%;width:100%;border:1px solid var(--color-paper-line);border-radius:6px;padding:.45rem;font-weight:400}
+.panel textarea {resize:vertical}
+.panel :is(select,input,textarea,button):focus-visible {outline:2px solid var(--color-charcoal-950);outline-offset:3px}
+.form {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.7rem}
+.secondary {color:var(--color-ink-700);font-size:.9rem}
+.tableWrap {margin:.6rem 0}
+.tableWrap table {border-collapse:collapse;width:100%;font-size:.92rem}
+.tableWrap :is(th,td) {text-align:left;border-bottom:1px solid var(--color-paper-line);padding:.5rem;vertical-align:top}
+.tableWrap td span {font-weight:700}
+.tableWrap [data-verdict="FAIL"] {color:#9b2727}
+.tableWrap [data-verdict="PASS"] {color:#1e6542}
+.evidence,.position {background:var(--color-paper);border-left:3px solid var(--color-gold-300);padding:.55rem .7rem}
+.position {margin:.85rem 0}
+.panel ul {list-style:disc;margin:.35rem 0 .8rem 1.15rem}
+.buttons {display:flex;flex-wrap:wrap;gap:.6rem}
+.buttons button {border:1px solid var(--color-charcoal-line);border-radius:7px;padding:.5rem .75rem;font-weight:650;cursor:pointer}
+.buttons button:first-child {background:var(--color-charcoal-950);color:var(--color-paper)}

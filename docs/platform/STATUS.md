@@ -17,7 +17,7 @@
 | QE transformation simulator | Compare two strategies, fixed capacity, delayed modeled benefits, demand sensitivity, inspectable calculations, JSON and reset. | More organization scenarios and period/bundle comparison, facilitator material and broader sensitivity analysis. |
 | Framework maturity | Four pillars with behavior-based scoring, weighted coverage, unknowns, evidence notes and an action plan; save/restore/export/print/reset. | Add a second worked baseline, explain calibration limits with examples, and connect improvement actions to the matching exercises. |
 
-Not deployed. Publish only from a verified branch through the existing Pages workflow after the release gates for the intended scope pass. To roll back a published increment, revert its release commit on main and verify the Pages build and affected public routes again. Do not replace historic public data or instructor artifacts.
+First increment deployed from `d661729` through the existing [GitHub Pages run](https://github.com/evgenytkachenko/hyperagiletesting/actions/runs/47713809103). Publish later increments only after the release gates for their scope pass. To roll back a published increment, revert its release commit on main and verify the Pages build and affected public routes again. Do not replace historic public data or instructor artifacts.
 
 ## Validation of this increment
 
@@ -25,3 +25,12 @@ Not deployed. Publish only from a verified branch through the existing Pages wor
 - Static production build and metadata/sitemap checks passed (30 indexed pages and the 404; existing tool previews remain non-indexed).
 - Headless Chromium: all 14 existing browser labs; platform hub; keyboard/offline calendar replay including a tampered verdict; threshold workload at mobile width; hidden/revealed Lesson 6 projection at desktop and mobile; release workspace, QE simulation and maturity assessment. Checks include no external requests from the tested sessions, and zero post-load requests during the strict interaction exercises. Not cross-browser or assistive-technology certification.
 - Targeted ESLint and TypeScript checks passed. Network testing applies to the lab interactions, not the existing site's marketing pages or site-wide external links.
+
+## Testing strategy and course expansion
+
+- The Engineering Lab now starts with three audience paths: test design and automation, AI system evaluation, and quality leadership. The homepage links directly to the course and the strategy planner.
+- The Test Design Lab lets a learner spend eight checks on a shipping decision table. The same conditions execute against a correct reference and six controlled faults. The starter detects one; a stronger suite detects all six without rejecting the correct control. These are authored faults, not results from a real service.
+- The Automation Strategy Planner derives CI lanes and an editable team's test portfolio from the selected architecture and available evidence. It exports a plan, not measured cost or reliability claims.
+- The Eval Evidence Handoff accepts a Trust Calendar replay without trusting stored scores. It recomputes bounded bundled cases, compares a separately supplied known-good result, and exports a decision brief with unresolved risks and an owner. Exercise outcomes never authorize a release.
+- The course page separates the first two video modules from the fourteen standalone browser labs. It links to Lesson 5 and Lesson 6 companion exercises, without claiming that recordings have been published.
+- Next deeper increment: versioned fixture authoring and safe import, a reusable check library and dataset-review flow, and parity evidence across the browser and local runner. The original private recordings are outside this repository.

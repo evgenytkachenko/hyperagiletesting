@@ -292,7 +292,7 @@ export default function Workspace(){
       <div className={styles.buttons}><button onClick={save}>Save progress</button><button onClick={restore}>Restore saved progress</button>
       <button onClick={()=>{setSessions(prev=>({...prev,[id]:BASE()}));setMessage('Reset current exercise. Saved progress remains until you overwrite or clear it.');}}>Reset exercise</button>
       <button className={styles.primary} onClick={()=>exportBundle()}>Download JSON evidence</button><button onClick={()=>exportBundle(true)}>Download Markdown report</button></div>
-      {id==='L01'&&d.run&&d.busySet&&<p><button onClick={exportCalendarReplay}>Download reproducible replay</button> <small>Reopen it here or run it with the local reference CLI.</small></p>}
+      {id==='L01'&&d.run&&d.busySet&&<p><button onClick={exportCalendarReplay}>Download reproducible replay</button> <small>Reopen it here, run it with the local reference CLI, or <a className="underline underline-offset-4" href="/tools/eval-evidence-handoff">use it in an evidence handoff</a>.</small></p>}
       <label>Import evidence JSON <input type="file" accept=".json,application/json" onChange={e=>{void importFile(e.target.files?.[0]);e.target.value='';}}/></label>
       <details><summary>Clear all locally saved progress</summary><button onClick={clear}>Confirm clear all</button></details>
     </details>}

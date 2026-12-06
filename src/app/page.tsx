@@ -64,11 +64,11 @@ export default function Home() {
                 Build confidence in what you release.
               </h1>
               <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-mist-300">
-                Try hands-on quality engineering labs, learn the Hyper-Agile approach,
-                and take tested tools back to your team.
+                Learn how to design better tests, evaluate AI systems, and make release decisions you can explain. Practice with labs you can run yourself.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-                <a href="/companion/break-green-build" className="inline-flex min-h-11 items-center rounded-md bg-gold-400 px-4 py-2 font-semibold text-charcoal-950 hover:bg-gold-300">Try a lab</a>
+                <a href="/companion/break-green-build" className="inline-flex min-h-11 items-center rounded-md bg-gold-400 px-4 py-2 font-semibold text-charcoal-950 hover:bg-gold-300">Try the featured lab</a>
+                <a href="/tools" className={linkClassOnDark}>Explore the Engineering Lab</a>
                 <Link href="/book" className={linkClassOnDark}>Explore the book</Link>
                 <a href="/companion/showcase" className={linkClassOnDark}>Project Showcase</a>
               </div>
@@ -128,13 +128,13 @@ export default function Home() {
           </article>
           <article className="rounded-lg border border-paper-line bg-white p-5 sm:p-6">
             <h3 className="font-serif text-2xl font-semibold text-ink-900">Learn the method</h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink-700">Use the book to understand how risk shapes the checks you run. Practice the ideas in the course hub.</p>
-            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm"><a href="/book" className={linkClass}>Book</a><a href="/courses" className={linkClass}>Courses</a><a href="/companion" className={linkClass}>Book Companion</a></div>
+            <p className="mt-2 text-sm leading-relaxed text-ink-700">Use the book to understand how risk shapes your checks, or start with the AI Trust Engineering course and its browser exercises.</p>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm"><a href="/book" className={linkClass}>Book</a><a href="/courses" className={linkClass}>AI Trust Engineering course</a><a href="/companion" className={linkClass}>Book Companion</a></div>
           </article>
           <article className="rounded-lg border border-paper-line bg-white p-5 sm:p-6">
             <h3 className="font-serif text-2xl font-semibold text-ink-900">Use it at work</h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink-700">Start with a runnable CI gate, a validation plan, or a worksheet your team can adapt. See the source and limits before you reuse it.</p>
-            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm"><a href="/tools" className={linkClass}>Trust Tools</a><a href="/companion#templates" className={linkClass}>Templates</a></div>
+            <p className="mt-2 text-sm leading-relaxed text-ink-700">Plan which tests run in CI, try a release review with incomplete evidence, or assess where your team should invest next.</p>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm"><a href="/tools" className={linkClass}>Engineering Lab</a><a href="/tools/automation-strategy" className={linkClass}>Automation Strategy Planner</a><a href="/companion#templates" className={linkClass}>Templates</a></div>
           </article>
         </div>
       </Section>
