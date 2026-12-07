@@ -41,6 +41,7 @@ const paths = [
   links: [
    ["Try the Test Design Lab","/tools/test-design-lab"],
    ["Plan a test automation strategy","/tools/automation-strategy"],
+   ["Track tool releases and upgrade checks","/signals"],
   ],
  },
  {

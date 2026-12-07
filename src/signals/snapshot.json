@@ -1,0 +1,77 @@
+{
+  "checkedAt": "2026-12-07T04:17:03.201Z",
+  "entries": [
+    {
+      "repo": "promptfoo/promptfoo",
+      "version": "0.127.0",
+      "published": "2026-12-02T22:46:07Z",
+      "url": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0"
+    },
+    {
+      "repo": "microsoft/playwright",
+      "version": "v1.65.2",
+      "published": "2026-12-01T19:43:07Z",
+      "url": "https://github.com/microsoft/playwright/releases/tag/v1.65.2"
+    },
+    {
+      "repo": "promptfoo/promptfoo",
+      "version": "0.126.0",
+      "published": "2026-11-18T18:30:50Z",
+      "url": "https://github.com/promptfoo/promptfoo/releases/tag/0.126.0"
+    },
+    {
+      "repo": "dequelabs/axe-core",
+      "version": "v4.14.1",
+      "published": "2026-11-16T11:52:32Z",
+      "url": "https://github.com/dequelabs/axe-core/releases/tag/v4.14.1"
+    },
+    {
+      "repo": "microsoft/playwright",
+      "version": "v1.65.1",
+      "published": "2026-11-13T21:46:58Z",
+      "url": "https://github.com/microsoft/playwright/releases/tag/v1.65.1"
+    },
+    {
+      "repo": "grafana/k6",
+      "version": "v1.8.3",
+      "published": "2026-11-13T13:35:31Z",
+      "url": "https://github.com/grafana/k6/releases/tag/v1.8.3"
+    },
+    {
+      "repo": "grafana/k6",
+      "version": "v2.4.0",
+      "published": "2026-11-12T13:27:33Z",
+      "url": "https://github.com/grafana/k6/releases/tag/v2.4.0"
+    },
+    {
+      "repo": "microsoft/playwright",
+      "version": "v1.65.0",
+      "published": "2026-11-05T18:25:45Z",
+      "url": "https://github.com/microsoft/playwright/releases/tag/v1.65.0"
+    },
+    {
+      "repo": "promptfoo/promptfoo",
+      "version": "0.125.1",
+      "published": "2026-10-25T01:53:11Z",
+      "url": "https://github.com/promptfoo/promptfoo/releases/tag/0.125.1"
+    },
+    {
+      "repo": "grafana/k6",
+      "version": "v1.8.2",
+      "published": "2026-10-12T12:32:28Z",
+      "url": "https://github.com/grafana/k6/releases/tag/v1.8.2"
+    },
+    {
+      "repo": "dequelabs/axe-core",
+      "version": "v4.14.0",
+      "published": "2026-10-05T17:40:39Z",
+      "url": "https://github.com/dequelabs/axe-core/releases/tag/v4.14.0"
+    },
+    {
+      "repo": "dequelabs/axe-core",
+      "version": "v4.13.0",
+      "published": "2026-08-05T16:52:19Z",
+      "url": "https://github.com/dequelabs/axe-core/releases/tag/v4.13.0"
+    }
+  ]
+}

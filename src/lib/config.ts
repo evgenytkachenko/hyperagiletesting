@@ -111,6 +111,7 @@ export const footerGroups: { heading: string; items: NavItem[] }[] = [
     items: [
       { label: "Book", href: "/book" },
       { label: "Book Companion", href: "/companion" },
+      { label: "Quality Signals", href: "/signals" },
       { label: "Speaking", href: "/speaking" },
       { label: "About", href: "/about" },
       { label: "Contact", href: "/contact" },

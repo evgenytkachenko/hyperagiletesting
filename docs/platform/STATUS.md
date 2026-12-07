@@ -62,3 +62,9 @@ Verification: 168 automated tests passed (62 Tools, 79 Labs, 27 Companion), scop
 The 30-minute facilitator kit at `/tools/eval-workshop` connects a team prediction, two real check runs on the same stored calendar evidence, and an evidence-linked decision. It includes role prompts, downloadable/printable guidance, identical starter and strengthened dataset rows, a case-level check citation, owner and next action. The exercise is separate from the existing release rehearsal. No live model, credentials, or public recording assets are involved.
 
 Workshop verification: 172 automated tests passed (62 Tools, 83 Labs, 27 Companion). The static export and metadata checks cover 37 indexed pages. The 390px Chromium walkthrough verified keyboard controls, deliberate reveal, same rows in two downloaded suites, case-specific decision export and print, reset/import, and zero external or post-load requests. The existing guided workflow also passed.
+
+## Quality Signals
+
+The /signals release desk adds a filterable, static snapshot of the official releases for Playwright, Grafana k6, axe-core and Promptfoo. It links each project to an upgrade check and portal exercise, and includes a reusable dependency review worksheet and RSS. A twice-weekly Pages build refreshes the snapshot; an invalid upstream response leaves the most recent deployment intact. See [Quality Signals](../signals/README.md).
+
+Verification: 180 tests (62 Tools, 83 Labs, 27 Companion, 8 Signals), static export and SEO for 38 pages. Chromium verified desktop and mobile filtering, anchors, the offline filter, RSS, and worksheet access.

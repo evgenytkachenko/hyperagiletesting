@@ -20,6 +20,7 @@ const routes = [
   "/framework",
   "/quality-loop",
   "/courses",
+  "/signals",
   "/labs",
   "/labs/trust-calendar",
   "/tools",
