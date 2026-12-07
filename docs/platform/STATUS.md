@@ -74,3 +74,19 @@ Verification: 180 tests (62 Tools, 83 Labs, 27 Companion, 8 Signals), static exp
 The Engineering Lab now recommends a starting exercise based on four jobs (design tests, evaluate AI, make a release decision, or improve a quality program) and two ways to use it (practice or team). Each path names the next step and the output worth keeping. The one-page Markdown plan downloads locally; selecting a path never contacts an API. Home links straight to the finder.
 
 Verified all eight mappings against canonical pages, static export and metadata, and the actual keyboard flow at 390px and 1280px: launch from home, choose an AI team exercise, download its plan offline, and check the destination and evidence prompt. The full tool suite ran 63 checks.
+
+## Visitor paths, file reads, and accessibility
+
+The exercise finder and [Incident Room](https://hyperagiletesting.com/tools/incident-room) are live. The published Incident Room is an authored tabletop with two cases, replay comparisons and a browser-local response brief. No result claims are based on a live incident.
+
+The local file-opening regression test reproduces a slow replay replacing a newer case selection on `a6410e7`. The fix limits each read to an existing byte cap and lets only the most recent request update the page. Manually selecting or editing a case, resetting the dataset, or choosing newer evidence supersedes a still-pending read. The browser retains the previous report after rejected data and never uses imported verdicts as evidence. Dataset Studio now links directly to Workshop materials and tells visitors which of its two downloads to import.
+
+Verification commands after a production build and starting `npm run preview:static` on port 8872:
+
+```sh
+node tests/labs/import-order.browser.mjs
+node tests/labs/portal-paths.browser.mjs
+node tests/tools/portal-accessibility.browser.mjs
+```
+
+These scripts use Playwright Chromium and the accessibility script uses axe-core; install them in a test environment or pass their resolved paths through `LAB_PLAYWRIGHT` and `LAB_AXE`. An optional packaged Chromium can be supplied with `LAB_CHROMIUM`. The tests cover real file download and re-import, preserved offline edits and selected cases, course-to-replay navigation, and automated accessibility checks at 390 and 1280 pixels. Automated checks are not screen-reader testing or a conformance claim.

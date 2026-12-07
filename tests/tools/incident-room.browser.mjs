@@ -24,12 +24,12 @@ try{
     const decision=page.getByRole("button",{name:"Commit and see debrief"});
     assert.equal(await decision.isDisabled(),true);
     assert.equal(await page.getByText(/two distinct confirmed reservation IDs/).count(),0);
-    await keyboard("button","Open: Saved reservations");
+    await keyboard("button","Open evidence: Saved reservations");
     await page.getByText(/two distinct confirmed reservation IDs/).waitFor();
-    await keyboard("button","Open: Same scenario on both flows");
-    await keyboard("button","Open: Traffic mix");
-    assert.equal(await page.getByRole("button",{name:"Open: Response-code dashboard"}).getAttribute("aria-disabled"),"true");
-    await keyboard("button","Open: Response-code dashboard");
+    await keyboard("button","Open evidence: Same scenario on both flows");
+    await keyboard("button","Open evidence: Traffic mix");
+    assert.equal(await page.getByRole("button",{name:"Not opened: Response-code dashboard"}).getAttribute("aria-disabled"),"true");
+    await keyboard("button","Not opened: Response-code dashboard");
     assert.equal(await page.getByText(/Both flows return success codes/).count(),0);
     await keyboard("radio",/Disable the new flow/,"Space");
     await keyboard("button","Commit and see debrief");
@@ -42,7 +42,7 @@ try{
     await page.waitForFunction(()=>document.activeElement?.id==="brief-title");
     assert.equal(await page.getByText(/0 of 3 sources opened/).count(),1);
     assert.equal(await page.getByText(/eight were labeled urgent/).count(),0);
-    await keyboard("button","Open: Full comparison report");
+    await keyboard("button","Open evidence: Full comparison report");
     await keyboard("radio",/Expand the rollout/,"Space");
     await keyboard("button","Commit and see debrief");
     await page.getByRole("heading",{name:"Expansion not supported"}).waitFor();
@@ -50,8 +50,8 @@ try{
     await keyboard("button","Replay this case");
     assert.equal(await page.getByText(/0 of 3 sources opened/).count(),1);
     assert.equal(await page.getByText(/eight were labeled urgent/).count(),0);
-    await keyboard("button","Open: Human-labeled urgent cases");
-    await keyboard("button","Open: Actual queue destinations");
+    await keyboard("button","Open evidence: Human-labeled urgent cases");
+    await keyboard("button","Open evidence: Actual queue destinations");
     await keyboard("radio",/Pause candidate routing/,"Space");
     await keyboard("button","Commit and see debrief");
     await page.getByRole("heading",{name:"Compare your attempts"}).waitFor();

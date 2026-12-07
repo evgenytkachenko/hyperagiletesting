@@ -173,7 +173,7 @@ export default function Workshop() {
             </div></>}
           </section>}
           <section className={s.card}>
-            <h2>Workshop materials</h2>
+            <h2 id="workshop-materials" className="scroll-mt-24">Workshop materials</h2>
             <p>Use the supplied synthetic examples or bring a compatible synthetic JSON export from <a className={w.link} href="/tools/calendar-datasets">Dataset Studio</a> or the <a className={w.link} href="/tools/eval-project">guided eval project</a>. Imports replace this session. Files and decisions stay on this page until you export them. Refreshing resets the workshop.</p>
             <label>Import a synthetic dataset<input type="file" accept=".json,application/json" onChange={importFile}/></label>
             <div className={s.buttons}>

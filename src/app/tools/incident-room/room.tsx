@@ -91,14 +91,15 @@ export function IncidentRoom() {
             {incident.probes.map((probe, i) => {
               const seen = selected.includes(probe.id);
               const locked = !!review || selected.length === inspectionBudget;
+              const label = seen ? "Opened" : locked ? "Not opened" : "Open evidence";
               return <article className={s.probe} data-open={seen} key={probe.id}>
                 <h3><span>{String(i + 1).padStart(2, "0")}</span> {probe.label}</h3>
                 <p>{probe.prompt}</p>
                 {seen && <p className={s.observation} id={`source-${probe.id}`}>{probe.observation}</p>}
-                <button className={s.secondary} type="button" aria-label={(seen ? "Opened: " : "Open: ") + probe.label} aria-expanded={seen}
+                <button className={s.secondary} type="button" aria-label={label + ": " + probe.label} aria-expanded={seen}
                   aria-controls={seen ? `source-${probe.id}` : undefined} aria-disabled={seen || locked}
                   onClick={() => {if (!seen && !locked) setSelected((current) => inspect(incident.id, current, probe.id));}}>
-                  {seen ? "Opened" : locked ? "Not opened" : "Open evidence"}
+                  {label}
                 </button>
               </article>;
             })}

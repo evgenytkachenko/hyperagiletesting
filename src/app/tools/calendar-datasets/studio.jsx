@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import {useLocalFileImport} from '@/hooks/use-local-file-import';
 import { dataset, importDataset, maxBytes, maxCases, runDataset, sampleDataset, serializeDataset, validateDataset } from '@/labs/dataset-studio.mjs';
 import { suiteFor, checkLibrary } from '@/labs/check-library.mjs';
 import { OPERATORS, DATE, time, minutes } from '@/labs/engine.mjs';
@@ -33,25 +34,29 @@ export default function DatasetStudio() {
   const [editorVersion,setEditorVersion]=useState(0);
   const [report,setReport]=useState(null);
   const [status,setStatus]=useState('');
+  const {load,cancel,reading}=useLocalFileImport();
   const row=spec.rows.find(x=>x.id===selected)??spec.rows[0];
-  function select(id) {setSelected(id);setStatus('');}
+  function select(id) {cancel();setSelected(id);setStatus('');}
   function update(patch,resetLabel=false) {
+    cancel();
     setSpec(old=>({...old,rows:old.rows.map(x=>x.id===row.id?{...x,...patch,...resetLabel&&{review:freshReview()}}:x)}));
     setReport(null);
     setStatus('');
   }
   function reference(patch){update({expected:{...row.expected,...patch}},true);}
-  function setProfile(profile){setSpec(old=>({...old,profile}));setReport(null);setStatus('');}
+  function setProfile(profile){cancel();setSpec(old=>({...old,profile}));setReport(null);setStatus('');}
   function duplicate() {
+    cancel();
     let n=1;while(spec.rows.some(x=>x.id==='practice-'+n)) n++;
     const id='practice-'+n;
     setSpec(old=>({...old,rows:[...old.rows,{...structuredClone(row),id,split:'development',review:freshReview()}]}));
     setSelected(id);setReport(null);setStatus('Draft added to Development. Change the request, expected behavior and response, then review the label.');
   }
-  function reset() {setSpec(sampleDataset());setSelected('after-three');setReport(null);setEditorVersion(x=>x+1);setStatus('Starter dataset restored.');}
+  function reset() {cancel();setSpec(sampleDataset());setSelected('after-three');setReport(null);setEditorVersion(x=>x+1);setStatus('Starter dataset restored.');}
   function remove() {
     const remaining=spec.rows.filter(x=>x.id!==row.id);
     if(!remaining.length) return;
+    cancel();
     setSpec(old=>({...old,rows:remaining}));setSelected(remaining[0].id);setReport(null);setStatus('Selected case removed.');
   }
   function review() {
@@ -64,6 +69,7 @@ export default function DatasetStudio() {
     }catch(error){setStatus(error.message);}
   }
   function run() {
+    cancel();
     try{const result=runDataset(spec);setReport(result);setStatus(result.gate==='BLOCKED'?'Run blocked by split leakage.':'Checks run against the supplied responses.');}
     catch(error){setReport(null);setStatus(error.message);}
   }
@@ -74,12 +80,17 @@ export default function DatasetStudio() {
   async function upload(e) {
     const file=e.currentTarget.files?.[0];e.currentTarget.value='';
     if(!file)return;
-    try{
-      if(file.size>maxBytes) throw Error('Choose a dataset no larger than 64 KiB.');
-      const restored=importDataset(await file.text());
-      setSpec(restored);setSelected(restored.rows[0].id);setReport(null);setEditorVersion(x=>x+1);
-      setStatus('Dataset inputs loaded. Run the checks to recompute all results.');
-    }catch(error){setStatus(error.message);}
+    setStatus('');
+    await load(file,{
+      maxBytes,
+      tooLarge:'Choose a dataset no larger than 64 KiB.',
+      parse:importDataset,
+      onSuccess:restored=>{
+        setSpec(restored);setSelected(restored.rows[0].id);setReport(null);setEditorVersion(x=>x+1);
+        setStatus('Dataset inputs loaded. Run the checks to recompute all results.');
+      },
+      onError:setStatus,
+    });
   }
   return <div className={s.shell}>
     <header className={s.workHeader}><div><a href="/tools" className={s.kicker}>Hyper-Agile Engineering Lab</a>
@@ -134,7 +145,8 @@ export default function DatasetStudio() {
           <button type="button" disabled={!report} onClick={()=>save('calendar-eval-report.json',JSON.stringify(report,null,2))}>Download result JSON</button>
         </div>
         <label>Import a dataset JSON file<input type="file" accept=".json,application/json" onChange={upload}/></label>
-        <p role="status">{status}</p>
+        <p role="status">{reading ? 'Reading the dataset on this device…' : status}</p>
+        <p>Taking this to your team? Download the <strong>dataset JSON</strong>, then <a className="underline underline-offset-4" href="/tools/eval-workshop#workshop-materials">open Workshop materials</a> to import it. The result JSON is a separate report.</p>
         <details><summary>Run the same checks from the command line</summary><p>In the <a href="https://github.com/evgenytkachenko/hyperagiletesting" className="underline">site source checkout</a>, give the runner your downloaded dataset:</p><pre className={s.data}>node scripts/run-calendar-dataset.mjs --run calendar-eval-dataset.json</pre></details>
         {report&&<Report report={report}/>}
       </section>

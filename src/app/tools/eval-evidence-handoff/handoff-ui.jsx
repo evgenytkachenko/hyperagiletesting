@@ -1,5 +1,6 @@
 "use client";
 import {useState} from 'react';
+import {useLocalFileImport} from '@/hooks/use-local-file-import';
 import {maxReplayBytes} from '../../../labs/calendar-replay.mjs';
 import {artifactLabels, buildHandoff, calendarCaseIds, caseLabels, handoffBrief, parseCalendarPacket, policyLabels} from './handoff.mjs';
 import styles from './handoff.module.css';
@@ -23,10 +24,13 @@ export default function Handoff() {
   const [blocked,setBlocked]=useState('none');
   const [drafts,setDrafts]=useState({});
   const [notice,setNotice]=useState('');
+  const {load,cancel,reading}=useLocalFileImport();
+  function keepCurrentDraft() {cancel();setNotice('');}
   const {owner='',note=''}=drafts[id]??{};
   const report = buildHandoff(id,{policy,blocked,owner,note});
 
   function updateDraft(patch) {
+    keepCurrentDraft();
     setDrafts(previous=>({...previous,[id]:{...previous[id],...patch}}));
   }
 
@@ -35,26 +39,29 @@ export default function Handoff() {
     const file=input.files?.[0];
     input.value='';
     if (!file) return;
-    try {
-      if (file.size > maxReplayBytes) throw new Error('Choose a Trust Calendar replay under 128 KiB.');
-      const packet=parseCalendarPacket(await file.text());
-      setId(packet.scenario.id);
-      setBlocked('none');
-      setNotice('Replay matched a bundled fixture. Checks recalculated locally; saved verdicts and notes were not copied.');
-    } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'This replay could not be read.');
-    }
+    setNotice('');
+    await load(file,{
+      maxBytes:maxReplayBytes,
+      tooLarge:'Choose a Trust Calendar replay no larger than 128 KiB.',
+      parse:parseCalendarPacket,
+      onSuccess:packet=>{
+        setId(packet.scenario.id);
+        setBlocked('none');
+        setNotice('Replay matched a bundled fixture. Checks recalculated locally; saved verdicts and notes were not copied.');
+      },
+      onError:setNotice,
+    });
   }
 
   return <div className={styles.workspace}>
     <section className={styles.panel}>
       <h2>1. Choose evidence</h2>
       <div className={styles.form}>
-        <label>Practice request<select value={id} onChange={e=>{setId(e.target.value);setNotice('');}}>{calendarCaseIds.map(x=><option key={x} value={x}>{caseLabels[x]}</option>)}</select></label>
+        <label>Practice request<select value={id} onChange={e=>{keepCurrentDraft();setId(e.target.value);}}>{calendarCaseIds.map(x=><option key={x} value={x}>{caseLabels[x]}</option>)}</select></label>
         <label>Or open a Trust Calendar replay (.json)<input type="file" accept=".json,application/json" onChange={importReplay}/></label>
-        <label>Available artifacts<select value={blocked} onChange={e=>setBlocked(e.target.value)}>{Object.entries(artifactLabels).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>
+        <label>Available artifacts<select value={blocked} onChange={e=>{keepCurrentDraft();setBlocked(e.target.value);}}>{Object.entries(artifactLabels).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>
       </div>
-      <p role="status">{notice}</p>
+      <p role="status">{reading ? 'Reading the replay on this device…' : notice}</p>
       <p><strong>Request:</strong> {report.request}</p>
       <p className={styles.secondary}>Compare the candidate with a separate known-good interpretation of this same request. Withholding an artifact changes what can be established, not what ran.</p>
       <div className={styles.tableWrap}>
@@ -72,7 +79,7 @@ export default function Handoff() {
 
     <section className={styles.panel}>
       <h2>2. Set the practice policy</h2>
-      <label>What should the reviewer require?<select value={policy} onChange={e=>setPolicy(e.target.value)}>{Object.entries(policyLabels).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>
+      <label>What should the reviewer require?<select value={policy} onChange={e=>{keepCurrentDraft();setPolicy(e.target.value);}}>{Object.entries(policyLabels).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>
       <div className={styles.position} aria-live="polite">
         <h3>{report.position.label}</h3>
         <p>{report.position.reason}</p>
