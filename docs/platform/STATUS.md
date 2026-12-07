@@ -112,3 +112,14 @@ hold, and eight verified routes clear this check for staged review. The
 dedicated Inbox release gate rehearsal runs the CLI exit-code tests and checks
 the kit against the browser's fixture. It is a synthetic repository check, not
 an enforced production gate; no branch protection is changed.
+
+## Judge Drift Lab
+
+The [Judge Drift Lab](https://hyperagiletesting.com/tools/judge-drift) holds
+the assistant replies and rubric fixed while comparing two grader versions.
+An authored eight-case example separates agreement, approvals, and critical
+false approvals. A bounded browser-local import accepts a narrow paired
+report format; changed replies and missing grades are excluded from both
+scores. The guide and Markdown brief are designed for a repeatable team
+exercise. The report is advisory and does not validate human labels, prove
+that a rubric was used, or establish live model performance.
