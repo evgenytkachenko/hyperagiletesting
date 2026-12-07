@@ -1,0 +1,26 @@
+[
+ {
+  "id":"test-design","label":"Design better tests","plans":{
+   "practice":{"start":{"name":"Try the Test Design Lab","href":"/tools/test-design-lab"},"why":"Choose checks with a fixed budget and see which faults your choices catch.","next":{"name":"Open the Automation Strategy Planner","href":"/tools/automation-strategy"},"evidence":"One check that caught a fault your original suite missed."},
+   "apply":{"start":{"name":"Open the Automation Strategy Planner","href":"/tools/automation-strategy"},"why":"Sort checks by where they should run in CI, then justify the decision in terms of risk and time.","next":{"name":"Find upgrade checks in Quality Signals","href":"/signals#checks-title"},"evidence":"A check to move earlier in CI and the failure it must catch."}
+  }
+ },
+ {
+  "id":"ai-eval","label":"Evaluate an AI feature","plans":{
+   "practice":{"start":{"name":"Run the first Trust Calendar lab","href":"/labs/trust-calendar#L01"},"why":"See a correct time slot survive a wrong model interpretation, then run checks that separate the two.","next":{"name":"Run the Guided AI Eval Project","href":"/tools/eval-project"},"evidence":"One real difference between what the model understood and what the app delivered."},
+   "apply":{"start":{"name":"Facilitate the Team AI Eval Workshop","href":"/tools/eval-workshop"},"why":"Use the same saved examples to compare two sets of checks and decide what the stronger evidence supports.","next":{"name":"Build an eval dataset","href":"/tools/calendar-datasets"},"evidence":"One assessment case with an expected outcome, an interpretation check, and a review owner."}
+  }
+ },
+ {
+  "id":"release","label":"Make a release decision","plans":{
+   "practice":{"start":{"name":"Try Break the Green Build","href":"/companion/break-green-build"},"why":"A pickup reservation pipeline is green. See whether your checks catch the broken versions.","next":{"name":"Try the Release Review Workspace","href":"/tools/release-workspace"},"evidence":"One reason to hold a release even when its headline score looks good."},
+   "apply":{"start":{"name":"Rehearse a Team Release Review","href":"/companion/rehearsal"},"why":"Work from a prepared change and incomplete evidence. Give the team explicit owners and a decision.","next":{"name":"Open the Release Review Workspace","href":"/tools/release-workspace"},"evidence":"One agreed release condition, one gap, and who owns the next check."}
+  }
+ },
+ {
+  "id":"leadership","label":"Improve a quality program","plans":{
+   "practice":{"start":{"name":"Try the QE Strategy Simulator","href":"/tools/qe-simulator"},"why":"Allocate limited time across competing quality investments and compare the trade-offs.","next":{"name":"Read the Hyper-Agile framework","href":"/framework"},"evidence":"One investment that helps under pressure and the evidence you would collect to verify it."},
+   "apply":{"start":{"name":"Start the Quality Maturity Assessment","href":"/tools/maturity-assessment"},"why":"Identify which practices have credible evidence and turn gaps into a 30/60/90-day improvement plan.","next":{"name":"Review how the Quality Loop works","href":"/quality-loop"},"evidence":"One evidence gap, its owner, and a concrete change to try in the next 30 days."}
+  }
+ }
+]

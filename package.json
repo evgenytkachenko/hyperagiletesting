@@ -13,7 +13,7 @@
     "test:labs": "node --test tests/labs/*.test.mjs",
     "preview:static": "node scripts/preview-static.mjs",
     "validate:scenario": "node scripts/validate-lab-scenario.mjs",
-    "test:tools": "node --test tests/tools/*.test.cjs",
+    "test:tools": "node --test tests/tools/*.test.cjs tests/tools/*.test.mjs",
     "build:tools": "node scripts/build-trust-tools.mjs",
     "test:signals": "node --test tests/signals/*.test.mjs && node scripts/refresh-signals.mjs --check",
     "refresh:signals": "node scripts/refresh-signals.mjs"

@@ -1,3 +1,4 @@
+import {PathFinder} from "./path-finder";
 import {buildMetadata} from "@/lib/metadata";
 import {JsonLd} from "@/components/JsonLd";
 import {breadcrumbJsonLd} from "@/lib/jsonld";
@@ -74,10 +75,11 @@ export default function ToolsPage(){
    <span className={s.mark}>Hyper-Agile Quality Engineering · Public beta</span>
    <h1>Trust Engineering Tools</h1>
    <p className={s.description}>Design a test suite, evaluate an AI system, or decide what’s ready to release. Start with a worked example and take the approach back to your team.</p>
-   <a className={s.cta} href="#paths">Find your starting point</a>
+   <a className={s.cta} href="#start-finder">Find your starting point</a>
    <p className={s.privacy}>Files stay in your browser. No model calls, accounts, or API keys.</p>
    <p><a href="/companion" className="underline underline-offset-4">Start with a change in the Book Companion →</a> <span aria-hidden="true"> · </span><a href="/companion/field-guide" className="underline underline-offset-4">Look up a term →</a></p>
   </header>
+  <PathFinder/>
   <section className={s.group} aria-labelledby="paths">
    <h2 id="paths" className="scroll-mt-24">Start with what you need to do</h2>
    <div className={s.cards}>{paths.map(({heading,detail,links})=><article className={s.card} key={heading}>

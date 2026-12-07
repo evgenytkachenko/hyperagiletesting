@@ -68,3 +68,9 @@ Workshop verification: 172 automated tests passed (62 Tools, 83 Labs, 27 Compani
 The /signals release desk adds a filterable, static snapshot of the official releases for Playwright, Grafana k6, axe-core and Promptfoo. It links each project to an upgrade check and portal exercise, and includes a reusable dependency review worksheet and RSS. A twice-weekly Pages build refreshes the snapshot; an invalid upstream response leaves the most recent deployment intact. See [Quality Signals](../signals/README.md).
 
 Verification: 180 tests (62 Tools, 83 Labs, 27 Companion, 8 Signals), static export and SEO for 38 pages. Chromium verified desktop and mobile filtering, anchors, the offline filter, RSS, and worksheet access.
+
+## Find your next quality exercise
+
+The Engineering Lab now recommends a starting exercise based on four jobs (design tests, evaluate AI, make a release decision, or improve a quality program) and two ways to use it (practice or team). Each path names the next step and the output worth keeping. The one-page Markdown plan downloads locally; selecting a path never contacts an API. Home links straight to the finder.
+
+Verified all eight mappings against canonical pages, static export and metadata, and the actual keyboard flow at 390px and 1280px: launch from home, choose an AI team exercise, download its plan offline, and check the destination and evidence prompt. The full tool suite ran 63 checks.
