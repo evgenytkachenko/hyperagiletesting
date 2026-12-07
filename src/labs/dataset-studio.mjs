@@ -1,10 +1,11 @@
-import { DATE, CLOCK, ZONE, WORK, VERSION, raw, inspectShape, schedule, evaluate, makeCase, minutes, PRESET } from './engine.mjs'
+import { DATE, CLOCK, ZONE, WORK, VERSION, raw, inspectShape, schedule, evaluate, makeCase, minutes } from './engine.mjs'
+import { suiteFor } from './check-library.mjs'
 
 export const schema = 'haq.calendar-dataset'
 export const schemaVersion = 1
 export const maxBytes = 64 * 1024
 export const maxCases = 40
-export const profiles = Object.freeze(['outcome', 'interpretation-and-outcome'])
+export const profiles = Object.freeze(['outcome', 'interpretation-and-outcome', 'custom'])
 const slug = /^[a-z0-9][a-z0-9-]{0,39}$/
 const isObj = x => x !== null && typeof x === 'object' && !Array.isArray(x)
 const clock = x => typeof x === 'string' && (x === '' || /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(x))
@@ -61,7 +62,7 @@ function normalizeRow(row) {
   }
 }
 
-export const dataset = (rows,profile='interpretation-and-outcome') => ({schema,schemaVersion,profile,rows})
+export const dataset = (rows,profile='interpretation-and-outcome',suite) => ({schema,schemaVersion,profile,rows,...profile==='custom'&&{suite}})
 
 export function validateDataset(input) {
   if (!isObj(input) || input.schema!==schema || input.schemaVersion!==schemaVersion ||
@@ -70,7 +71,7 @@ export function validateDataset(input) {
   }
   const rows=input.rows.map(normalizeRow).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0)
   if (new Set(rows.map(x=>x.id)).size!==rows.length) throw new Error('Case IDs must be unique.')
-  const spec=dataset(rows,input.profile)
+  const spec=dataset(rows,input.profile,suiteFor(input.profile,input.suite))
   if (new TextEncoder().encode(JSON.stringify(spec)).length>maxBytes) throw new Error('Dataset exceeds 64 KiB.')
   return spec
 }
@@ -103,7 +104,7 @@ function leakage(rows) {
   })
 }
 
-function score(row,profile) {
+function score(row,suite) {
   const e=row.expected
   const scenario=makeCase(row.id,{family:row.family,request:row.request,work:work(),busy:row.busy,rawText:row.artifact,
     expected:{start:e.start ? minutes(e.start) : null, finish:e.finish ? minutes(e.finish) : null,duration:e.duration,proposals:e.proposals}})
@@ -111,7 +112,7 @@ function score(row,profile) {
   const shapeError=output.error??null
   // Schedule from the supplied response, never from the reference labels.
   const slots=shapeError ? null : schedule(output.value,row.busy,scenario.work)
-  const selected=PRESET.filter(x=>profile!=='outcome'||x.kind!=='meaning')
+  const selected=suite.checks.map(kind=>({kind}))
   const evidenceIds={raw:row.id+':response',slots:row.id+':slots'}
   const checks=evaluate(scenario,{evidenceIds,shapeError,raw:output.value,slots},selected)
   const status=checks.some(x=>x.verdict==='FAIL')?'FAIL':checks.some(x=>x.verdict==='INCONCLUSIVE'||x.executionStatus==='error')?'INCONCLUSIVE':'PASS'
@@ -122,16 +123,17 @@ function score(row,profile) {
 
 export function runDataset(input) {
   const spec=validateDataset(input)
+  const suite=suiteFor(spec.profile,spec.suite)
   const conflicts=leakage(spec.rows)
   if (conflicts.length) return {schema,schemaVersion,engineVersion:VERSION,virtualClock:CLOCK,timeZone:ZONE,
-    profile:spec.profile,provenance:origin,gate:'BLOCKED',conflicts,summary:null,cases:[]}
-  const cases=spec.rows.map(x=>score(x,spec.profile))
+    profile:spec.profile,suite,provenance:origin,gate:'BLOCKED',conflicts,summary:null,cases:[]}
+  const cases=spec.rows.map(x=>score(x,suite))
   const summary=Object.fromEntries(['development','assessment'].map(split=>{
     const rows=cases.filter(x=>x.split===split)
     return [split,{total:rows.length,scored:rows.filter(x=>x.admission==='scored').length,drafts:rows.filter(x=>x.admission==='draft').length,
       passed:rows.filter(x=>x.status==='PASS').length,failed:rows.filter(x=>x.status==='FAIL').length,inconclusive:rows.filter(x=>x.status==='INCONCLUSIVE').length}]
   }))
-  return {schema,schemaVersion,engineVersion:VERSION,virtualClock:CLOCK,timeZone:ZONE,profile:spec.profile,provenance:origin,gate:'RAN',conflicts,summary,cases}
+  return {schema,schemaVersion,engineVersion:VERSION,virtualClock:CLOCK,timeZone:ZONE,profile:spec.profile,suite,provenance:origin,gate:'RAN',conflicts,summary,cases}
 }
 
 export function sampleDataset() {

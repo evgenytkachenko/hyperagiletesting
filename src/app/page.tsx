@@ -131,7 +131,7 @@ export default function Home() {
           <article className="rounded-lg border border-paper-line bg-white p-5 sm:p-6">
             <h3 className="font-serif text-2xl font-semibold text-ink-900">Try a lab</h3>
             <p className="mt-2 text-sm leading-relaxed text-ink-700">Test what an AI assistant understood, or rehearse a rollout when the evidence is incomplete.</p>
-            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm"><a href="/labs" className={linkClass}>AI Trust Labs</a><a href="/companion/rehearsal" className={linkClass}>Team release rehearsal</a></div>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm"><a href="/labs" className={linkClass}>AI Trust Labs</a><a href="/tools/eval-project" className={linkClass}>Guided AI eval project</a><a href="/companion/rehearsal" className={linkClass}>Team release rehearsal</a></div>
           </article>
           <article className="rounded-lg border border-paper-line bg-white p-5 sm:p-6">
             <h3 className="font-serif text-2xl font-semibold text-ink-900">Learn the method</h3>

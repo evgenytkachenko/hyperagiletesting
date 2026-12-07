@@ -47,6 +47,7 @@ const paths = [
   heading: "Evaluate an AI system",
   detail: "Compare what the model understood with what the product did. Use both to explain what the evidence supports.",
   links: [
+   ["Run a guided AI eval project","/tools/eval-project"],
    ["Explore the AI Trust Engineering course","/courses"],
    ["Build and review an eval dataset","/tools/calendar-datasets"],
    ["Investigate a dashboard drop","/tools/eval-monitoring"],

@@ -1,12 +1,13 @@
 'use client';
 import { useState } from 'react';
 import { dataset, importDataset, maxBytes, maxCases, runDataset, sampleDataset, serializeDataset, validateDataset } from '@/labs/dataset-studio.mjs';
+import { suiteFor, checkLibrary } from '@/labs/check-library.mjs';
 import { OPERATORS, DATE, time, minutes } from '@/labs/engine.mjs';
 import s from '@/labs/labs.module.css';
 
 const freshReview=()=>({status:'draft',reason:''});
 const splitNames={development:'Development',assessment:'Assessment'};
-const profileNames={outcome:'Outcome only', 'interpretation-and-outcome':'Interpretation and outcome'};
+const profileNames={outcome:'Outcome only', 'interpretation-and-outcome':'Interpretation and outcome',custom:'Imported custom check suite'};
 function save(name,text) {
   const url=URL.createObjectURL(new Blob([text],{type:'application/json'}));
   const link=document.createElement('a');
@@ -57,7 +58,7 @@ export default function DatasetStudio() {
     if(row.review.status==='reviewed') {update({review:{...row.review,status:'draft'}});return;}
     try {
       const reviewed={...row,review:{...row.review,status:'reviewed'}};
-      validateDataset(dataset([reviewed],spec.profile));
+      validateDataset(dataset([reviewed],spec.profile,spec.suite));
       update({review:reviewed.review});
       setStatus('Reference marked reviewed for this exercise.');
     }catch(error){setStatus(error.message);}
@@ -125,7 +126,8 @@ export default function DatasetStudio() {
       </div>
       <section className={s.card}>
         <h2>4. Run and save your dataset</h2>
-        <label>What should the eval check?<select value={spec.profile} onChange={e=>setProfile(e.target.value)}>{Object.entries(profileNames).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>
+        <label>What should the eval check?<select value={spec.profile} onChange={e=>setProfile(e.target.value)}>{Object.entries(profileNames).filter(([key])=>key!=='custom'||spec.suite).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>
+        {spec.profile==='custom'&&<p>Imported checks: {checkLibrary.filter(c=>suiteFor(spec.profile,spec.suite).checks.includes(c.id)).map(c=>c.label).join(', ')}.</p>}
         <div className={s.buttons}>
           <button type="button" className={s.primary} onClick={run}>Run dataset checks</button>
           <button type="button" onClick={downloadDataset}>Download dataset JSON</button>

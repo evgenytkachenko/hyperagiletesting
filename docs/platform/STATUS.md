@@ -50,3 +50,9 @@ Staged for the next release: Dataset Studio exports the compact bytes validated 
 The homepage, Engineering Lab and course now link to a standalone monitoring replay. Three synthetic traffic windows are evaluated at four checkpoints. It separates the reviewed subset from the full window, links delayed reviews to unchanged event IDs, and attributes a later movement to mix versus within-group changes without asserting a cause. Each checkpoint’s JSON matches the local CLI. See [Eval Monitoring Lab](eval-monitoring.md). This release also includes the staged Dataset Studio export and review validation fixes.
 
 Verification: 163 automated tests passed (62 Tools, 74 Labs, 27 Companion), plus scoped lint, static build and SEO for 35 indexed pages. Chromium confirmed the deliberate reveal, keyboard navigation and reset/offline workflows at 390px and 1280px, current-only downloads, CLI parity, dataset round-trip, and the course-to-handoff path.
+
+## Guided AI Eval Project
+
+The guided workflow joins check selection, prepared Development/Assessment cases, evaluation, and a decision brief. The versioned check IDs are reused by Dataset Studio and its Node runner; custom-suite exports reproduce the same report. A starter assessment passes under the selected outcome checks but remains inconclusive for a decision; adding the interpretation check flags the fixed authored fault. The optional exact deadline is a passing control. Linked from the homepage, Engineering Lab and course page. See [Guided AI eval](guided-eval.md).
+
+Verification: 168 automated tests passed (62 Tools, 79 Labs, 27 Companion), scoped lint, static build and SEO for 36 pages. A 390px Chromium session verified keyboard selection, changing the assessment decision, Markdown export, identical Dataset Studio/CLI replay, and zero external/post-load requests. Re-ran offline dataset and handoff regression checks.
