@@ -36,7 +36,7 @@ const modules = [
       { number: 5, title: "Choose a threshold", href: "/tools/threshold-lab", exercise: "Try the review-queue exercise" },
       { number: 6, title: "Find the failures an average hides", href: "/companion/eval-slices#course-slices", exercise: "Try the inbox-mix exercise" },
       { number: 7, title: "Compare versions on the same cases" },
-      { number: 8, title: "When do retries count as success?" },
+      { number: 8, title: "When do retries count as success?", href: "/labs/trust-calendar#L13", exercise: "Practice measuring repeated attempts" },
     ],
   },
 ] as const;
