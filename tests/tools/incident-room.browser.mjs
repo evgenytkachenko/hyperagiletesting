@@ -1,0 +1,66 @@
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+const {chromium}=await import(process.env.LAB_PLAYWRIGHT??"playwright-core");
+const packaged=process.env.LAB_CHROMIUM?(await import(process.env.LAB_CHROMIUM)).default:null;
+const base=process.env.LAB_URL??"http://127.0.0.1:8872";
+const browser=await chromium.launch(packaged?{args:packaged.args,executablePath:await packaged.executablePath()}:{});
+try{
+  for(const width of [390,1280]){
+    const context=await browser.newContext({viewport:{width,height:850},acceptDownloads:true});
+    const page=await context.newPage();
+    const requests=[],errors=[];
+    page.on("pageerror",e=>errors.push(e.message));
+    await page.route("**/*",route=>route.request().url().startsWith(base+"/")?route.continue():route.abort());
+    await page.goto(base+"/",{waitUntil:"networkidle"});
+    await page.getByRole("link",{name:"Run an incident tabletop"}).click();
+    await page.getByRole("heading",{name:"Incident Room",exact:true}).waitFor();
+    await page.waitForLoadState("networkidle");
+    page.on("request",req=>requests.push(req.url()));
+    await context.setOffline(true);
+    const keyboard=async (role,name,key="Enter")=>{
+      await page.getByRole(role,{name}).focus();
+      await page.keyboard.press(key);
+    };
+    const decision=page.getByRole("button",{name:"Commit and see debrief"});
+    assert.equal(await decision.isDisabled(),true);
+    assert.equal(await page.getByText(/two distinct confirmed reservation IDs/).count(),0);
+    await keyboard("button","Open: Saved reservations");
+    await page.getByText(/two distinct confirmed reservation IDs/).waitFor();
+    await keyboard("button","Open: Same scenario on both flows");
+    await keyboard("button","Open: Traffic mix");
+    assert.equal(await page.getByRole("button",{name:"Open: Response-code dashboard"}).getAttribute("aria-disabled"),"true");
+    await keyboard("button","Open: Response-code dashboard");
+    assert.equal(await page.getByText(/Both flows return success codes/).count(),0);
+    await keyboard("radio",/Disable the new flow/,"Space");
+    await keyboard("button","Commit and see debrief");
+    await page.getByRole("heading",{name:"Containment supported"}).waitFor();
+    await page.waitForFunction(()=>document.activeElement?.id==="debrief-title");
+    const [file]=await Promise.all([page.waitForEvent("download"),keyboard("button","Download response brief")]);
+    assert.equal(file.suggestedFilename(),"incident-room-double-booked.md");
+    assert.match(await readFile(await file.path(),"utf8"),/two distinct confirmed reservation IDs/);
+    await keyboard("button","Try the other case");
+    await page.waitForFunction(()=>document.activeElement?.id==="brief-title");
+    assert.equal(await page.getByText(/0 of 3 sources opened/).count(),1);
+    assert.equal(await page.getByText(/eight were labeled urgent/).count(),0);
+    await keyboard("button","Open: Full comparison report");
+    await keyboard("radio",/Expand the rollout/,"Space");
+    await keyboard("button","Commit and see debrief");
+    await page.getByRole("heading",{name:"Expansion not supported"}).waitFor();
+    assert.equal(await page.getByText("Revealed in the debrief",{exact:true}).count(),2);
+    await keyboard("button","Replay this case");
+    assert.equal(await page.getByText(/0 of 3 sources opened/).count(),1);
+    assert.equal(await page.getByText(/eight were labeled urgent/).count(),0);
+    await keyboard("button","Open: Human-labeled urgent cases");
+    await keyboard("button","Open: Actual queue destinations");
+    await keyboard("radio",/Pause candidate routing/,"Space");
+    await keyboard("button","Commit and see debrief");
+    await page.getByRole("heading",{name:"Compare your attempts"}).waitFor();
+    assert.equal(await page.getByText("Previous attempt",{exact:true}).count(),1);
+    assert.equal(await page.getByText("This attempt",{exact:true}).count(),1);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    assert.deepEqual(errors,[]);
+    assert.deepEqual(requests,[]);
+    await context.close();
+  }
+  console.log("Incident Room: both scenarios, budget, reveal, replay and offline Markdown verified by keyboard on phone and desktop.");
+} finally {await browser.close();}
