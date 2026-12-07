@@ -56,3 +56,9 @@ Verification: 163 automated tests passed (62 Tools, 74 Labs, 27 Companion), plus
 The guided workflow joins check selection, prepared Development/Assessment cases, evaluation, and a decision brief. The versioned check IDs are reused by Dataset Studio and its Node runner; custom-suite exports reproduce the same report. A starter assessment passes under the selected outcome checks but remains inconclusive for a decision; adding the interpretation check flags the fixed authored fault. The optional exact deadline is a passing control. Linked from the homepage, Engineering Lab and course page. See [Guided AI eval](guided-eval.md).
 
 Verification: 168 automated tests passed (62 Tools, 79 Labs, 27 Companion), scoped lint, static build and SEO for 36 pages. A 390px Chromium session verified keyboard selection, changing the assessment decision, Markdown export, identical Dataset Studio/CLI replay, and zero external/post-load requests. Re-ran offline dataset and handoff regression checks.
+
+## Team AI Eval Workshop
+
+The 30-minute facilitator kit at `/tools/eval-workshop` connects a team prediction, two real check runs on the same stored calendar evidence, and an evidence-linked decision. It includes role prompts, downloadable/printable guidance, identical starter and strengthened dataset rows, a case-level check citation, owner and next action. The exercise is separate from the existing release rehearsal. No live model, credentials, or public recording assets are involved.
+
+Workshop verification: 172 automated tests passed (62 Tools, 83 Labs, 27 Companion). The static export and metadata checks cover 37 indexed pages. The 390px Chromium walkthrough verified keyboard controls, deliberate reveal, same rows in two downloaded suites, case-specific decision export and print, reset/import, and zero external or post-load requests. The existing guided workflow also passed.

@@ -141,7 +141,7 @@ export default function Home() {
           <article className="rounded-lg border border-paper-line bg-white p-5 sm:p-6">
             <h3 className="font-serif text-2xl font-semibold text-ink-900">Use it at work</h3>
             <p className="mt-2 text-sm leading-relaxed text-ink-700">Plan which tests run in CI, try a release review with incomplete evidence, or assess where your team should invest next.</p>
-            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm"><a href="/tools" className={linkClass}>Engineering Lab</a><a href="/tools/automation-strategy" className={linkClass}>Automation Strategy Planner</a><a href="/companion#templates" className={linkClass}>Templates</a></div>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm"><a href="/tools" className={linkClass}>Engineering Lab</a><a href="/tools/automation-strategy" className={linkClass}>Automation Strategy Planner</a><a href="/tools/eval-workshop" className={linkClass}>Facilitate an AI eval workshop</a><a href="/companion#templates" className={linkClass}>Templates</a></div>
           </article>
         </div>
       </Section>

@@ -1,0 +1,12 @@
+.layout { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 2fr); align-items:start; gap:1rem }
+.agenda li { margin-bottom:.85rem }
+.link { text-decoration:underline; text-underline-offset:.22em }
+.printGuide,.printBrief { display:none }
+@media (max-width: 790px) { .layout { grid-template-columns:1fr } }
+@media print {
+  :global(html[data-workshop-print]) body { background:white; color:black }
+  :global(html[data-workshop-print]) body * { visibility:hidden }
+  :global(html[data-workshop-print]) .screen { display:none }
+  :global(html[data-workshop-print=guide]) .printGuide,
+  :global(html[data-workshop-print=brief]) .printBrief { display:block; visibility:visible; position:absolute; inset:0; margin:0; padding:1cm; color:black; background:white; white-space:pre-wrap; overflow-wrap:anywhere; font:12pt/1.45 system-ui }
+}

@@ -32,6 +32,7 @@ const routes = [
   "/tools/calendar-datasets",
   "/tools/eval-monitoring",
   "/tools/eval-project",
+  "/tools/eval-workshop",
   "/tools/maturity-assessment",
   "/in-practice",
   ...referencePatterns.map((pattern) => `/in-practice/${pattern.slug}`),
