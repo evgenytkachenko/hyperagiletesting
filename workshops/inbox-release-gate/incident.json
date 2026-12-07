@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "haq-route-evidence-v1",
+  "suite": "urgent-inbox-synthetic-v1",
+  "routes": [
+    {
+      "id": "inbox.urgent-01",
+      "destination": "review"
+    },
+    {
+      "id": "inbox.urgent-02",
+      "destination": "review"
+    },
+    {
+      "id": "inbox.urgent-03",
+      "destination": "review"
+    },
+    {
+      "id": "inbox.urgent-04",
+      "destination": "review"
+    },
+    {
+      "id": "inbox.urgent-05",
+      "destination": "review"
+    },
+    {
+      "id": "inbox.urgent-06",
+      "destination": "inbox"
+    },
+    {
+      "id": "inbox.urgent-07",
+      "destination": "inbox"
+    },
+    {
+      "id": "inbox.urgent-08",
+      "destination": "inbox"
+    }
+  ]
+}

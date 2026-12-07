@@ -2,6 +2,7 @@
 
 import {useRef, useState} from "react";
 import {policyLabels, policyReason, queue, releaseBrief, replayInbox, variants, workbenchRun} from "../../../../workshops/incident-room/inbox-regression.mjs";
+import {gateFiles} from "../../../../workshops/inbox-release-gate/fixtures.mjs";
 import s from "./room.module.css";
 
 function save(name: string, text: string, type: string) {
@@ -19,6 +20,7 @@ export function InboxRegression() {
   const [variant, setVariant] = useState("incident");
   const [run, setRun] = useState<ReturnType<typeof replayInbox> | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+  const files = run ? gateFiles(run) : null;
   const label = variants.find(option => option.id === variant)?.label;
   const execute = () => {
     setRun(replayInbox(variant));
@@ -70,5 +72,18 @@ export function InboxRegression() {
         <button className={s.primary} type="button" onClick={() => save(`inbox-${run.variant}-review.md`,releaseBrief(run),"text/markdown;charset=utf-8")}>Download release review</button>
       </div>
     </div>}
+    <section className={s.bridgeResult} aria-labelledby="inbox-ci-title">
+      <p className={s.step}>Take it to your team</p>
+      <h3 id="inbox-ci-title">Make urgent routing a CI check</h3>
+      <p>Keep the required destinations in a reviewed policy file. Export the destinations your test actually observed in a separate file. The check compares the two and stops on a wrong or missing urgent route.</p>
+      <p>The starter kit includes all three synthetic candidates, a Node runner, tests, and a GitHub Actions example. It checks urgent routes only. A pass clears that one requirement for review.</p>
+      <div className={s.replay}>
+        <a className={s.secondary} href="/companion-assets/inbox-release-gate.zip" download>Download the CI starter kit</a>
+        {files && <>
+          <button className={s.secondary} type="button" onClick={() => save("inbox-policy.json",JSON.stringify(files.policy,null,2)+"\n","application/json")}>Download required routes</button>
+          <button className={s.secondary} type="button" onClick={() => save(`inbox-${run?.variant}-observations.json`,JSON.stringify(files.evidence,null,2)+"\n","application/json")}>Download observed routes</button>
+        </>}
+      </div>
+    </section>
   </section>;
 }

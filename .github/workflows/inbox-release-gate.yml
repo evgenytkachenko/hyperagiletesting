@@ -1,0 +1,33 @@
+name: Inbox release gate rehearsal
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rehearse:
+    name: Verify urgent routing evidence
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify distributed kit matches the lab
+        run: python3 scripts/package-inbox-release-gate.py --check
+      - name: Exercise pass, block, hold and invalid-input exit codes
+        run: node --test workshops/inbox-release-gate/gate.test.mjs
+      - name: Gate the corrected candidate
+        working-directory: workshops/inbox-release-gate
+        run: |
+          node run.mjs policy.json corrected.json > report.json
+          node --input-type=module <<'JS' >> "$GITHUB_STEP_SUMMARY"
+          import {readFileSync} from "node:fs";
+          const result = JSON.parse(readFileSync("report.json", "utf8"));
+          console.log("## Synthetic urgent-inbox rehearsal");
+          console.log("**" + result.decision + "** · " + result.passed + "/" + result.total + " required routes verified.");
+          console.log("The known-wrong and missing-evidence exit paths were exercised by the preceding tests.");
+          console.log("This check uses an authored fixture. It is not approval to deploy.");
+          JS

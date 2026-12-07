@@ -102,3 +102,13 @@ urgent destination holds. The eight urgent case outcomes are inspectable;
 baseline and candidate artifacts can be loaded into the existing Regression
 Workbench. The same engine exports both artifacts and a review brief from
 Node. See [the tabletop instructions](../../workshops/incident-room/README.md).
+
+### Repeat the urgent-route check in CI
+
+The Incident Room links a downloadable Node starter and exports the practice
+policy separately from observed destinations. The starter grades only the
+eight required routes: confirmed wrong destinations block, missing records
+hold, and eight verified routes clear this check for staged review. The
+dedicated Inbox release gate rehearsal runs the CLI exit-code tests and checks
+the kit against the browser's fixture. It is a synthetic repository check, not
+an enforced production gate; no branch protection is changed.

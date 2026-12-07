@@ -1,0 +1,19 @@
+name: Verify required routes
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  route-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test the gate
+        run: node --test gate.test.mjs
+      - name: Verify required routes
+        # Adaptation: replace corrected.json with evidence from your own test runner.
+        run: node run.mjs policy.json corrected.json
