@@ -90,3 +90,15 @@
  .snapshot > div {padding:.42rem}
  .snapshot strong {font-size:1.35rem}
 }
+.bridge {margin:0 clamp(.9rem, 3vw, 2.2rem) 1.5rem;scroll-margin-top:5rem}
+.bridge .actions {margin-top:1.1rem;max-width:56rem}
+.bridge .invariant {margin-top:.8rem}
+.bridgeResult {border-top:1px solid var(--border);padding-top:1.15rem;margin-top:1.2rem}
+.bridgeResult h3 {font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:750;margin:.35rem 0 .5rem}
+.bridgeResult h3:focus-visible {outline:2px solid var(--gold);outline-offset:4px}
+.bridgeResult .hint {margin:.8rem 0 1.2rem}
+.routeTable {overflow:auto;color:var(--sub);border:1px solid var(--border);border-radius:.55rem;background:#111924}
+.routeTable summary {padding:.7rem;cursor:pointer;color:var(--ink);font-weight:660}
+.routeTable table {width:100%;text-align:left;border-collapse:collapse;font-size:clamp(.74rem, 2.1vw, .9rem)}
+.routeTable th,.routeTable td {border-top:1px solid var(--border);padding:clamp(.22rem, 1.3vw, .67rem);vertical-align:top}
+.routeTable th {color:var(--ink);font-weight:650}

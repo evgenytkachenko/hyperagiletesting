@@ -4,6 +4,7 @@ import {useRef, useState, type FormEvent} from "react";
 import {incidents, inspectionBudget} from "../../../../workshops/incident-room/cases.mjs";
 import {decisionMarkdown, inspect, reviewDecision} from "../../../../workshops/incident-room/engine.mjs";
 import s from "./room.module.css";
+import {InboxRegression} from "./regression";
 
 type Review = ReturnType<typeof reviewDecision>;
 
@@ -149,10 +150,12 @@ export function IncidentRoom() {
             <button type="button" className={s.secondary} onClick={() => reset()}>Replay this case</button>
             <button type="button" className={s.secondary} onClick={() => reset(incidents.find(item => item.id !== incident.id)!)}>Try the other case</button>
           </div>
+          {incident.id === "urgent-inbox" && <p className={s.hint}><a href="#regression-replay">Continue with the urgent-inbox regression check</a></p>}
           <p aria-live="polite" className={s.hint}>{saved ? "Brief prepared. Check your browser’s downloads." : "The brief includes the evidence you opened and what you’d verify next."}</p>
         </section>}
       </div>
     </div>
+    <InboxRegression />
     <footer className={s.tail}>
       <h2>Turn the incident into a check</h2>
       <p>Take the failure you found and make it hard to miss in the next release.</p>

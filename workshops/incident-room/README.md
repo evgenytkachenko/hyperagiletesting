@@ -22,3 +22,35 @@ From the repository root:
 npm run test:tools
 npm run build
 ```
+
+## Reuse the urgent-inbox regression
+
+The follow-up lab uses 100 authored case rows with two reference destinations.
+The previous version (91 correct) and incident candidate (94 correct, three urgent
+misses) reproduce the teaching totals. The corrected variant and the missing
+record variant are separate, intentionally constructed controls. No claim is
+made that the rows were recovered from a real incident or represent live traffic.
+
+From the repository root:
+
+```sh
+node scripts/replay-inbox-regression.mjs incident
+node scripts/replay-inbox-regression.mjs corrected --out ./inbox-review
+node scripts/compare-eval-runs.cjs --help
+```
+
+Import the two exported JSON files in the AI Eval Regression Workbench. It
+compares supplied grades case by case; the shared inbox replay engine computes
+the grades from the expected and observed destinations before export. A wrong
+urgent destination blocks the practice release, and an absent record holds it.
+All urgent checks passing means ready for staged review, not release approval.
+
+To exercise the generic comparison gate against the corrected replay:
+
+```sh
+node scripts/compare-eval-runs.cjs --gate inbox-review/inbox-baseline.json inbox-review/inbox-corrected.json
+```
+
+That command checks for newly regressed or non-comparable cases. The candidate
+still has three routine errors. Adding `--require-clean-candidate` deliberately
+blocks it. Neither CLI check authorizes a real release.

@@ -90,3 +90,15 @@ node tests/tools/portal-accessibility.browser.mjs
 ```
 
 These scripts use Playwright Chromium and the accessibility script uses axe-core; install them in a test environment or pass their resolved paths through `LAB_PLAYWRIGHT` and `LAB_AXE`. An optional packaged Chromium can be supplied with `LAB_CHROMIUM`. The tests cover real file download and re-import, preserved offline edits and selected cases, course-to-replay navigation, and automated accessibility checks at 390 and 1280 pixels. Automated checks are not screen-reader testing or a conformance claim.
+
+## From incident evidence to a regression
+
+The [Urgent Inbox follow-up](https://hyperagiletesting.com/tools/incident-room#regression-replay)
+runs an independently scored set of 100 authored routing cases. The displayed
+91 → 94 change reproduces the teaching example's totals; the rows did not come
+from a production incident. The original candidate blocks on three wrong
+urgent destinations, the corrected one moves to staged review, and a missing
+urgent destination holds. The eight urgent case outcomes are inspectable;
+baseline and candidate artifacts can be loaded into the existing Regression
+Workbench. The same engine exports both artifacts and a review brief from
+Node. See [the tabletop instructions](../../workshops/incident-room/README.md).
