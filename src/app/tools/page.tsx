@@ -49,6 +49,7 @@ const paths = [
   links: [
    ["Explore the AI Trust Engineering course","/courses"],
    ["Build and review an eval dataset","/tools/calendar-datasets"],
+   ["Investigate a dashboard drop","/tools/eval-monitoring"],
    ["Turn an eval into a decision brief","/tools/eval-evidence-handoff"],
   ],
  },

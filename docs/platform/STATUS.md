@@ -44,3 +44,9 @@ The calendar dataset studio supports authoring bounded cases, explicit reference
 Verification: 62 Tools, 67 Labs, and 27 Companion checks passed. Static build, scoped ESLint and SEO (34 indexed pages plus 404) passed. Chromium covered mobile keyboard, offline edit/review, split blockage, JSON round-trip, independent notes and exact browser/CLI report parity without post-load or external requests. Future work: additional fixture families, a reusable rule library, and field guide examples grounded in the real tools.
 
 Staged for the next release: Dataset Studio exports the compact bytes validated under its 64 KiB cap, and requires a feasible interval before marking positive reference labels reviewed. The 40-case export/reimport and same-result Node replay passed in Chromium. Drafts and intentionally empty cases remain valid. All 158 automated tests, scoped ESLint, static build, and metadata checks passed.
+
+## Eval Monitoring flagship
+
+The homepage, Engineering Lab and course now link to a standalone monitoring replay. Three synthetic traffic windows are evaluated at four checkpoints. It separates the reviewed subset from the full window, links delayed reviews to unchanged event IDs, and attributes a later movement to mix versus within-group changes without asserting a cause. Each checkpoint’s JSON matches the local CLI. See [Eval Monitoring Lab](eval-monitoring.md). This release also includes the staged Dataset Studio export and review validation fixes.
+
+Verification: 163 automated tests passed (62 Tools, 74 Labs, 27 Companion), plus scoped lint, static build and SEO for 35 indexed pages. Chromium confirmed the deliberate reveal, keyboard navigation and reset/offline workflows at 390px and 1280px, current-only downloads, CLI parity, dataset round-trip, and the course-to-handoff path.

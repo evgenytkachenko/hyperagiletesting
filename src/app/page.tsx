@@ -120,6 +120,13 @@ export default function Home() {
             <li><strong className="text-paper">03 · Improve the suite.</strong> Add the checks that make a difference.</li>
           </ol>
         </div>
+        <article className="mt-5 grid items-center gap-5 rounded-lg border border-paper-line bg-white p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_auto]">
+          <div><p className="text-xs font-bold uppercase tracking-widest text-ink-700">AI trust engineering · New field exercise</p>
+            <h3 className="mt-2 font-serif text-2xl font-semibold text-ink-900">The dashboard dropped. What actually changed?</h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink-700">Take the on-call shift. Work out whether to wait for reviews, check the traffic mix, or investigate a group that got worse.</p>
+          </div>
+          <a href="/tools/eval-monitoring" className="inline-flex min-h-11 items-center justify-center rounded-md bg-charcoal-900 px-4 py-2 font-semibold text-paper hover:bg-charcoal-800">Try the monitoring lab</a>
+        </article>
         <div className="mt-5 grid gap-4 md:grid-cols-3">
           <article className="rounded-lg border border-paper-line bg-white p-5 sm:p-6">
             <h3 className="font-serif text-2xl font-semibold text-ink-900">Try a lab</h3>
