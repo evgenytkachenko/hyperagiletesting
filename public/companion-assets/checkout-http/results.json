@@ -1,0 +1,92 @@
+[
+  {
+    "schema": "haq-checkout-http-v1",
+    "revision": "checkout-v27-broken",
+    "execution": "real-http-loopback",
+    "data": "synthetic",
+    "checks": [
+      {
+        "id": "client-received-no-confirmation",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      },
+      {
+        "id": "first-order-committed-before-retry",
+        "expected": 1,
+        "observed": 1,
+        "pass": true
+      },
+      {
+        "id": "retry-returns-first-order",
+        "expected": "order-1",
+        "observed": "order-2",
+        "pass": false
+      },
+      {
+        "id": "orders-after-retry",
+        "expected": 1,
+        "observed": 2,
+        "pass": false
+      },
+      {
+        "id": "simulated-charges-after-retry",
+        "expected": 1,
+        "observed": 2,
+        "pass": false
+      },
+      {
+        "id": "new-key-can-place-separate-order",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      }
+    ],
+    "pass": false
+  },
+  {
+    "schema": "haq-checkout-http-v1",
+    "revision": "checkout-v27-fixed",
+    "execution": "real-http-loopback",
+    "data": "synthetic",
+    "checks": [
+      {
+        "id": "client-received-no-confirmation",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      },
+      {
+        "id": "first-order-committed-before-retry",
+        "expected": 1,
+        "observed": 1,
+        "pass": true
+      },
+      {
+        "id": "retry-returns-first-order",
+        "expected": "order-1",
+        "observed": "order-1",
+        "pass": true
+      },
+      {
+        "id": "orders-after-retry",
+        "expected": 1,
+        "observed": 1,
+        "pass": true
+      },
+      {
+        "id": "simulated-charges-after-retry",
+        "expected": 1,
+        "observed": 1,
+        "pass": true
+      },
+      {
+        "id": "new-key-can-place-separate-order",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      }
+    ],
+    "pass": true
+  }
+]

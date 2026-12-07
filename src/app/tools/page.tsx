@@ -40,6 +40,7 @@ const paths = [
   heading: "Design tests and automation",
   detail: "Turn a requirement into a small suite that catches real failures. Then decide which checks belong in each stage of CI.",
   links: [
+   ["Reproduce a checkout retry failure","/companion/checkout#run-checkout"],
    ["Try the Test Design Lab","/tools/test-design-lab"],
    ["Plan a test automation strategy","/tools/automation-strategy"],
    ["Track tool releases and upgrade checks","/signals"],

@@ -97,7 +97,7 @@ export default function ShowcasePage() {
           <a href="/companion/break-green-build" className={link}>Play Break the Green Build</a>
           <a href="/companion/ci-evidence-gate" className={link}>Run a CI evidence gate</a>
           <a href="/companion/rehearsal" className={link}>Try the team release rehearsal</a>
-          <a href="/companion/checkout" className={link}>Follow the full checkout release</a>
+          <a href="/companion/checkout#run-checkout" className={link}>Rerun the checkout retry test</a>
         </div>
       </div>
     </Section>

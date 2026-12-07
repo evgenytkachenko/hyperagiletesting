@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { Section } from "@/components/Section";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { buildMetadata } from "@/lib/metadata";
+import { CheckoutHttpEvidence } from "./http-evidence";
 import { evidenceContext, k6Fixture, playwrightFixture } from "./evidence.mjs";
 
 export const metadata = buildMetadata({
@@ -45,9 +46,11 @@ export default function CheckoutCompanionPage() {
         intro="A customer taps Place order. The connection drops before they see a confirmation, so they try again. Can we make sure the retry doesn’t create a second order or payment?"
       >
         <p className="mt-6 text-sm font-semibold text-gold-300">
-          Fictional release checkout-v27 · No real transactions, test executions, or deployments
+          Fictional release checkout-v27 · No real payments or deployments
         </p>
       </PageHeader>
+
+      <CheckoutHttpEvidence />
 
       <Section size="compact" tone="dim" as="div">
         <nav aria-label="Checkout walkthrough steps">

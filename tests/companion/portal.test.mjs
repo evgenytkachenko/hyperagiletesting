@@ -41,3 +41,7 @@ test('marketing tag never injects on companion canonical routes or aliases', () 
   }
   assert.equal(requested('/book'), 1, 'Keep existing marketing behavior on the book page');
 });
+
+test('Tools hub supports the shared trailing-slash URL', () => {
+  assert.ok(labRouteAliases.includes('tools'));
+});
