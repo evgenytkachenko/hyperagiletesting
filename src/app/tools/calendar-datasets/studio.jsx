@@ -1,14 +1,14 @@
 'use client';
 import { useState } from 'react';
-import { dataset, importDataset, maxBytes, maxCases, runDataset, sampleDataset, validateDataset } from '@/labs/dataset-studio.mjs';
+import { dataset, importDataset, maxBytes, maxCases, runDataset, sampleDataset, serializeDataset, validateDataset } from '@/labs/dataset-studio.mjs';
 import { OPERATORS, DATE, time, minutes } from '@/labs/engine.mjs';
 import s from '@/labs/labs.module.css';
 
 const freshReview=()=>({status:'draft',reason:''});
 const splitNames={development:'Development',assessment:'Assessment'};
 const profileNames={outcome:'Outcome only', 'interpretation-and-outcome':'Interpretation and outcome'};
-function save(name,object) {
-  const url=URL.createObjectURL(new Blob([JSON.stringify(object,null,2)],{type:'application/json'}));
+function save(name,text) {
+  const url=URL.createObjectURL(new Blob([text],{type:'application/json'}));
   const link=document.createElement('a');
   link.href=url;link.download=name;link.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -67,7 +67,7 @@ export default function DatasetStudio() {
     catch(error){setReport(null);setStatus(error.message);}
   }
   function downloadDataset() {
-    try {save('calendar-eval-dataset.json',validateDataset(spec));setStatus('Dataset downloaded.');}
+    try {save('calendar-eval-dataset.json',serializeDataset(spec));setStatus('Dataset downloaded.');}
     catch(error){setStatus(error.message);}
   }
   async function upload(e) {
@@ -129,7 +129,7 @@ export default function DatasetStudio() {
         <div className={s.buttons}>
           <button type="button" className={s.primary} onClick={run}>Run dataset checks</button>
           <button type="button" onClick={downloadDataset}>Download dataset JSON</button>
-          <button type="button" disabled={!report} onClick={()=>save('calendar-eval-report.json',report)}>Download result JSON</button>
+          <button type="button" disabled={!report} onClick={()=>save('calendar-eval-report.json',JSON.stringify(report,null,2))}>Download result JSON</button>
         </div>
         <label>Import a dataset JSON file<input type="file" accept=".json,application/json" onChange={upload}/></label>
         <p role="status">{status}</p>

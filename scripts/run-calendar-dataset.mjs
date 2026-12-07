@@ -1,5 +1,5 @@
 import { constants, openSync, fstatSync, readSync, closeSync } from 'node:fs'
-import { importDataset, maxBytes, runDataset, sampleDataset } from '../src/labs/dataset-studio.mjs'
+import { importDataset, maxBytes, runDataset, sampleDataset, serializeDataset } from '../src/labs/dataset-studio.mjs'
 
 function readLimited(file) {
   const fd=openSync(file,constants.O_RDONLY|constants.O_NONBLOCK)
@@ -20,7 +20,7 @@ function readLimited(file) {
 
 try {
   const [command,file,...extra]=process.argv.slice(2)
-  if(command==='--example'&&!file) console.log(JSON.stringify(sampleDataset(),null,2))
+  if(command==='--example'&&!file) process.stdout.write(serializeDataset(sampleDataset()))
   else if(command==='--help'&&!file) console.log('Usage: node scripts/run-calendar-dataset.mjs --example | --run dataset.json')
   else if(command==='--run'&&file&&!extra.length) {
     const report=runDataset(importDataset(readLimited(file)))

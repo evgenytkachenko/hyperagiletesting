@@ -12,6 +12,21 @@ const cleanText = (x, limit) => typeof x === 'string' && x.trim().length > 0 && 
 const origin = 'Authored synthetic fixture'
 const work = () => [...WORK]
 
+// Check the reference independently of the candidate scheduler. Each free gap
+// contributes at most one earliest eligible grid start to the feasibility test.
+function hasReferenceSlot({start,finish,duration},busy) {
+  let freeStart=Math.max(WORK[0],start ? minutes(start) : WORK[0])
+  const latestFinish=Math.min(WORK[1],finish ? minutes(finish) : WORK[1])
+  const fits=freeEnd=>Math.ceil(freeStart/5)*5+duration<=freeEnd
+  for(const [a,b] of busy) {
+    if(b<=freeStart) continue
+    if(fits(Math.min(a,latestFinish))) return true
+    freeStart=Math.max(freeStart,b)
+    if(freeStart>=latestFinish) return false
+  }
+  return fits(latestFinish)
+}
+
 function normalizeRow(row) {
   if (!isObj(row) || typeof row.id !== 'string' || !slug.test(row.id) || typeof row.family !== 'string' || !slug.test(row.family)) {
     throw new Error('Use lowercase letters, numbers and hyphens for the case ID and family (max 40 characters).')
@@ -34,9 +49,13 @@ function normalizeRow(row) {
       (review.status==='reviewed' && !cleanText(review.reason,500))) {
     throw new Error(row.id + ': a reviewed reference needs a reason (max 500 characters).')
   }
+  const busy=row.busy.map(x=>[...x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1])
+  if (review.status==='reviewed' && e.proposals && !hasReferenceSlot(e,busy)) {
+    throw new Error(row.id + ': the reference requires a suggestion, but no free slot fits the duration and window. Adjust the expectation before marking it reviewed.')
+  }
   if (typeof row.artifact!=='string'||row.artifact.length>2000) throw new Error(row.id + ': supply response text of at most 2,000 characters.')
   return {
-    id:row.id,family:row.family,split:row.split,request:row.request.trim(),busy:row.busy.map(x=>[...x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]),
+    id:row.id,family:row.family,split:row.split,request:row.request.trim(),busy,
     expected:{start:e.start,finish:e.finish,duration:e.duration,proposals:e.proposals},
     artifact:row.artifact,review:{status:review.status,reason:review.reason.trim()},
   }
@@ -54,6 +73,11 @@ export function validateDataset(input) {
   const spec=dataset(rows,input.profile)
   if (new TextEncoder().encode(JSON.stringify(spec)).length>maxBytes) throw new Error('Dataset exceeds 64 KiB.')
   return spec
+}
+
+// Download the same canonical bytes that were checked against the import cap.
+export function serializeDataset(input) {
+  return JSON.stringify(validateDataset(input))
 }
 
 export function importDataset(text) {

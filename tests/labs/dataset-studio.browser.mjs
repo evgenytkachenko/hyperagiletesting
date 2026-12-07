@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import {spawnSync} from 'node:child_process'
 import {readFile} from 'node:fs/promises'
+import { sampleDataset, serializeDataset } from '../../src/labs/dataset-studio.mjs'
 const {chromium}=await import(process.env.LAB_PLAYWRIGHT??'playwright-core')
 const binary=process.env.LAB_CHROMIUM?(await import(process.env.LAB_CHROMIUM)).default:null
 const browser=await chromium.launch({headless:true,args:binary?.args??['--no-sandbox'],
@@ -59,7 +60,30 @@ try {
   await visible('Dataset inputs loaded. Run the checks to recompute all results.')
   await run();await visible('practice-1 · Draft, not counted')
   assert.deepEqual((await download('Download result JSON')).body,report.body)
+  const starter=sampleDataset(), row=starter.rows[0]
+  const near=serializeDataset({...starter,rows:Array.from({length:40},(_,i)=>({...row,id:'near-'+i,artifact:row.artifact.padEnd(1100,' ')}))})
+  const input=page.getByLabel(/Import a dataset JSON file/)
+  await input.setInputFiles({name:'near.json',mimeType:'application/json',buffer:Buffer.from(near)})
+  await button('near-39').waitFor()
+  const saved=await download('Download dataset JSON')
+  const downloadedBytes=await readFile(saved.path)
+  assert.equal(downloadedBytes.toString(),near)
+  await button('Reset starter cases').press('Enter')
+  await input.setInputFiles({name:'round-trip.json',mimeType:'application/json',buffer:downloadedBytes})
+  await button('near-39').waitFor()
+  await run();await visible('near-39 · PASS')
+  const nearReport=await download('Download result JSON')
+  const nearCLI=spawnSync(process.execPath,['scripts/run-calendar-dataset.mjs','--run',saved.path],{encoding:'utf8'})
+  assert.equal(nearCLI.status,0,nearCLI.stderr)
+  assert.deepEqual(JSON.parse(nearCLI.stdout),nearReport.body)
+
+  await button('Reset starter cases').press('Enter')
+  await page.getByLabel('Latest permitted finish').fill('15:30')
+  await page.getByLabel(/Why are these expectations right/).fill('A short availability window.')
+  await button('Mark label reviewed').press('Enter')
+  await page.getByRole('status').filter({hasText:'no free slot fits'}).waitFor()
+  await page.getByText(/Label:.*Draft, excluded from counts/).waitFor()
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
   assert.deepEqual(requests,[]);assert.deepEqual(external,[]);assert.deepEqual(errors,[])
-  console.log('PASS: keyboard/mobile and offline dataset workflow; split block; labels reviewed and invalidated; browser/CLI parity; imported scores ignored.')
+  console.log('PASS: keyboard/mobile and offline dataset workflow; split block; labels reviewed and invalidated; browser/CLI parity and near-cap round-trip; impossible labels stay draft; imported scores ignored.')
 } finally {await browser.close()}

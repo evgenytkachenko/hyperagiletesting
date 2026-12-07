@@ -4,7 +4,7 @@ import {spawnSync} from 'node:child_process'
 import {mkdtempSync, writeFileSync, rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
-import {dataset, importDataset, runDataset, sampleDataset, validateDataset} from '../../src/labs/dataset-studio.mjs'
+import {dataset, importDataset, runDataset, sampleDataset, serializeDataset, validateDataset} from '../../src/labs/dataset-studio.mjs'
 
 test('profile isolates a supported or invented constraint without changing observed slots',()=>{
   const spec=sampleDataset()
@@ -88,4 +88,29 @@ test('CLI uses the identical engine, stable ordering, and separate exit codes fo
     writeFileSync(file,JSON.stringify({...spec,schemaVersion:2}))
     assert.equal(cli().status,2)
   }finally{rmSync(dir,{recursive:true,force:true})}
+})
+
+test('near-limit accepted datasets serialize to the same bytes accepted on reimport',()=>{
+  const spec=sampleDataset(),row=spec.rows[0]
+  const rows=Array.from({length:40},(_,i)=>({...row,id:'near-'+i,artifact:row.artifact.padEnd(1100,' ')}))
+  const input={...spec,rows}
+  const pretty=JSON.stringify(validateDataset(input),null,2)
+  assert.ok(Buffer.byteLength(pretty)>65536)
+  assert.throws(()=>importDataset(pretty),/64 KiB/)
+  const compact=serializeDataset(input)
+  assert.ok(Buffer.byteLength(compact)>56000 && Buffer.byteLength(compact)<=65536)
+  assert.deepEqual(importDataset(compact),validateDataset(input))
+})
+
+test('reviewed labels requiring a slot need a feasible free gap but drafts stay editable',()=>{
+  const [row]=sampleDataset().rows
+  const make=(start,finish,busy=[],proposals=true)=>({...row,busy,expected:{start,finish,duration:45,proposals}})
+  const impossible=make('15:00','15:30')
+  assert.throws(()=>validateDataset(dataset([impossible])),/no free slot fits/)
+  assert.throws(()=>validateDataset(dataset([make('15:01','15:46')])),/no free slot fits/)
+  assert.throws(()=>validateDataset(dataset([make('15:00','16:30',[[947,960],[930,945],[900,935]])])),/no free slot fits/)
+  assert.doesNotThrow(()=>validateDataset(dataset([make('15:00','15:45')])))
+  assert.doesNotThrow(()=>validateDataset(dataset([make('15:00','16:45',[[930,960],[900,940]])])))
+  assert.doesNotThrow(()=>validateDataset(dataset([{...impossible,review:{status:'draft',reason:''}}])))
+  assert.doesNotThrow(()=>validateDataset(dataset([make('15:00','15:30',[],false)])))
 })
