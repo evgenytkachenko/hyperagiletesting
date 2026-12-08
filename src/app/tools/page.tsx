@@ -57,6 +57,7 @@ const paths = [
    ["Build and review an eval dataset","/tools/calendar-datasets"],
    ["Investigate a dashboard drop","/tools/eval-monitoring"],
    ["Turn an eval into a decision brief","/tools/eval-evidence-handoff"],
+   ["Compare AI spend per verified task","/tools/eval-evidence-handoff#cost-per-task"],
   ],
  },
  {
