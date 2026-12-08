@@ -1,0 +1,55 @@
+.hero { background:linear-gradient(120deg,#111a20 42%,#1b3638); color:#fff; border-bottom:4px solid #80cbb4 }
+.hero h1 { font-size:clamp(2.35rem,7vw,4.7rem); line-height:1.05; margin:.5rem 0; letter-spacing:-.055em; font-weight:730 }
+.back { display:inline-flex; align-items:center; min-height:44px; margin-bottom:.75rem; color:#adf1d8; text-decoration:underline; text-underline-offset:4px }
+.eyebrow { font-size:.75rem; font-weight:800; text-transform:uppercase; letter-spacing:.13em; color:#386b60 }
+.hero .eyebrow { color:#94d3c1 }
+.intro { color:#e3eee9; max-width:59ch; font-size:1.12rem; margin:.8rem 0 }
+.meta { color:#b9d4cd; font-size:.84rem }
+.lab { display:grid; gap:1.1rem; margin:0 auto; max-width:72rem; color:#172c29 }
+.panel { padding:clamp(1rem,2.8vw,1.6rem); border:1px solid #cbd8d2; border-radius:1rem; background:#fff }
+.sectionHead,.controls,.downloads { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem }
+.sectionHead { justify-content:space-between }
+.panel h2 { font-size:clamp(1.5rem,4vw,2rem); line-height:1.15; letter-spacing:-.025em; font-weight:750; margin:.25rem 0 }
+.panel h3 { font-size:1.25rem; line-height:1.2; margin:.25rem 0; font-weight:750 }
+.sub { color:#435b55; font-size:.9rem; margin:.45rem 0 .9rem }
+.build { display:flex; align-items:center; flex-wrap:wrap; gap:.4rem; font-size:.82rem; font-weight:650 }
+.surfaces,.investigate,.form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem }
+.surfaces { margin:.65rem 0 }
+.board,.handheld,.snapshot,.verdict { border:1px solid #ccdad3; border-radius:.8rem; padding:1rem; min-width:0 }
+.board { background:#f0f7f3 }
+.handheld { background:#f9f7ee }
+.parcel { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.45rem; padding:.55rem 0; border-bottom:1px solid #b5c8bf; margin-top:.55rem }
+.parcel span,.tag { font-family:monospace; font-size:.83rem }
+.tag { padding:.32rem .55rem; background:#eef6f2; border-radius:.35rem }
+.primary,.secondary,.form select,.build select { min-height:44px; max-width:100%; border:1px solid #66897d; border-radius:.45rem; padding:.42rem .7rem; font-weight:690 }
+.primary { color:white; background:#15594a; border-color:#15594a }
+.secondary,.build select,.form select { color:#193d33; background:#fff }
+.primary:enabled:hover { background:#0d4237 }
+.secondary:enabled:hover { background:#e6f1eb }
+.lab button:disabled { cursor:default; color:#566660; background:#edf0ef; border-color:#b9c7c1 }
+.lab :is(button,a,select,summary):focus-visible { outline:3px solid #107968; outline-offset:3px }
+.lab button:enabled,.hint summary { cursor:pointer }
+.hint { margin-top:.65rem; color:#385a51; max-width:75ch; font-size:.9rem }
+.hint summary { padding:.55rem 0; font-weight:680 }
+.hint p { margin:.2rem 0 0 }
+.empty { padding:1rem; background:#f0f7f3; border-radius:.55rem; color:#435b55 }
+.timeline { list-style:none; padding:.15rem; margin:0; display:grid; align-content:start; gap:.4rem; max-height:20rem; overflow:auto }
+.trace { width:100%; text-align:left; border:1px solid #ccdad3; border-radius:.45rem; padding:.48rem .65rem; background:#fff; display:grid }
+.trace span { color:#435b55; font-size:.73rem; font-weight:680 }
+.trace[aria-pressed="true"] { border-color:#15594a; box-shadow:inset 3px 0 #15594a; background:#eaf5ef }
+.snapshot { background:#f8fbf9 }
+.snapshot dl { margin:.75rem 0 }
+.snapshot dl div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.35rem; padding:.34rem 0; border-bottom:1px solid #d4dfda }
+.snapshot dd { font-weight:720; margin:0 }
+.form { grid-template-columns:1.4fr 1fr 1fr; margin-bottom:1rem }
+.form label { font-weight:680; min-width:0 }
+.form select { display:block; width:100%; margin-top:.25rem }
+.results { margin-top:1rem; border-top:1px solid #ccdad3; padding-top:1rem }
+.results > p:not(.sub) { margin:.4rem 0 .65rem }
+.verdict { background:#f8fbf9 }
+.verdict strong { margin-left:.5rem; font-family:monospace }
+.pass { color:#196047 }
+.fail { color:#96382d }
+.downloads a { display:inline-flex; min-height:44px; align-items:center; text-decoration:underline; text-underline-offset:4px; color:#185c4d }
+.sr { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; white-space:nowrap }
+@media(max-width:640px) { .surfaces,.investigate,.form { grid-template-columns:1fr } .timeline { max-height:12rem } }

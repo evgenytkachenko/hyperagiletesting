@@ -48,6 +48,7 @@ export default function MissionsPage() {
           </li>)}
         </ol>
       </section>
+      <aside className="rounded-xl border border-paper-line bg-paper-dim p-5"><p className="font-semibold">Want to produce the evidence yourself?</p><a className={link} href="/labs/vanishing-delivery">Operate the dispatch app in the Failure Lab →</a></aside>
       <section aria-labelledby="migration-mission" className="rounded-xl border border-paper-line bg-white p-5">
         <p className="text-xs font-semibold uppercase tracking-wide text-ink-700">Mission 02 / Data migration</p>
         <h2 id="migration-mission" className="mt-2 font-serif text-2xl font-semibold">Same Count, Wrong Data</h2>

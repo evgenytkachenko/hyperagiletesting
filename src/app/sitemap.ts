@@ -26,6 +26,7 @@ const routes = [
   "/missions/twenty-minute-release",
   "/missions/same-count-wrong-data",
   "/labs/trust-calendar",
+  "/labs/vanishing-delivery",
   "/tools",
   "/tools/release-workspace",
   "/tools/qe-simulator",

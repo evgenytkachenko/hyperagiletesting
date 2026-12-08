@@ -21,12 +21,15 @@ export default function Labs(){
     <JsonLd data={breadcrumbJsonLd([{name:"Home",path:"/"},{name:"Labs",path:"/labs"}])}/>
     <div className={s.hero}><div><span className={s.kicker}>Practice quality engineering</span><h1>Hyper-Agile Labs</h1>
     <p>Choose a release challenge or inspect what an AI system actually understood. Run the checks, see what they miss, and improve them.</p>
-    <a className={s.primary} href="/companion/break-green-build">Play Break the Green Build</a>
+    <a className={s.primary} href="/labs/vanishing-delivery">Open The Vanishing Delivery</a>
+    <p><a href="/companion/break-green-build">Play Break the Green Build</a></p>
     <p><a href="/labs/trust-calendar#L01">Start with Trust Calendar instead</a></p>
     <p className={s.meta}>Runs in your browser. No account, model download, or API key.</p></div>
     <aside className={s.heroTrace}><span className={s.kicker}>What you will investigate</span><h2>A usable slot. An interpretation error.</h2>
     <div><span>Requested</span><strong>Finish by 15:00</strong></div><div><span>Model artifact</span><strong>Start at 15:00</strong></div>
     <div><span>Calendar rule</span><strong>Correct the deadline</strong></div><p>Check the original interpretation and the computed outcome separately.</p></aside></div>
+    <h2>Failure Lab</h2>
+    <div className={s.libraryGrid}><article className={s.card}><div><span className={s.kicker}>Operate, investigate, verify</span><h3>The Vanishing Delivery</h3><p>Operate a dispatch board and a driver’s handheld. Replay the sync, pin the evidence, and take home an executable regression test.</p></div><a href="/labs/vanishing-delivery">Open the dispatch desk</a></article></div>
     <h2>Start the Trust Calendar labs</h2>
     <p>Try these three short labs in order. You’ll inspect the evidence, compare repeated runs, and write a check of your own.</p>
     <div className={s.libraryGrid}>{startingPath.map(labCard)}</div>
