@@ -1,0 +1,23 @@
+{
+  "schema": "haq-release-evidence-v1",
+  "required": [
+    {"id": "checkout.serial-retry", "target": "http-loopback"},
+    {"id": "checkout.confirmation", "target": "chromium-desktop"},
+    {"id": "checkout.keyboard-flow", "target": "chromium-keyboard"},
+    {"id": "checkout.resume", "target": "android-device"}
+  ],
+  "baseline": {
+    "revision": "8de806219796bf4fe09c1869318185c085676282",
+    "checks": [
+      {"id": "checkout.serial-retry", "target": "http-loopback", "revision": "8de806219796bf4fe09c1869318185c085676282", "status": "passed"}
+    ]
+  },
+  "candidate": {
+    "revision": "practice-candidate",
+    "checks": [
+      {"id": "checkout.serial-retry", "target": "http-loopback", "revision": "8de806219796bf4fe09c1869318185c085676282", "status": "passed"},
+      {"id": "checkout.confirmation", "target": "chromium-desktop", "revision": "practice-candidate", "status": "passed"},
+      {"id": "checkout.keyboard-flow", "target": "chromium-keyboard", "revision": "practice-candidate", "status": "skipped"}
+    ]
+  }
+}

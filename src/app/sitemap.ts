@@ -28,6 +28,8 @@ const routes = [
   "/tools/qe-simulator",
   "/tools/threshold-lab",
   "/tools/test-design-lab",
+  "/tools/green-test-trap",
+  "/tools/release-evidence-diff",
   "/tools/automation-strategy",
   "/tools/eval-evidence-handoff",
   "/tools/calendar-datasets",

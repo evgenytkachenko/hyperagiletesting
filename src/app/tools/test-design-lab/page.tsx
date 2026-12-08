@@ -17,6 +17,7 @@ export default function Page() {
         <h1 className="mt-4 font-serif text-4xl font-semibold sm:text-5xl">{title}</h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-mist-300">The checkout team is changing its shipping rules. What’s the smallest set of checks you’d trust to catch a bad fee? Build a suite, then run it against a correct implementation and six deliberately broken versions.</p>
         <p className="mt-4 text-sm text-mist-300">Fictional example · Exercises run locally · No model or account needed</p>
+        <a href="/tools/green-test-trap" className="mt-4 inline-flex min-h-11 items-center font-semibold text-gold-400 underline underline-offset-4">Try a test that passes for the wrong reason</a>
       </Container>
     </section>
     <Container className="py-10 sm:py-12"><Workspace/></Container>

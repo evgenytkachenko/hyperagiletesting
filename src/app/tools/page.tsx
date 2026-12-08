@@ -42,6 +42,7 @@ const paths = [
   links: [
    ["Reproduce a checkout retry failure","/companion/checkout#run-checkout"],
    ["Try the Test Design Lab","/tools/test-design-lab"],
+   ["Find the assumption behind a green test","/tools/green-test-trap"],
    ["Plan a test automation strategy","/tools/automation-strategy"],
    ["Track tool releases and upgrade checks","/signals"],
   ],
@@ -66,6 +67,7 @@ const paths = [
   links: [
    ["Run the Incident Room tabletop","/tools/incident-room"],
    ["Review a sample release","/tools/release-workspace"],
+   ["Compare evidence across builds","/tools/release-evidence-diff"],
    ["Try the framework self-assessment","/tools/maturity-assessment"],
   ],
  },

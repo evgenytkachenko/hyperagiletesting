@@ -52,6 +52,7 @@ export function CheckoutHttpEvidence() {
         <a className={link} href="https://github.com/evgenytkachenko/hyperagiletesting/actions/runs/47910453992/attempts/2">See the successful Pages run</a>
         <a className={link} href="https://github.com/evgenytkachenko/hyperagiletesting/blob/8de806219796bf4fe09c1869318185c085676282/tests/companion/checkout-http.test.mjs">Read the test at that commit</a>
       </div>
+      <p className="mt-2 text-sm text-ink-700"><a className={link} href="/tools/release-evidence-diff">Try this receipt against a different build</a> in the Release Evidence Diff.</p>
     </aside>
   </Section>;
 }

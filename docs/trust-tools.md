@@ -71,3 +71,10 @@ node scripts/compare-eval-runs.cjs --gate --require-clean-candidate baseline.jso
 ```
 
 Exit 0 means neither selected check blocked. A clean candidate alone cannot detect missing baseline cases. Neither check is release approval or a claim that the evals cover the product.
+
+## Two ways a green result can mislead
+
+- [Green Test Trap](/tools/green-test-trap) tests the expectation itself. An order was placed on day 0 and delivered on day 5. A return request on day 33 is 28 days after delivery. If the customer has 30 days **from delivery**, it must be eligible. A normal-looking boolean, or a fast component test against a fake, doesn't establish what the service actually does.
+- [Release Evidence Diff](/tools/release-evidence-diff) tests whether a report applies to the exact release under review. Use Checkout v27's historical HTTP replay as a reference, then compare with a separate fictional candidate. A genuine result for the older build is useful context, not a substitute for checking the candidate.
+
+In a team exercise, start by naming the customer promise. Then ask what signal would disprove it and which candidate, environment, or device the signal actually covers. A missing or skipped check stays visible as a gap. Neither exercise deploys software or calls a model.
