@@ -19,6 +19,7 @@ export default function MissionsPage() {
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-mist-300">Step into a release review. Choose what to verify, see what the evidence actually says, and make a decision you can explain.</p>
           <a href="/missions/twenty-minute-release" className="mt-6 inline-flex min-h-11 items-center rounded-lg bg-gold-400 px-5 py-2 font-semibold text-charcoal-950 hover:bg-gold-300">Play The 20-Minute Release →</a>
           <p className="mt-2 text-sm text-mist-300">About 5 minutes solo · No account · Replay anytime</p>
+          <a href="/missions/same-count-wrong-data" className="mt-2 inline-flex min-h-11 items-center font-semibold text-gold-300 underline underline-offset-4">Play Same Count, Wrong Data</a>
         </div>
         <div className="rounded-2xl border border-charcoal-line bg-charcoal-900 p-5 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-charcoal-line pb-4">
@@ -46,6 +47,12 @@ export default function MissionsPage() {
             <p className="text-xs font-semibold uppercase tracking-wider text-ink-700">0{i+1}</p><h3 className="mt-2 font-serif text-xl font-semibold">{name}</h3><p className="mt-2 text-sm text-ink-700">{body}</p>
           </li>)}
         </ol>
+      </section>
+      <section aria-labelledby="migration-mission" className="rounded-xl border border-paper-line bg-white p-5">
+        <p className="text-xs font-semibold uppercase tracking-wide text-ink-700">Mission 02 / Data migration</p>
+        <h2 id="migration-mission" className="mt-2 font-serif text-2xl font-semibold">Same Count, Wrong Data</h2>
+        <p className="mt-2 max-w-prose">Both systems say 100. Decide which checks would tell you whether the same customer pickups made it across.</p>
+        <a className={link} href="/missions/same-count-wrong-data">Play the migration mission</a>
       </section>
       <section className="grid gap-4 sm:grid-cols-2" aria-labelledby="practice-debrief">
         <article className="rounded-xl border border-paper-line bg-paper-dim p-5">

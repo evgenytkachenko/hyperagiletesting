@@ -24,6 +24,7 @@ const routes = [
   "/labs",
   "/missions",
   "/missions/twenty-minute-release",
+  "/missions/same-count-wrong-data",
   "/labs/trust-calendar",
   "/tools",
   "/tools/release-workspace",
