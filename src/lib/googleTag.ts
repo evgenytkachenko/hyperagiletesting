@@ -38,7 +38,7 @@ export const blockedTimeZones = [
 
 /** Inline script: skips local-analysis pages and blocked regions before any external request. */
 export const googleTagLoader = `(function () {
-  if (/^\\/(?:labs|tools|companion|courses|signals|missions)(?:\\/|\\.html$|$)/.test(location.pathname)) return;
+  if (/^\\/(?:practice|labs|tools|companion|courses|signals|missions)(?:\\/|\\.html$|$)/.test(location.pathname)) return;
   var tz;
   try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
   if (!tz || ${JSON.stringify(blockedTimeZones)}.indexOf(tz) !== -1) return;

@@ -36,7 +36,7 @@ test('marketing tag never injects on companion canonical routes or aliases', () 
     }, window: {gtag: () => {}}, gtag: () => {} });
     return n;
   }
-  for (const route of [...routes, '/labs', '/tools', '/courses', '/missions', '/missions/twenty-minute-release']) {
+  for (const route of [...routes, '/practice', '/labs', '/tools', '/courses', '/missions', '/missions/twenty-minute-release']) {
     for (const path of [route, route + '/', route + '.html']) assert.equal(requested(path), 0, path);
   }
   assert.equal(requested('/book'), 1, 'Keep existing marketing behavior on the book page');
@@ -44,4 +44,23 @@ test('marketing tag never injects on companion canonical routes or aliases', () 
 
 test('Tools hub supports the shared trailing-slash URL', () => {
   assert.ok(labRouteAliases.includes('tools'));
+});
+
+test('Practice replaces standalone practice sections in the primary navigation', () => {
+  const config = read('src/lib/config.ts');
+  const nav = config.split('export const primaryNav:')[1].split('];')[0];
+  assert.deepEqual([...nav.matchAll(/href: "([^"]+)"/g)].map((entry) => entry[1]), [
+    '/book', '/framework', '/practice', '/speaking', '/about',
+  ]);
+  const practice = read('src/app/practice/page.tsx');
+  assert.ok(labRouteAliases.includes('practice'));
+  assert.ok(read('src/app/sitemap.ts').includes('"/practice"'));
+  for (const old of ['/companion', '/labs', '/missions', '/in-practice', '/tools', '/courses']) {
+    assert.ok(practice.includes('href: "'+old+'"'), old);
+    assert.ok(read('src/app'+old+'/page.tsx').length > 0, old);
+  }
+  for (const id of ['try-a-lab', 'work-through-a-case', 'use-it-with-your-team']) {
+    assert.ok(practice.includes('id: "'+id+'"'), id);
+    assert.ok(read('src/app/page.tsx').includes('/practice#'+id), id);
+  }
 });

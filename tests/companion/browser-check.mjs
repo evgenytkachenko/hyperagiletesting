@@ -35,9 +35,12 @@ async function download(target){
 try{
   await open('/');
   await page.evaluate(()=>window.__previousPageMarker=true);
-  await page.getByRole('link',{name:'Try the Book Companion',exact:true}).click();
-  await page.waitForURL('**/companion');
+  await page.getByRole('navigation',{name:'Primary'}).getByRole('link',{name:'Practice',exact:true}).click();
+  await page.waitForURL(/\/practice\/?$/);
   assert.equal(await page.evaluate(()=>window.__previousPageMarker),undefined,'marketing page must use full navigation');
+  await main.getByRole('heading',{name:'Practice',level:1}).waitFor();
+  await main.getByRole('link',{name:'Open the Book Companion',exact:true}).click();
+  await page.waitForURL(/\/companion\/?$/);
   await main.getByRole('heading',{name:'Bring a change. Leave with a validation plan.'}).waitFor();
   outs.length=0;
   for(const [name,pattern] of [
@@ -88,14 +91,18 @@ try{
   await page.setViewportSize({width:390,height:640});
   await open('/book');
   await page.getByRole('button',{name:'Open menu'}).click();
-  await page.getByRole('dialog',{name:'Site navigation'}).getByRole('link',{name:'Companion',exact:true}).click();
-  await page.waitForURL('**/companion');
+  await page.getByRole('dialog',{name:'Site navigation'}).getByRole('link',{name:'Practice',exact:true}).click();
+  await page.waitForURL(/\/practice\/?$/);
+  await main.getByRole('navigation',{name:'Practice paths'}).getByRole('link',{name:/Use it with your team/}).click();
+  await page.waitForURL(/\/practice\/?#use-it-with-your-team$/);
+  await main.getByRole('link',{name:'Open the Book Companion',exact:true}).click();
+  await page.waitForURL(/\/companion\/?$/);
   await main.getByRole('heading',{name:'Bring a change. Leave with a validation plan.'}).waitFor();
   // The book can load the existing ad tag; test subsequent companion pages separately.
   outs.length=0;
   for(const width of [390,1024]){
     await page.setViewportSize({width,height:860});
-    for(const path of ['/companion/','/companion/plan/','/companion/checkout/','/companion/challenge/']){
+    for(const path of ['/practice/','/companion/','/companion/plan/','/companion/checkout/','/companion/challenge/']){
       await open(path);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),path+' at '+width);
       if(width===390&&process.env.COMPANION_AXE){

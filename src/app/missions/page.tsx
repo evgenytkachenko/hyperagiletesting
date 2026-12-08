@@ -14,6 +14,7 @@ export default function MissionsPage() {
     <header className="overflow-hidden bg-charcoal-950 text-paper">
       <Container className="grid gap-10 py-14 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-center">
         <div>
+          <a href="/practice#work-through-a-case" className="mb-3 inline-flex min-h-11 items-center text-sm font-semibold text-gold-300 underline underline-offset-4">← Practice</a>
           <p className="text-xs font-bold uppercase tracking-widest text-gold-400">Hyper-Agile Testing / Playable case studies</p>
           <h1 className="mt-4 font-serif text-5xl font-semibold sm:text-6xl">Quality Missions</h1>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-mist-300">Step into a release review. Choose what to verify, see what the evidence actually says, and make a decision you can explain.</p>

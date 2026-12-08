@@ -19,7 +19,7 @@ const labCard = (lesson: (typeof included)[number]) => <article className={s.car
 export default function Labs(){
   return <section className={s.landing}>
     <JsonLd data={breadcrumbJsonLd([{name:"Home",path:"/"},{name:"Labs",path:"/labs"}])}/>
-    <div className={s.hero}><div><span className={s.kicker}>Practice quality engineering</span><h1>Hyper-Agile Labs</h1>
+    <div className={s.hero}><div><p><a href="/practice#try-a-lab">← Practice</a></p><span className={s.kicker}>Practice quality engineering</span><h1>Hyper-Agile Labs</h1>
     <p>Choose a release challenge or inspect what an AI system actually understood. Run the checks, see what they miss, and improve them.</p>
     <a className={s.primary} href="/labs/vanishing-delivery">Open The Vanishing Delivery</a>
     <p><a href="/companion/break-green-build">Play Break the Green Build</a></p>

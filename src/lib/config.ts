@@ -89,13 +89,15 @@ export type NavItem = {
   subordinate?: boolean;
 };
 
+/** Landing page and existing destinations that belong to Practice. */
+export const practiceSections = [
+  "/practice", "/companion", "/in-practice", "/labs", "/missions", "/tools", "/courses",
+] as const;
+
 export const primaryNav: NavItem[] = [
   { label: "Book", href: "/book" },
-  { label: "Companion", href: "/companion" },
   { label: "Framework", href: "/framework" },
-  { label: "In Practice", href: "/in-practice" },
-  { label: "Labs", href: "/labs" },
-  { label: "Missions", href: "/missions" },
+  { label: "Practice", href: "/practice" },
   { label: "Speaking", href: "/speaking" },
   { label: "About", href: "/about" },
 ];
@@ -111,7 +113,7 @@ export const footerGroups: { heading: string; items: NavItem[] }[] = [
     heading: "Site",
     items: [
       { label: "Book", href: "/book" },
-      { label: "Book Companion", href: "/companion" },
+      { label: "Practice", href: "/practice" },
       { label: "Quality Signals", href: "/signals" },
       { label: "Speaking", href: "/speaking" },
       { label: "About", href: "/about" },

@@ -79,6 +79,7 @@ export default function ToolsPage(){
  return <section className={s.page}>
   <JsonLd data={breadcrumbJsonLd([{name:"Home",path:"/"},{name:"Trust Engineering Tools",path:"/tools"}])}/>
   <header className={s.hero}>
+   <p><a href="/practice#use-it-with-your-team" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">← Practice</a></p>
    <span className={s.mark}>Hyper-Agile Quality Engineering · Public beta</span>
    <h1>Trust Engineering Tools</h1>
    <p className={s.description}>Design a test suite, evaluate an AI system, or decide what’s ready to release. Start with a worked example and take the approach back to your team.</p>

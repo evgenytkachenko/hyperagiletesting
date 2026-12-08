@@ -200,9 +200,9 @@ export default function FrameworkPage() {
           informed rather than assumed.
         </p>
         <div className="mt-8">
-          <CtaButton href="/in-practice" variant="secondary">
-            Explore Practical Reference Patterns
-          </CtaButton>
+          <a href="/practice" className="inline-flex min-h-11 items-center rounded-full bg-charcoal-900 px-6 py-3 font-semibold text-paper hover:bg-charcoal-700">
+            Put the framework into practice
+          </a>
         </div>
       </Section>
     </>

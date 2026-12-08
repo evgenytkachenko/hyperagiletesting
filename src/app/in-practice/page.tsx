@@ -154,6 +154,7 @@ export default function InPracticePage() {
         title="From Framework to Working Patterns"
         intro="Explore an implemented browser-agent research project, reference architectures, and published QE skills. These examples apply Hyper-Agile Quality Engineering™ principles while keeping evidence, uncertainty, and human ownership visible."
       >
+        <a href="/practice#work-through-a-case" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-gold-300 underline underline-offset-4">← Practice</a>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-mist-400">
           The research implementation below uses fictional, controlled test
           applications and reports its measured limits. The separate reference

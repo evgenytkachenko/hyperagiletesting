@@ -50,6 +50,7 @@ export default function Courses() {
     <section className="border-b border-charcoal-line bg-charcoal-950 text-paper" aria-labelledby="course-title">
       <Container className="grid gap-8 py-12 sm:py-16 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-center">
         <div>
+          <a href="/practice#try-a-lab" className="mb-3 inline-flex min-h-11 items-center text-sm font-semibold text-gold-300 underline underline-offset-4">← Practice</a>
           <p className="text-xs font-bold uppercase tracking-widest text-gold-400">Course and practice labs</p>
           <h1 id="course-title" className="mt-4 text-pretty font-serif text-4xl font-semibold sm:text-6xl">Become an AI Trust Engineer</h1>
           <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-mist-300">Learn to see what an AI system understood, what it did, and whether those results are good enough for the job.</p>

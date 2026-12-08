@@ -40,6 +40,7 @@ export default function CompanionPage() {
       <section className="border-b border-charcoal-line bg-charcoal-950 text-paper" aria-labelledby="companion-heading">
         <Container className="grid gap-10 py-12 sm:py-16 lg:grid-cols-[1.45fr_1fr] lg:items-center">
           <div>
+            <a href="/practice#use-it-with-your-team" className="mb-3 inline-flex min-h-11 items-center text-sm font-semibold text-gold-300 underline underline-offset-4">← Practice</a>
             <p className="text-xs font-bold uppercase tracking-widest text-gold-400">Hyper-Agile Testing · Book Companion</p>
             <h1 id="companion-heading" className="mt-4 max-w-3xl text-pretty font-serif text-4xl font-semibold leading-tight sm:text-5xl">Bring a change. Leave with a validation plan.</h1>
             <p className="mt-5 max-w-xl text-pretty text-lg text-mist-300">
