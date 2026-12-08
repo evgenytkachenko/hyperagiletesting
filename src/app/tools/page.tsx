@@ -65,6 +65,7 @@ const paths = [
   heading: "Lead a quality program",
   detail: "Make an explicit release decision, then decide where your team should invest next.",
   links: [
+   ["Play a release decision mission","/missions"],
    ["Run the Incident Room tabletop","/tools/incident-room"],
    ["Review a sample release","/tools/release-workspace"],
    ["Compare evidence across builds","/tools/release-evidence-diff"],

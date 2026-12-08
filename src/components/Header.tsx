@@ -18,7 +18,7 @@ export function Header() {
         <Wordmark onDark />
         <nav
           aria-label="Primary"
-          className="hidden flex-1 items-center justify-center gap-6 lg:flex xl:gap-8"
+          className="hidden flex-1 items-center justify-center gap-4 lg:flex xl:gap-7"
         >
           {primaryNav.map((item) => (
             <NavLink

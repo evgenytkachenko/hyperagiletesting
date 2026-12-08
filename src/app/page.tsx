@@ -67,7 +67,7 @@ export default function Home() {
                 Learn how to design better tests, evaluate AI systems, and make release decisions you can explain. Practice with labs you can run yourself.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-                <a href="/companion/break-green-build" className="inline-flex min-h-11 items-center rounded-md bg-gold-400 px-4 py-2 font-semibold text-charcoal-950 hover:bg-gold-300">Try the featured lab</a>
+                <a href="/missions" className="inline-flex min-h-11 items-center rounded-md bg-gold-400 px-4 py-2 font-semibold text-charcoal-950 hover:bg-gold-300">Play a mission</a>
                 <a href="/tools" className={linkClassOnDark}>Explore the Engineering Lab</a>
                 <Link href="/book" className={linkClassOnDark}>Explore the book</Link>
                 <a href="/companion/showcase" className={linkClassOnDark}>Project Showcase</a>
@@ -109,15 +109,15 @@ export default function Home() {
       <Section tone="dim" ariaLabelledby="start-heading">
         <div className="grid gap-8 rounded-xl border border-charcoal-line bg-charcoal-900 p-6 text-paper sm:p-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-gold-400">Featured interactive challenge</p>
-            <h2 id="start-heading" className="mt-3 font-serif text-3xl font-semibold sm:text-4xl">Break the Green Build</h2>
-            <p className="mt-3 max-w-xl leading-relaxed text-mist-300">A pickup reservation pipeline is green. Run your checks against three deliberately broken versions and find out what slips through.</p>
-            <a href="/companion/break-green-build" className="mt-4 inline-flex min-h-11 items-center font-semibold text-gold-300 underline underline-offset-4">Play the pickup challenge →</a>
+            <p className="text-xs font-bold uppercase tracking-widest text-gold-400">Featured Quality Mission</p>
+            <h2 id="start-heading" className="mt-3 font-serif text-3xl font-semibold sm:text-4xl">The 20-Minute Release</h2>
+            <p className="mt-3 max-w-xl leading-relaxed text-mist-300">The checkout screen is green. The duplicate-order check passed on yesterday’s build. You have time for two checks before the review.</p>
+            <a href="/missions/twenty-minute-release" className="mt-4 inline-flex min-h-11 items-center font-semibold text-gold-300 underline underline-offset-4">Play the checkout mission →</a>
           </div>
           <ol className="grid gap-3 text-sm text-mist-300">
-            <li><strong className="text-paper">01 · Choose the checks.</strong> Start with a passing smoke test.</li>
-            <li><strong className="text-paper">02 · Run the bad builds.</strong> See what the checks miss.</li>
-            <li><strong className="text-paper">03 · Improve the suite.</strong> Add the checks that make a difference.</li>
+            <li><strong className="text-paper">01 · Choose what to check.</strong> Spend the limited test budget.</li>
+            <li><strong className="text-paper">02 · Make a release call.</strong> See what your evidence can support.</li>
+            <li><strong className="text-paper">03 · Replay.</strong> Compare what changes with a different choice.</li>
           </ol>
         </div>
         <article className="mt-5 grid items-center gap-5 rounded-lg border border-paper-line bg-white p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_auto]">
@@ -131,7 +131,7 @@ export default function Home() {
           <article className="rounded-lg border border-paper-line bg-white p-5 sm:p-6">
             <h3 className="font-serif text-2xl font-semibold text-ink-900">Try a lab</h3>
             <p className="mt-2 text-sm leading-relaxed text-ink-700">Test what an AI assistant understood, or rehearse a rollout when the evidence is incomplete.</p>
-            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm"><a href="/labs" className={linkClass}>AI Trust Labs</a><a href="/tools/eval-project" className={linkClass}>Guided AI eval project</a><a href="/companion/rehearsal" className={linkClass}>Team release rehearsal</a></div>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm"><a href="/labs" className={linkClass}>AI Trust Labs</a><a href="/companion/break-green-build" className={linkClass}>Break the Green Build</a><a href="/tools/eval-project" className={linkClass}>Guided AI eval project</a><a href="/companion/rehearsal" className={linkClass}>Team release rehearsal</a></div>
           </article>
           <article className="rounded-lg border border-paper-line bg-white p-5 sm:p-6">
             <h3 className="font-serif text-2xl font-semibold text-ink-900">Learn the method</h3>
