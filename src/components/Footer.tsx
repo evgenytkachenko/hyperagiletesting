@@ -1,4 +1,4 @@
-import { footerGroups, carunel, book, author, legal, ctaLabels } from "@/lib/config";
+import { aiTrustCourse, footerGroups, carunel, book, author, legal, ctaLabels } from "@/lib/config";
 import { Wordmark } from "./Wordmark";
 
 export function Footer() {
@@ -62,6 +62,11 @@ export function Footer() {
                   className="hover:text-paper"
                 >
                   Carunel LLC
+                </a>
+              </li>
+              <li>
+                <a href={aiTrustCourse.youtubeUrl} className="hover:text-paper">
+                  AI Trust Engineering on YouTube
                 </a>
               </li>
               <li>

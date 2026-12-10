@@ -15,6 +15,11 @@ export const siteConfig = {
   googleTagId: "AW-18364813337",
 } as const;
 
+export const aiTrustCourse = {
+  youtubeUrl: "https://www.youtube.com/playlist?list=PLdPIH6V8uS54",
+  localSetupUrl: "https://github.com/evgenytkachenko/trust-calendar#local-setup",
+} as const;
+
 export const book = {
   title: "Hyper-Agile Testing",
   subtitle: "Delivering Software in an AI-Accelerated World",

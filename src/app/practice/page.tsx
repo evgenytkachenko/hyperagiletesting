@@ -2,6 +2,7 @@ import { Container } from "@/components/Container";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { buildMetadata } from "@/lib/metadata";
+import { aiTrustCourse } from "@/lib/config";
 
 const path = "/practice";
 export const metadata = buildMetadata({
@@ -19,7 +20,8 @@ const paths = [
     more: [
       { title: "Run your first AI eval", href: "/labs/trust-calendar#L01" },
       { title: "Browse the labs", href: "/labs" },
-      { title: "See the AI Trust Engineering course", href: "/courses" },
+      { title: "Watch AI Trust Engineering on YouTube", href: aiTrustCourse.youtubeUrl },
+      { title: "See the course outline and exercises", href: "/courses" },
     ],
   },
   {

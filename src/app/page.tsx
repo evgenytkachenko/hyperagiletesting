@@ -11,7 +11,7 @@ import { Headshot } from "@/components/Headshot";
 import { VortexMotif } from "@/components/VortexMotif";
 import { JsonLd } from "@/components/JsonLd";
 import { bookJsonLd } from "@/lib/jsonld";
-import { book, ctaLabels, author } from "@/lib/config";
+import { aiTrustCourse, book, ctaLabels, author } from "@/lib/config";
 
 export const metadata = buildMetadata({
   title: "Hyper-Agile Testing | Build Confidence in What You Release",
@@ -104,6 +104,35 @@ export default function Home() {
           </div>
         </Container>
       </section>
+
+      <Section id="ai-trust-engineering" size="compact" tone="paper" className="border-b border-paper-line" ariaLabelledby="ai-trust-course-heading">
+        <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-wide text-ink-700">
+              Free YouTube course · Foundations
+            </p>
+            <h2 id="ai-trust-course-heading" className="mt-2 font-serif text-3xl font-semibold text-ink-900">
+              AI Trust Engineering
+            </h2>
+            <p className="mt-3 max-w-2xl text-pretty leading-relaxed text-ink-700">
+              Run your first AI eval, see why the same request can produce different
+              results, and learn how much evidence an eval score gives you.
+              Start with the first three lessons.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:flex-col lg:items-start">
+            <a
+              href={aiTrustCourse.youtubeUrl}
+              className="inline-flex min-h-11 items-center rounded-lg bg-charcoal-950 px-5 py-3 font-semibold text-paper hover:bg-charcoal-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink-900"
+            >
+              Watch the course on YouTube <span aria-hidden="true" className="ml-2">→</span>
+            </a>
+            <a href={aiTrustCourse.localSetupUrl} className={linkClass}>
+              Run Trust Calendar locally
+            </a>
+          </div>
+        </div>
+      </Section>
 
       <Section tone="dim" ariaLabelledby="start-heading">
         <h2 id="start-heading" className="font-serif text-3xl font-semibold text-ink-900 sm:text-4xl">Put it into practice</h2>
