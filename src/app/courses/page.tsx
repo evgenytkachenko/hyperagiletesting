@@ -3,11 +3,12 @@ import { JsonLd } from "@/components/JsonLd";
 import { Section } from "@/components/Section";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { buildMetadata } from "@/lib/metadata";
+import { aiTrustCourse } from "@/lib/config";
 import course from "@/labs/course.json";
 
 export const metadata = buildMetadata({
   title: "AI Trust Engineering Course",
-  description: "Learn how to evaluate AI behavior and decide what the results support. See the course outline and try the hands-on browser exercises.",
+  description: "Build confidence in AI agents with practical evals, guardrails, and safety and governance practices. Watch the growing course and try the hands-on exercises.",
   path: "/courses",
 });
 
@@ -53,8 +54,9 @@ export default function Courses() {
           <a href="/practice#try-a-lab" className="mb-3 inline-flex min-h-11 items-center text-sm font-semibold text-gold-300 underline underline-offset-4">← Practice</a>
           <p className="text-xs font-bold uppercase tracking-widest text-gold-400">Course and practice labs</p>
           <h1 id="course-title" className="mt-4 text-pretty font-serif text-4xl font-semibold sm:text-6xl">Become an AI Trust Engineer</h1>
-          <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-mist-300">Learn to see what an AI system understood, what it did, and whether those results are good enough for the job.</p>
+          <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-mist-300">Build confidence in the AI agents you ship. Start by evaluating what a system understood and what it did. The course will build toward guardrails, agent safety, and governance: what an agent can do, when a person should step in, and what evidence supports a release.</p>
           <p className="mt-3 max-w-2xl leading-relaxed text-mist-300">For quality engineers, developers, and leads who need to evaluate AI features and agent workflows.</p>
+          <a className="mt-4 inline-flex min-h-11 items-center rounded-md bg-gold-400 px-4 py-2 font-semibold text-charcoal-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400" href={aiTrustCourse.youtubeUrl}>Watch the course on YouTube</a>
         </div>
         <div className="rounded-lg border border-charcoal-line bg-charcoal-900 p-5 sm:p-7">
           <p className="text-xs font-bold uppercase tracking-widest text-gold-400">Try it now · Trust Calendar</p>
@@ -72,7 +74,7 @@ export default function Courses() {
 
     <Section tone="dim" size="compact" ariaLabelledby="course-outline">
       <h2 id="course-outline" className="font-serif text-3xl font-semibold">Course outline</h2>
-      <p className="mt-3 max-w-3xl leading-relaxed text-ink-700">The first two modules are outlined below. Links open the browser exercises, not videos. The larger lab library follows its own sequence.</p>
+      <p className="mt-3 max-w-3xl leading-relaxed text-ink-700">Start with the eval topics below. New video lessons go straight into the YouTube course as they’re released. The links in this outline open browser exercises, and the larger lab library follows its own sequence.</p>
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         {modules.map(module => <article key={module.id} className={panel} aria-labelledby={`module-${module.id}`}>
           <p className="text-xs font-bold uppercase tracking-widest text-ink-700">Module {Number(module.id)}</p>

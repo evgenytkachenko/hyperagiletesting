@@ -20,7 +20,7 @@ const paths = [
     more: [
       { title: "Run your first AI eval", href: "/labs/trust-calendar#L01" },
       { title: "Browse the labs", href: "/labs" },
-      { title: "Watch AI Trust Engineering on YouTube", href: aiTrustCourse.youtubeUrl },
+      { title: "Watch the AI Trust Engineering course", href: aiTrustCourse.youtubeUrl },
       { title: "See the course outline and exercises", href: "/courses" },
     ],
   },

@@ -109,15 +109,15 @@ export default function Home() {
         <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>
             <p className="text-sm font-semibold uppercase tracking-wide text-ink-700">
-              Free YouTube course · Foundations
+              Free YouTube course · New lessons added as they’re released
             </p>
             <h2 id="ai-trust-course-heading" className="mt-2 font-serif text-3xl font-semibold text-ink-900">
               AI Trust Engineering
             </h2>
             <p className="mt-3 max-w-2xl text-pretty leading-relaxed text-ink-700">
-              Run your first AI eval, see why the same request can produce different
-              results, and learn how much evidence an eval score gives you.
-              Start with the first three lessons.
+              Build confidence in the AI agents you ship. Start with practical evals,
+              then explore guardrails that limit what agents can do and safety and
+              governance practices that help teams decide when human review is needed.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:flex-col lg:items-start">
