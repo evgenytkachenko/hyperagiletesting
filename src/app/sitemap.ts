@@ -28,6 +28,8 @@ const routes = [
   "/missions/same-count-wrong-data",
   "/labs/trust-calendar",
   "/labs/vanishing-delivery",
+  "/labs/retail/inventory",
+  "/labs/retail/renewal",
   "/tools",
   "/tools/release-workspace",
   "/tools/qe-simulator",
