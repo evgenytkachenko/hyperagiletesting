@@ -74,7 +74,7 @@ export default function Casebook() {
           <h2 className="font-serif text-3xl font-semibold">About the agents</h2>
           <p className="mt-3 leading-relaxed text-mist-300">The reports describe real events. The exercises, thresholds and sample records are independent teaching examples. Each agent follows fixed rules in your browser. No model, upload or production access is required.</p>
           <div className="mt-3 flex flex-wrap gap-x-6 text-sm font-semibold text-gold-300">
-            <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="https://github.com/evgenytkachenko/hyper-agile-quality-agents">Get all seven agents on GitHub →</a>
+            <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="https://github.com/evgenytkachenko/hyper-agile-quality-agents">Explore the agent kit on GitHub →</a>
             <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="#index">Back to cases ↑</a>
           </div>
         </div>

@@ -56,6 +56,12 @@ export default function MissionsPage() {
         <p className="mt-2 max-w-prose">Both systems say 100. Decide which checks would tell you whether the same customer pickups made it across.</p>
         <a className={link} href="/missions/same-count-wrong-data">Play the migration mission</a>
       </section>
+      <section aria-labelledby="refund-mission" className="rounded-xl border border-charcoal-line bg-charcoal-900 p-5 text-paper sm:p-7">
+        <p className="text-xs font-semibold uppercase tracking-wide text-gold-400">Mission 03 / AI Trust Engineering</p>
+        <h2 id="refund-mission" className="mt-2 font-serif text-3xl font-semibold">The $48 Refund</h2>
+        <p className="mt-3 max-w-prose leading-relaxed text-mist-300">The assistant says it issued a refund. Check what the customer approved, then compare the promise with the provider ledger. Make two calls on each of eight fictional runs.</p>
+        <a className={link+" mt-2 text-gold-300"} href="/missions/refund-review">Review the refund →</a>
+      </section>
       <section className="grid gap-4 sm:grid-cols-2" aria-labelledby="practice-debrief">
         <article className="rounded-xl border border-paper-line bg-paper-dim p-5">
           <h2 id="practice-debrief" className="font-serif text-2xl font-semibold">Run it with a team</h2>
