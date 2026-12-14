@@ -146,7 +146,7 @@ export function Investigation({item:c}:{item:Case}) {
       </details>
       <div className="flex flex-wrap items-center justify-between gap-x-3 border-t border-paper-line pt-2">
         <button type="button" className={fileLink+" cursor-pointer"} onClick={brief}>Download team review (.md) ↓</button>
-        <a className={fileLink} href={repo+"/blob/main/incidents.mjs"}>View code ↗</a>
+        <a className={fileLink} href={repo+"/blob/main/incidents.mjs"}>View code →</a>
       </div>
     </div>
   </section>;
