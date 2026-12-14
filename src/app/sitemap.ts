@@ -8,6 +8,7 @@ const routes = [
   "",
   "/book",
   "/practice",
+  "/casebook",
   "/companion",
   "/companion/plan",
   "/companion/checkout",
