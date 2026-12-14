@@ -47,8 +47,8 @@ export default function Casebook() {
           <p className="mt-4 text-sm font-semibold text-ink-700">{c.org} &nbsp; · &nbsp; {c.date}</p>
           {c.evidence.map(p=><p key={p} className="mt-4 max-w-prose leading-[1.7] text-ink-700">{p}</p>)}
           <div className="mt-2 flex flex-wrap gap-x-5 text-sm">
-            <a className={link} href={c.report}>Read the incident report ↗</a>
-            <a className={link} href={c.followUp}>{c.reading} ↗</a>
+            <a className={link} href={c.report}>Read the incident report →</a>
+            <a className={link} href={c.followUp}>{c.reading} →</a>
           </div>
           <div className="mt-4 border-l-[3px] border-gold-600 pl-5">
             <p className={label+" text-ink-700"}>Ask your team</p>
@@ -74,7 +74,7 @@ export default function Casebook() {
           <h2 className="font-serif text-3xl font-semibold">About the agents</h2>
           <p className="mt-3 leading-relaxed text-mist-300">The reports describe real events. The exercises, thresholds and sample records are independent teaching examples. Each agent follows fixed rules in your browser. No model, upload or production access is required.</p>
           <div className="mt-3 flex flex-wrap gap-x-6 text-sm font-semibold text-gold-300">
-            <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="https://github.com/evgenytkachenko/hyper-agile-quality-agents">Get all seven agents on GitHub ↗</a>
+            <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="https://github.com/evgenytkachenko/hyper-agile-quality-agents">Get all seven agents on GitHub →</a>
             <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="#index">Back to cases ↑</a>
           </div>
         </div>
