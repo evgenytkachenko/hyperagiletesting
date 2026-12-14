@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {JsonLd} from "@/components/JsonLd";
 import {breadcrumbJsonLd} from "@/lib/jsonld";
 import type {Metadata} from "next";
@@ -30,6 +31,20 @@ export default function Labs(){
     <div><span>Calendar rule</span><strong>Correct the deadline</strong></div><p>Check the original interpretation and the computed outcome separately.</p></aside></div>
     <h2>Failure Lab</h2>
     <div className={s.libraryGrid}><article className={s.card}><div><span className={s.kicker}>Operate, investigate, verify</span><h3>The Vanishing Delivery</h3><p>Operate a dispatch board and a driver’s handheld. Replay the sync, pin the evidence, and take home an executable regression test.</p></div><a href="/labs/vanishing-delivery">Open the dispatch desk</a></article></div>
+    <h2 id="retail" className="scroll-mt-24">Retail QE labs</h2>
+    <p>Inspect the records, predict what a check will find and decide which change to hold. Take your decision notes into a team review.</p>
+    <div className={s.libraryGrid}>
+      <article className={s.card}>
+        <div><span className={s.kicker}>Inventory replay</span><h3>Was stock counted twice?</h3>
+          <p>A file and an API report eight jackets each. Compare the event IDs and check how many units the store can sell.</p></div>
+        <Link href="/labs/retail/inventory">Investigate the restock</Link>
+      </article>
+      <article className={s.card}>
+        <div><span className={s.kicker}>Subscription retry</span><h3>One renewal, two shipments?</h3>
+          <p>A renewal times out. Match orders to payment and warehouse records to find what happened after the retry.</p></div>
+        <Link href="/labs/retail/renewal">Trace the renewal</Link>
+      </article>
+    </div>
     <h2>Start the Trust Calendar labs</h2>
     <p>Try these three short labs in order. You’ll inspect the evidence, compare repeated runs, and write a check of your own.</p>
     <div className={s.libraryGrid}>{startingPath.map(labCard)}</div>

@@ -18,6 +18,8 @@ const paths = [
     description: "Use a working practice app. Find out what happened and run a check of your own.",
     start: { title: "The Vanishing Delivery", href: "/labs/vanishing-delivery", detail: "Operate a driver’s handheld and a dispatch board. Reproduce a sync bug and export a regression test." },
     more: [
+      { title: "Was stock counted twice?", href: "/labs/retail/inventory" },
+      { title: "One renewal, two shipments?", href: "/labs/retail/renewal" },
       { title: "Run your first AI eval", href: "/labs/trust-calendar#L01" },
       { title: "Browse the labs", href: "/labs" },
       { title: "Watch the AI Trust Engineering course", href: aiTrustCourse.youtubeUrl },
