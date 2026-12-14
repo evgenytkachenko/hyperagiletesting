@@ -137,6 +137,13 @@ export default function Home() {
       <Section tone="dim" ariaLabelledby="start-heading">
         <h2 id="start-heading" className="font-serif text-3xl font-semibold text-ink-900 sm:text-4xl">Put it into practice</h2>
         <p className="mt-3 max-w-prose text-ink-700">Pick a starting point based on what you want to do.</p>
+        <Link href="/casebook" className="group mt-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-charcoal-line bg-charcoal-900 p-5 text-paper sm:px-6">
+          <span>
+            <span className="block font-serif text-2xl font-semibold">Incident Casebook</span>
+            <span className="mt-1 block max-w-2xl leading-relaxed text-mist-300">What would you test after an outage? Study three public incidents and compare your call with a quality agent.</span>
+          </span>
+          <span className="inline-flex min-h-11 items-center font-semibold text-gold-300 group-hover:underline">Open the casebook →</span>
+        </Link>
         <div className="mt-5 grid gap-4 md:grid-cols-3">
           {[
             ["Try a lab", "Operate a dispatch app, reproduce a sync bug, or try your first AI eval.", "/practice#try-a-lab"],

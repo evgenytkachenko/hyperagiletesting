@@ -32,6 +32,7 @@ const paths = [
     description: "Use the available evidence to make a call, or see how a quality engineering workflow fits together.",
     start: { title: "The 20-Minute Release", href: "/missions/twenty-minute-release", detail: "You have time for two checks before review. Decide whether to hold, pilot, or roll out a fictional checkout release." },
     more: [
+      { title: "Incident Casebook · Three outages, three agents", href: "/casebook" },
       { title: "Investigate a data migration", href: "/missions/same-count-wrong-data" },
       { title: "Browse Quality Missions", href: "/missions" },
       { title: "Explore reference patterns", href: "/in-practice" },

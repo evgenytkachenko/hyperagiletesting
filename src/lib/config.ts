@@ -96,7 +96,7 @@ export type NavItem = {
 
 /** Landing page and existing destinations that belong to Practice. */
 export const practiceSections = [
-  "/practice", "/companion", "/in-practice", "/labs", "/missions", "/tools", "/courses",
+  "/practice", "/casebook", "/companion", "/in-practice", "/labs", "/missions", "/tools", "/courses",
 ] as const;
 
 export const primaryNav: NavItem[] = [
@@ -119,6 +119,7 @@ export const footerGroups: { heading: string; items: NavItem[] }[] = [
     items: [
       { label: "Book", href: "/book" },
       { label: "Practice", href: "/practice" },
+      { label: "Incident Casebook", href: "/casebook" },
       { label: "Quality Signals", href: "/signals" },
       { label: "Speaking", href: "/speaking" },
       { label: "About", href: "/about" },
