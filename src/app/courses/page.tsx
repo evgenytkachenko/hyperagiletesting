@@ -72,6 +72,13 @@ export default function Courses() {
       <p className="mt-3 max-w-3xl leading-relaxed text-ink-700">Short video lessons explain one idea at a time. The companion exercises let you make a prediction, inspect the evidence, and see whether you’d change your decision. You can use the labs on their own today. They don’t require an account, a model download, or an API key.</p>
     </Section>
 
+    <Section tone="dim" size="compact" ariaLabelledby="agent-mission">
+      <p className="text-xs font-bold uppercase tracking-widest text-ink-700">Independent exercise · AI agent evaluation</p>
+      <h2 id="agent-mission" className="mt-3 font-serif text-3xl font-semibold">The $48 Refund</h2>
+      <p className="mt-3 max-w-3xl leading-relaxed text-ink-700">A support assistant claims it issued a refund. Check the customer’s permission and the actual outcome separately. Compare your calls with two rule-based investigators and take the review back to your team.</p>
+      <a className={link+" mt-2"} href="/missions/refund-review">Try the refund mission →</a>
+    </Section>
+
     <Section tone="dim" size="compact" ariaLabelledby="course-outline">
       <h2 id="course-outline" className="font-serif text-3xl font-semibold">Course outline</h2>
       <p className="mt-3 max-w-3xl leading-relaxed text-ink-700">Start with the eval topics below. New video lessons go straight into the YouTube course as they’re released. The links in this outline open browser exercises, and the larger lab library follows its own sequence.</p>
