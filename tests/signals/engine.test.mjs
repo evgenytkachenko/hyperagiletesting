@@ -80,3 +80,8 @@ test("committed snapshot holds the same bounded set of verified links for offlin
   assert.deepEqual(normalize(entries.map(e=>at(e.version,{published_at:e.published,html_url:e.url})),s,upstreamTime),entries);
  }
 });
+
+ test("optional token is sent only to official API with redirects blocked",async()=>{
+ await refresh([source],{clock:()=>now,token:"test-token",request:(url,opts)=>{assert.equal(url.origin,"https://api.github.com");assert.equal(opts.redirect,"error");assert.equal(opts.headers.Authorization,"Bearer test-token");return Response.json([release(source.repo,"v1.0.0")]);}});
+ await refresh([source],{clock:()=>now,request:(url,opts)=>{assert.equal(opts.headers.Authorization,undefined);return Response.json([release(source.repo,"v1.0.0")]);}});
+ });

@@ -45,6 +45,7 @@ export const metadata: Metadata = {
     description: siteConfig.description,
   },
   alternates: {
+    types: { "application/rss+xml": "/feed.xml" },
     canonical: "/",
   },
 };

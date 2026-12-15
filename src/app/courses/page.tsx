@@ -112,6 +112,7 @@ export default function Courses() {
       </div>
       <div className="mt-4 flex flex-wrap gap-x-6">
         <a className={link} href="/labs">Explore all Labs</a>
+        <a className={link} href="/academy">Follow a free Academy learning path</a>
         <a className={link} href="/tools/eval-project">Run a guided AI eval project</a>
         <a className={link} href="/tools/eval-workshop">Run the team AI eval workshop</a>
         <a className={link} href="/signals">Track AI evaluation tool updates</a>

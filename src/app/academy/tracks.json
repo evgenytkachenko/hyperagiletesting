@@ -1,0 +1,114 @@
+[
+  {
+    "id": "ai-trust",
+    "title": "AI Trust Engineering",
+    "audience": "Quality engineers and developers evaluating AI systems",
+    "outcome": "Design an eval, interpret failure evidence, and explain a release decision.",
+    "steps": [
+      {
+        "title": "Watch the course and run your first eval",
+        "href": "/courses",
+        "evidence": "Separate the model interpretation from the application result."
+      },
+      {
+        "title": "Choose an evaluation threshold",
+        "href": "/tools/threshold-lab",
+        "evidence": "Explain the trade-off between missed failures and review capacity."
+      },
+      {
+        "title": "Inspect judge drift",
+        "href": "/tools/judge-drift",
+        "evidence": "Identify verdict changes and decide which need human review."
+      },
+      {
+        "title": "Reproduce the release evidence benchmark",
+        "href": "/research",
+        "evidence": "Score a candidate and explain the benchmark limitations."
+      }
+    ]
+  },
+  {
+    "id": "automation",
+    "title": "Test Design and Automation",
+    "audience": "Test engineers building maintainable automation",
+    "outcome": "Choose meaningful checks and defend their contribution to release confidence.",
+    "steps": [
+      {
+        "title": "Design tests from requirements",
+        "href": "/tools/test-design-lab",
+        "evidence": "Identify risks, expected behavior and a compact suite."
+      },
+      {
+        "title": "Investigate a misleading passing test",
+        "href": "/tools/green-test-trap",
+        "evidence": "Explain the assertion gap and propose a check that catches the defect."
+      },
+      {
+        "title": "Plan automation across CI stages",
+        "href": "/tools/automation-strategy",
+        "evidence": "Select test levels and justify where they run."
+      },
+      {
+        "title": "Estimate automation economics",
+        "href": "/tools/automation-economics",
+        "evidence": "Document assumptions, costs and sensitivity before investing."
+      }
+    ]
+  },
+  {
+    "id": "retail",
+    "title": "Retail and Transaction Reliability",
+    "audience": "Engineers validating checkout, inventory and distributed workflows",
+    "outcome": "Check transaction invariants even when retries or interruptions occur.",
+    "steps": [
+      {
+        "title": "Reproduce a checkout retry problem",
+        "href": "/companion/checkout",
+        "evidence": "Identify the business invariant and demonstrate its violation."
+      },
+      {
+        "title": "Recover a POS transaction",
+        "href": "/tools/pos-recovery",
+        "evidence": "Compare recovery strategies and export a trace."
+      },
+      {
+        "title": "Investigate inventory reconciliation",
+        "href": "/labs/retail/inventory",
+        "evidence": "Explain why apparently correct counts can conceal duplicate effects."
+      },
+      {
+        "title": "Analyze retry evidence",
+        "href": "/tools/retry-evidence",
+        "evidence": "Distinguish attempts from verified logical outcomes."
+      }
+    ]
+  },
+  {
+    "id": "leadership",
+    "title": "Quality Engineering Leadership",
+    "audience": "Engineering managers and quality leaders",
+    "outcome": "Build an evidence-based improvement plan and make a transparent release recommendation.",
+    "steps": [
+      {
+        "title": "Learn the operating model",
+        "href": "/framework",
+        "evidence": "Explain how validation depth changes with risk."
+      },
+      {
+        "title": "Assess current practices",
+        "href": "/tools/maturity-assessment",
+        "evidence": "Export a baseline and prioritize evidence gaps."
+      },
+      {
+        "title": "Compare quality strategies",
+        "href": "/tools/qe-simulator",
+        "evidence": "Defend capacity allocation under changing demand."
+      },
+      {
+        "title": "Make a release decision",
+        "href": "/tools/release-workspace",
+        "evidence": "Record a release recommendation with remaining uncertainty."
+      }
+    ]
+  }
+]

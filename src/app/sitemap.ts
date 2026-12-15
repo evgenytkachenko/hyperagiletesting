@@ -7,6 +7,8 @@ export const dynamic = "force-static";
 import skills from "./skills/catalog.json";
 
 const routes = [
+  "/academy",
+  "/newsletter",
   "/skills",
   "/research",
   "/projects",

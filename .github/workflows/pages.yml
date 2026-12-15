@@ -47,6 +47,8 @@ jobs:
         run: npm run test:tools && npm run test:labs && npm run test:companion && npm run test:signals
 
       - name: Refresh Quality Signals from official release APIs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: npm run refresh:signals
 
       - name: Build

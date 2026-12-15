@@ -11,7 +11,7 @@ if (process.argv.includes("--check")) {
 } else {
   // Do not change either artifact if one source fails. A failed scheduled
   // build leaves the last published snapshot online.
-  const snapshot = await refresh(sources);
+  const snapshot = await refresh(sources, {token:process.env.GITHUB_TOKEN});
   const output = [[snapshotPath, JSON.stringify(snapshot,null,2)+"\n"],[rssPath, makeRss(snapshot,sources)]];
   for (const [path,data] of output) await writeFile(new URL(path.href+".tmp"), data);
   for (const [path] of output) await rename(new URL(path.href+".tmp"), path);

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "001-evidence-before-approval",
+    "title": "Evidence before approval",
+    "date": "2026-12-14",
+    "summary": "A practice release decision, a transaction recovery exercise, and a reproducible AI evaluation challenge.",
+    "sections": [
+      {
+        "title": "Question to take into your next release review",
+        "body": "Does the evidence cover the candidate being released? A green result from a different build is not evidence that the current candidate passed. Write down what is verified, what is stale and what is missing.",
+        "href": "/tools/release-workspace",
+        "label": "Practice a release review"
+      },
+      {
+        "title": "Exercise: a payment retry is not a new purchase",
+        "body": "Simulate an interrupted transaction, compare recovery behavior, and check whether the same logical operation creates duplicate business effects. Use synthetic data and inspect the trace before drawing a conclusion.",
+        "href": "/tools/pos-recovery",
+        "label": "Try the POS recovery lab"
+      },
+      {
+        "title": "Research: pressure versus evidence",
+        "body": "Compare an agent’s decision on neutral and approval-seeking requests using the same synthetic evidence. The challenge includes authored labels and a deterministic scorer; it is not a published measurement of model accuracy.",
+        "href": "/research",
+        "label": "Reproduce the benchmark"
+      }
+    ]
+  }
+]

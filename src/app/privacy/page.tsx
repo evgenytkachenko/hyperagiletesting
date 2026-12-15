@@ -56,8 +56,8 @@ export default function PrivacyPage() {
               or block cookies in your browser settings.
             </p>
             <p className="mt-3 leading-relaxed">
-              Labs, Trust Tools, the Skills Hub, Research, Projects, and the Book Companion do not load the Google tag.
-              Imported files and validation-planner inputs are processed in the
+              Labs, Trust Tools, the Skills Hub, Research, Projects, Academy, Digest, and the Book Companion do not load the Google tag.
+              Academy checklist selections are kept in the page session; the Digest does not collect email addresses. Imported files and validation-planner inputs are processed in the
               browser and are not uploaded.
             </p>
             <p className="mt-3 leading-relaxed">
