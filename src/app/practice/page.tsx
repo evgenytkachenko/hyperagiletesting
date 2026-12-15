@@ -50,6 +50,7 @@ const paths = [
       { title: "Get the companion templates", href: "/companion#templates" },
       { title: "Browse the quality tools", href: "/tools" },
       { title: "Explore reusable agent skills", href: "/skills" },
+      { title: "Reproduce an AI evaluation benchmark", href: "/research" },
     ],
   },
 ] as const;
