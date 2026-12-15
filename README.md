@@ -37,6 +37,7 @@ unique titles and descriptions, canonical URLs, indexability, headings,
 JSON-LD, breadcrumbs, and sponsored affiliate links. It also checks sitemap
 coverage and the 404 page's `noindex` directive. Deployment CI runs this
 check before uploading the site. These checks validate the generated HTML;
+After deployment, `node scripts/check-live-brand.mjs` verifies the public custom domain, canonical routes, expected content, sitemap, RSS feed and downloadable research JSON. It retries briefly for propagation delays; it is not a browser interaction or accessibility test. The Pages workflow runs it after deployment.
 Google Search Console and Bing Webmaster Tools are still needed to confirm
 actual indexing and search performance after deployment.
 
