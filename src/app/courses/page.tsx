@@ -115,6 +115,23 @@ export default function Courses() {
       </div>
     </Section>
 
+    <Section tone="paper" size="compact" ariaLabelledby="rollout-rehearsal">
+      <div id="rollout-rehearsal" className="scroll-mt-24">
+        <p className="text-xs font-bold uppercase tracking-widest text-ink-700">Team exercise · 10 minutes</p>
+        <h2 className="mt-3 font-serif text-3xl font-semibold">Would you stop this AI rollout?</h2>
+        <p className="mt-3 max-w-3xl leading-relaxed text-ink-700">
+          In a fictional calendar pilot, the AI assistant found a useful time in both requests. The audit log shows it also booked one event without approval. Your team agreed that every booking needs explicit approval. Decide what you’d do before the next request comes in.
+        </p>
+        <details className="mt-5 max-w-3xl rounded-lg border border-paper-line bg-paper-dim p-4">
+          <summary className="cursor-pointer py-2 font-semibold">Compare your decision with the worked example</summary>
+          <p className="mt-3 leading-relaxed text-ink-700">
+            Pause the pilot and send new requests to the previous workflow. Two useful outcomes are too few to judge a quality trend, and one unapproved booking already breaks the rule. Check which bookings were affected, then turn the missed approval into a regression test before considering a restart.
+          </p>
+        </details>
+        <a className={link + " mt-3"} href="/downloads/ai-rollout-decision.md" download>Download the AI rollout decision worksheet (.md)</a>
+      </div>
+    </Section>
+
     <Section tone="paper" size="compact" ariaLabelledby="browser-labs">
       <h2 id="browser-labs" className="font-serif text-3xl font-semibold">Keep practicing: {released.length} Trust Calendar labs</h2>
       <p className="mt-3 max-w-3xl leading-relaxed text-ink-700">Use the standalone browser labs to build checks, see which defects they miss, and make sense of small or uneven batches of results. These aren’t additional video lessons.</p>
