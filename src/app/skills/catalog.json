@@ -1,5 +1,21 @@
 [
   {
+    "name": "POS Store Pickup Race Checker",
+    "slug": "pos-store-pickup-race-checker",
+    "url": "https://agensi.io/skills/pos-store-pickup-race-checker",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Retail & payments"
+  },
+  {
+    "name": "POS Price Override Approval Checker",
+    "slug": "pos-price-override-approval-checker",
+    "url": "https://agensi.io/skills/pos-price-override-approval-checker",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Retail & payments"
+  },
+  {
     "name": "POS Split-Tender Return Checker",
     "slug": "pos-split-tender-return-checker",
     "url": "https://agensi.io/skills/pos-split-tender-return-checker",
@@ -11,7 +27,7 @@
     "name": "Exploratory Session Debrief",
     "slug": "exploratory-session-debrief",
     "url": "https://agensi.io/skills/exploratory-session-debrief",
-    "status": "pending",
+    "status": "live",
     "version": "0.1.0",
     "category": "Quality engineering"
   },
@@ -43,7 +59,7 @@
     "name": "Database Migration Validator",
     "slug": "database-migration-validator",
     "url": "https://agensi.io/skills/database-migration-validator",
-    "status": "pending",
+    "status": "live",
     "version": "0.1.0",
     "category": "Distributed systems"
   },
@@ -227,7 +243,7 @@
     "name": "Prompt Regression Analyzer",
     "slug": "prompt-regression-analyzer",
     "url": "https://agensi.io/skills/prompt-regression-analyzer",
-    "status": "pending",
+    "status": "live",
     "version": "0.2.0",
     "category": "AI trust"
   },
