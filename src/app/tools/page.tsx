@@ -45,6 +45,7 @@ const paths = [
    ["Try the Test Design Lab","/tools/test-design-lab"],
    ["Find the assumption behind a green test","/tools/green-test-trap"],
    ["Plan a test automation strategy","/tools/automation-strategy"],
+   ["Analyze first failures and retry recovery","/tools/retry-evidence"],
    ["Track tool releases and upgrade checks","/signals"],
   ],
  },
