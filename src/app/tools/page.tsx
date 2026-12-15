@@ -87,6 +87,7 @@ export default function ToolsPage(){
    <p className={s.privacy}>Files stay in your browser. No model calls, accounts, or API keys.</p>
    <p><a href="/companion" className="underline underline-offset-4">Start with a change in the Book Companion →</a> <span aria-hidden="true"> · </span><a href="/companion/field-guide" className="underline underline-offset-4">Look up a term →</a></p>
   </header>
+  <p className="my-5"><a className="font-semibold underline" href="/skills">Explore reusable AI agent skills →</a></p>
   <PathFinder/>
   <section className={s.group} aria-labelledby="paths">
    <h2 id="paths" className="scroll-mt-24">Start with what you need to do</h2>
