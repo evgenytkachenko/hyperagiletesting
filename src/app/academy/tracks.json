@@ -6,21 +6,25 @@
     "outcome": "Design an eval, interpret failure evidence, and explain a release decision.",
     "steps": [
       {
+        "id": "courses",
         "title": "Watch the course and run your first eval",
         "href": "/courses",
         "evidence": "Separate the model interpretation from the application result."
       },
       {
+        "id": "threshold-lab",
         "title": "Choose an evaluation threshold",
         "href": "/tools/threshold-lab",
         "evidence": "Explain the trade-off between missed failures and review capacity."
       },
       {
+        "id": "judge-drift",
         "title": "Inspect judge drift",
         "href": "/tools/judge-drift",
         "evidence": "Identify verdict changes and decide which need human review."
       },
       {
+        "id": "research",
         "title": "Reproduce the release evidence benchmark",
         "href": "/research",
         "evidence": "Score a candidate and explain the benchmark limitations."
@@ -34,21 +38,25 @@
     "outcome": "Choose meaningful checks and defend their contribution to release confidence.",
     "steps": [
       {
+        "id": "test-design-lab",
         "title": "Design tests from requirements",
         "href": "/tools/test-design-lab",
         "evidence": "Identify risks, expected behavior and a compact suite."
       },
       {
+        "id": "green-test-trap",
         "title": "Investigate a misleading passing test",
         "href": "/tools/green-test-trap",
         "evidence": "Explain the assertion gap and propose a check that catches the defect."
       },
       {
+        "id": "automation-strategy",
         "title": "Plan automation across CI stages",
         "href": "/tools/automation-strategy",
         "evidence": "Select test levels and justify where they run."
       },
       {
+        "id": "automation-economics",
         "title": "Estimate automation economics",
         "href": "/tools/automation-economics",
         "evidence": "Document assumptions, costs and sensitivity before investing."
@@ -62,21 +70,25 @@
     "outcome": "Check transaction invariants even when retries or interruptions occur.",
     "steps": [
       {
+        "id": "checkout",
         "title": "Reproduce a checkout retry problem",
         "href": "/companion/checkout",
         "evidence": "Identify the business invariant and demonstrate its violation."
       },
       {
+        "id": "pos-recovery",
         "title": "Recover a POS transaction",
         "href": "/tools/pos-recovery",
         "evidence": "Compare recovery strategies and export a trace."
       },
       {
+        "id": "inventory",
         "title": "Investigate inventory reconciliation",
         "href": "/labs/retail/inventory",
         "evidence": "Explain why apparently correct counts can conceal duplicate effects."
       },
       {
+        "id": "retry-evidence",
         "title": "Analyze retry evidence",
         "href": "/tools/retry-evidence",
         "evidence": "Distinguish attempts from verified logical outcomes."
@@ -90,21 +102,25 @@
     "outcome": "Build an evidence-based improvement plan and make a transparent release recommendation.",
     "steps": [
       {
+        "id": "framework",
         "title": "Learn the operating model",
         "href": "/framework",
         "evidence": "Explain how validation depth changes with risk."
       },
       {
+        "id": "maturity-assessment",
         "title": "Assess current practices",
         "href": "/tools/maturity-assessment",
         "evidence": "Export a baseline and prioritize evidence gaps."
       },
       {
+        "id": "qe-simulator",
         "title": "Compare quality strategies",
         "href": "/tools/qe-simulator",
         "evidence": "Defend capacity allocation under changing demand."
       },
       {
+        "id": "release-workspace",
         "title": "Make a release decision",
         "href": "/tools/release-workspace",
         "evidence": "Record a release recommendation with remaining uncertainty."
