@@ -41,6 +41,7 @@ const paths = [
   detail: "Turn a requirement into a small suite that catches real failures. Then decide which checks belong in each stage of CI.",
   links: [
    ["Reproduce a checkout retry failure","/companion/checkout#run-checkout"],
+   ["Simulate a POS transaction interruption","/tools/pos-recovery"],
    ["Try the Test Design Lab","/tools/test-design-lab"],
    ["Find the assumption behind a green test","/tools/green-test-trap"],
    ["Plan a test automation strategy","/tools/automation-strategy"],
