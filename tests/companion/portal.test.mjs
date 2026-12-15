@@ -36,7 +36,7 @@ test('marketing tag never injects on companion canonical routes or aliases', () 
     }, window: {gtag: () => {}}, gtag: () => {} });
     return n;
   }
-  for (const route of [...routes, '/practice', '/labs', '/tools', '/courses', '/missions', '/missions/twenty-minute-release', '/skills', '/skills/pos-transaction-recovery-tester', '/research', '/tools/pos-recovery']) {
+  for (const route of [...routes, '/practice', '/labs', '/tools', '/courses', '/missions', '/missions/twenty-minute-release', '/skills', '/skills/pos-transaction-recovery-tester', '/research', '/projects', '/tools/pos-recovery', '/tools/retry-evidence', '/tools/automation-economics']) {
     for (const path of [route, route + '/', route + '.html']) assert.equal(requested(path), 0, path);
   }
   assert.equal(requested('/book'), 1, 'Keep existing marketing behavior on the book page');
