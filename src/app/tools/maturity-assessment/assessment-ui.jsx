@@ -1,6 +1,7 @@
 "use client";
 import {useEffect, useState} from "react";
 import {assess, questions, evidenceLimit, readAssessment, rubricVersion} from "./assessment.mjs";
+import {parseReport, compareAssessments} from "./comparison.mjs";
 import styles from "./assessment.module.css";
 import shell from "../preview.module.css";
 
@@ -23,7 +24,10 @@ export default function Assessment() {
   const [storage, setStorage] = useState(true);
   const [notice, setNotice] = useState("");
   const [confirmReset, setConfirmReset] = useState(false);
+  const [baseline, setBaseline] = useState(null);
+  const [baselineNotice, setBaselineNotice] = useState("");
   const result = assess(answers);
+  const comparison = baseline === null ? null : compareAssessments(baseline, answers);
   useEffect(() => {
     const timer = setTimeout(() => {
       try {
@@ -59,25 +63,30 @@ export default function Assessment() {
     if (!file) return;
     try {
       if (file.size > 40_000) throw new Error();
-      const parsed = JSON.parse(await file.text());
-      if (parsed?.version !== rubricVersion || !parsed.answers || typeof parsed.answers !== "object" || Array.isArray(parsed.answers)) throw new Error();
-      const payload = JSON.stringify({version: rubricVersion, answers: parsed.answers});
-      if (payload.length > 12_000) throw new Error();
-      const next = readAssessment(payload);
-      if (Object.entries(parsed.answers).some(([id, answer]) => {
-        if (!Object.hasOwn(next, id) || !answer || Array.isArray(answer)) return true;
-        return (answer.level !== null && (!Number.isInteger(answer.level) || answer.level < 0 || answer.level > 3))
-          || typeof answer.evidence !== "string" || answer.evidence.length > evidenceLimit;
-      })) throw new Error();
+      const next = parseReport(await file.text());
       apply(next, "Report loaded. The plan was recalculated from its answers.");
     } catch {
       setNotice("That file was not a supported assessment report. Your answers were kept.");
     }
   }
 
+  async function importBaseline(event) {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
+    input.value = "";
+    if (!file) return;
+    try {
+      if (file.size > 40_000) throw new Error("Report too large");
+      setBaseline(parseReport(await file.text()));
+      setBaselineNotice("Baseline loaded for comparison only. Your current answers were not changed.");
+    } catch {
+      setBaselineNotice("Unable to read that report. Any existing baseline and current answers were kept.");
+    }
+  }
+
   function saveReport() {
     download("hyper-agile-maturity-assessment.json", "application/json",
-      JSON.stringify({version:rubricVersion, kind:"framework-self-assessment", answers, result}, null, 2));
+      JSON.stringify({version:rubricVersion, kind:"framework-self-assessment", answers, result, ...(comparison ? {comparison} : {})}, null, 2));
   }
 
   return <article className={shell.page + " " + styles.workspace}>
@@ -93,12 +102,17 @@ export default function Assessment() {
         <p>Each answer earns 0–3 points before weighting. Within each pillar, the main behavior has weight 2 and the supporting behavior has weight 1. The score is earned weighted points divided by possible weighted points for assessed answers. Unknowns are excluded and shown separately as coverage. Notes support the discussion; entering a note does not change a score or verify a claim.</p>
         <p>Improvement priority is weight × (3 − selected level), with ties kept in questionnaire order. Unknowns are a list to investigate, not assumed failures. The plan develops the highest known gap first; its owners are suggestions.</p>
       </details>
-      {confirmReset ? <div className={styles.buttons}><span>Clear all saved ratings and notes?</span><button type="button" onClick={() => {apply({}, "Assessment reset."); setConfirmReset(false);}}>Clear saved answers</button><button type="button" onClick={() => setConfirmReset(false)}>Keep answers</button></div> : <div className={styles.buttons}>
+      {confirmReset ? <div className={styles.buttons}><span>Clear all saved ratings and notes?</span><button type="button" onClick={() => {apply({}, "Assessment reset."); setBaseline(null); setBaselineNotice(""); setConfirmReset(false);}}>Clear saved answers</button><button type="button" onClick={() => setConfirmReset(false)}>Keep answers</button></div> : <div className={styles.buttons}>
         <button type="button" disabled={!ready} onClick={saveReport}>Export JSON</button>
         <button type="button" onClick={() => window.print()}>Print report</button>
         <button type="button" disabled={!ready || !Object.keys(answers).length} onClick={() => setConfirmReset(true)}>Reset</button>
         <label className={styles.import}>Restore a report <input type="file" accept=".json,application/json" onChange={importReport} disabled={!ready}/></label>
       </div>}
+      <div className={styles.buttons}>
+        <label className={styles.import}>Compare with an earlier report <input type="file" accept=".json,application/json" onChange={importBaseline} disabled={!ready}/></label>
+        {baseline !== null && <button type="button" onClick={()=>{setBaseline(null);setBaselineNotice("Baseline removed.");}}>Remove baseline</button>}
+      </div>
+      <p className={styles.muted} role="status">{baselineNotice || "Optional: load a previous report to compare progress without replacing your current answers."}</p>
       <a className={styles.jump} href="#maturity-report">Jump to your assessment</a>
       <p role="status">{notice || (storage ? (ready ? "Changes are saved in this browser." : "Loading saved answers…") : "Browser storage is unavailable. Export to keep your answers.")}</p>
     </div>
@@ -131,6 +145,14 @@ export default function Assessment() {
             {result.pillars.map(p => <div key={p.name}><dt>{p.name}</dt><dd><strong>{p.score === null ? "Not assessed" : p.score + "%"}</strong><span>{p.known}/{p.total} assessed{p.available ? " · " + p.points + "/" + p.available + " weighted points · " + p.notes + " with notes" : ""}</span></dd></div>)}
           </dl>
         </div>
+        {comparison && <div className={styles.panel}>
+          <h2>Progress since baseline</h2>
+          <p className={styles.muted}>Only behaviors rated in both reports count. Compare the same team and scope. A change in self-reported maturity is not proof of improvement.</p>
+          <p><strong>{comparison.comparable}/{comparison.total} comparable behaviors</strong></p>
+          {comparison.deltaPoints === null ? <p>No matching ratings yet.</p> : <p>Weighted score change: <strong>{comparison.deltaPoints > 0 ? "+" : ""}{comparison.deltaPoints.toFixed(1)} percentage points</strong> · {comparison.improved} improved · {comparison.declined} declined · {comparison.unchanged} unchanged</p>}
+          <ul className={styles.gaps}>{comparison.rows.map(q=><li key={q.id}>{q.prompt}<br/><span className={styles.muted}>{q.before ?? "Unknown"} → {q.after ?? "Unknown"}{q.delta === null ? " · Not comparable" : ""}</span></li>)}</ul>
+          <p className={styles.muted}>The baseline is held only in this session. Export JSON to retain the comparison.</p>
+        </div>}
         <div className={styles.panel}>
           <h2>30/60/90-day plan</h2>
           {result.gaps.length ? <>
