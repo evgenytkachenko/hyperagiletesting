@@ -45,14 +45,14 @@ async function readBody(response) {
   } finally { reader.releaseLock(); }
 }
 
-export async function refresh(sources, {request=fetch, clock=Date.now} = {}) {
+export async function refresh(sources, {request=fetch, clock=Date.now, token} = {}) {
   const now = clock();
   const bundles = await Promise.all(sources.map(async source => {
     if (!/^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/.test(source.repo)) throw new Error("Invalid source repository");
     try {
       const endpoint = new URL(`/repos/${source.repo}/releases?per_page=12`, origins.api);
       const response = await request(endpoint,{
-        headers:{Accept:"application/vnd.github+json","User-Agent":"HyperAgileTesting-QualitySignals"},
+        headers:{Accept:"application/vnd.github+json","User-Agent":"HyperAgileTesting-QualitySignals",...(token?{Authorization:`Bearer ${token}`}:{})},
         redirect:"error", signal:AbortSignal.timeout(12000)
       });
       if (!response.ok) { await response.body?.cancel(); throw new Error(`HTTP ${response.status}`); }
