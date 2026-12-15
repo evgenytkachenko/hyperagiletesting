@@ -8,6 +8,7 @@ import skills from "./skills/catalog.json";
 
 const routes = [
   "/skills",
+  "/research",
   ...skills.map(s => `/skills/${s.slug}`),
   "",
   "/book",
