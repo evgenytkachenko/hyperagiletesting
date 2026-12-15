@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Hyper-Agile Quality Skill",
+    "repo": "hyper-agile-quality-skill",
+    "type": "Evidence investigation",
+    "description": "Investigate escaped defects and quality gaps from local evidence with the haq command-line tool. The public beta includes a scripted replay; local-model operation is experimental.",
+    "related": "/framework",
+    "relatedLabel": "Read the framework"
+  },
+  {
+    "name": "Hyper-Agile Quality Agents",
+    "repo": "hyper-agile-quality-agents",
+    "type": "Deterministic investigators",
+    "description": "Run read-only investigators on synthetic evidence packets and examine their findings and traces. The built-in investigators use deterministic rules, not an LLM.",
+    "related": "/missions/refund-review",
+    "relatedLabel": "Try the refund review"
+  },
+  {
+    "name": "Operational Quality Skills",
+    "repo": "operational-quality-skills",
+    "type": "Operational controls",
+    "description": "Explore installable skills and fictional pharmacy, referral, retail and invoice workflows with deterministic Python controls. This is a demonstration, not a deployed operational system.",
+    "related": "/skills",
+    "relatedLabel": "Browse agent skills"
+  },
+  {
+    "name": "Trust Calendar",
+    "repo": "trust-calendar",
+    "type": "AI course lab",
+    "description": "Run a local practice calendar, replay saved evidence or try fresh model requests through Ollama. It does not connect to a personal calendar.",
+    "related": "/labs/trust-calendar",
+    "relatedLabel": "Try the calendar exercises"
+  },
+  {
+    "name": "Judge Lab",
+    "repo": "judge-course-lab",
+    "type": "AI evaluation",
+    "description": "Compare a local judge's verdicts and evidence against fictional support cases, then test the judge itself. Live model results may differ from the examples.",
+    "related": "/courses",
+    "relatedLabel": "See course exercises"
+  },
+  {
+    "name": "Hyper-Agile Testing website",
+    "repo": "hyperagiletesting",
+    "type": "Website and browser tools",
+    "description": "Source for the static site, practice labs, engineering tools, research datasets and automated checks.",
+    "related": "/research",
+    "relatedLabel": "Reproduce the research benchmark"
+  }
+]
