@@ -74,3 +74,14 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Checkout smoke verification script
+        uses: actions/checkout@v4
+
+      - name: Setup Node for live verification
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verify public brand resources
+        run: node scripts/check-live-brand.mjs
