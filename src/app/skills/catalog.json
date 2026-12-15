@@ -1,5 +1,29 @@
 [
   {
+    "name": "POS Split-Tender Return Checker",
+    "slug": "pos-split-tender-return-checker",
+    "url": "https://agensi.io/skills/pos-split-tender-return-checker",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Retail & payments"
+  },
+  {
+    "name": "Exploratory Session Debrief",
+    "slug": "exploratory-session-debrief",
+    "url": "https://agensi.io/skills/exploratory-session-debrief",
+    "status": "pending",
+    "version": "0.1.0",
+    "category": "Quality engineering"
+  },
+  {
+    "name": "POS Stored-Value Ledger Checker",
+    "slug": "pos-stored-value-ledger-checker",
+    "url": "https://agensi.io/skills/pos-stored-value-ledger-checker",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Retail & payments"
+  },
+  {
     "name": "Visual Regression Investigator",
     "slug": "visual-regression-investigator",
     "url": "https://agensi.io/skills/visual-regression-investigator",
