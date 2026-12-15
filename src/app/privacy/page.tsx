@@ -56,7 +56,7 @@ export default function PrivacyPage() {
               or block cookies in your browser settings.
             </p>
             <p className="mt-3 leading-relaxed">
-              Labs, Trust Tools, the Skills Hub, and the Book Companion do not load the Google tag.
+              Labs, Trust Tools, the Skills Hub, Research, and the Book Companion do not load the Google tag.
               Imported files and validation-planner inputs are processed in the
               browser and are not uploaded.
             </p>
@@ -204,7 +204,7 @@ export default function PrivacyPage() {
             new data collection begins.
           </p>
 
-          <p className="text-sm text-ink-500">Last updated: October 16, 2026.</p>
+          <p className="text-sm text-ink-500">Last updated: December 14, 2026.</p>
         </div>
       </Section>
     </>
