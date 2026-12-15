@@ -19,7 +19,7 @@ export function buildMetadata({
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, types: { "application/rss+xml": "/feed.xml" } },
     openGraph: {
       type: "website",
       siteName: siteConfig.name,
