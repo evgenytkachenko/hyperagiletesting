@@ -4,7 +4,11 @@ import { referencePatterns } from "@/lib/inPractice";
 
 export const dynamic = "force-static";
 
+import skills from "./skills/catalog.json";
+
 const routes = [
+  "/skills",
+  ...skills.map(s => `/skills/${s.slug}`),
   "",
   "/book",
   "/practice",
