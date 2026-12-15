@@ -24,6 +24,7 @@ const paths = [
       { title: "Browse the labs", href: "/labs" },
       { title: "Watch the AI Trust Engineering course", href: aiTrustCourse.youtubeUrl },
       { title: "See the course outline and exercises", href: "/courses" },
+      { title: "Follow a free Academy learning path", href: "/academy" },
     ],
   },
   {
@@ -52,6 +53,7 @@ const paths = [
       { title: "Explore reusable agent skills", href: "/skills" },
       { title: "Reproduce an AI evaluation benchmark", href: "/research" },
       { title: "Find runnable source projects", href: "/projects" },
+      { title: "Read the quality engineering digest", href: "/newsletter" },
     ],
   },
 ] as const;
