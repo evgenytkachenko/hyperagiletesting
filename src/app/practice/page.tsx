@@ -49,6 +49,7 @@ const paths = [
     more: [
       { title: "Open the Book Companion", href: "/companion" },
       { title: "Get the companion templates", href: "/companion#templates" },
+      { title: "Plan a faster regression suite", href: "/tools/automation-strategy#regression-rehearsal" },
       { title: "Rehearse an AI rollout decision", href: "/courses#rollout-rehearsal" },
       { title: "Browse the quality tools", href: "/tools" },
       { title: "Explore reusable agent skills", href: "/skills" },
