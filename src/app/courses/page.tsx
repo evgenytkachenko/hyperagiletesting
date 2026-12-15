@@ -19,7 +19,7 @@ const labGroups = [
   ["Statistics and reliability", released.slice(8)],
 ] as const;
 
-const modules = [
+const courseTopics = [
   {
     id: "01", title: "Foundations of AI evals",
     description: "Use a practice calendar to separate model interpretation from the result a user actually sees. Then measure variation and learn how much weight to put on an eval score.",
@@ -33,11 +33,20 @@ const modules = [
     id: "02", title: "Make sense of eval results",
     description: "Work through decisions that a single score can hide: a review queue the team can’t clear, a group of cases the model struggles with, and an improvement that trades one kind of mistake for another.",
     lessons: [
-      { number: 4, title: "Read a confusion matrix" },
+      { number: 4, title: "What accuracy misses" },
       { number: 5, title: "Choose a threshold", href: "/tools/threshold-lab", exercise: "Try the review-queue exercise" },
       { number: 6, title: "Find the failures an average hides", href: "/companion/eval-slices#course-slices", exercise: "Try the inbox-mix exercise" },
       { number: 7, title: "Compare versions on the same cases" },
-      { number: 8, title: "When do retries count as success?", href: "/labs/trust-calendar#L13", exercise: "Practice measuring repeated attempts" },
+    ],
+  },
+  {
+    id: "03", title: "Evaluate an AI judge",
+    description: "Start by checking the evidence behind a grade. Then compare a judge with expected grades and decide when a person should review a case.",
+    lessons: [
+      { number: 8, title: "Build a judge that shows its evidence" },
+      { number: 9, title: "Find where your judge gets it wrong" },
+      { number: 10, title: "Check whether wording sways your judge" },
+      { number: 11, title: "Know when a case needs human review" },
     ],
   },
 ] as const;
@@ -54,9 +63,12 @@ export default function Courses() {
           <a href="/practice#try-a-lab" className="mb-3 inline-flex min-h-11 items-center text-sm font-semibold text-gold-300 underline underline-offset-4">← Practice</a>
           <p className="text-xs font-bold uppercase tracking-widest text-gold-400">Course and practice labs</p>
           <h1 id="course-title" className="mt-4 text-pretty font-serif text-4xl font-semibold sm:text-6xl">Become an AI Trust Engineer</h1>
-          <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-mist-300">Build confidence in the AI agents you ship. Start by evaluating what a system understood and what it did. The course will build toward guardrails, agent safety, and governance: what an agent can do, when a person should step in, and what evidence supports a release.</p>
+          <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-mist-300">Build confidence in the AI agents you ship. Start by evaluating what a system understood and what it did. Then test the safeguards that limit what an agent can do, decide when a person should step in, and collect the evidence that supports a release.</p>
           <p className="mt-3 max-w-2xl leading-relaxed text-mist-300">For quality engineers, developers, and leads who need to evaluate AI features and agent workflows.</p>
-          <a className="mt-4 inline-flex min-h-11 items-center rounded-md bg-gold-400 px-4 py-2 font-semibold text-charcoal-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400" href={aiTrustCourse.youtubeUrl}>Watch the course on YouTube</a>
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <a className="inline-flex min-h-11 items-center rounded-md bg-gold-400 px-4 py-2 font-semibold text-charcoal-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400" href={aiTrustCourse.youtubeUrl}>Watch the course on YouTube</a>
+            <a className={link + " text-gold-300"} href={aiTrustCourse.localSetupUrl}>Run Trust Calendar locally</a>
+          </div>
         </div>
         <div className="rounded-lg border border-charcoal-line bg-charcoal-900 p-5 sm:p-7">
           <p className="text-xs font-bold uppercase tracking-widest text-gold-400">Try it now · Trust Calendar</p>
@@ -80,20 +92,26 @@ export default function Courses() {
     </Section>
 
     <Section tone="dim" size="compact" ariaLabelledby="course-outline">
-      <h2 id="course-outline" className="font-serif text-3xl font-semibold">Course outline</h2>
-      <p className="mt-3 max-w-3xl leading-relaxed text-ink-700">Start with the eval topics below. New video lessons go straight into the YouTube course as they’re released. The links in this outline open browser exercises, and the larger lab library follows its own sequence.</p>
-      <div className="mt-6 grid gap-4 md:grid-cols-2">
-        {modules.map(module => <article key={module.id} className={panel} aria-labelledby={`module-${module.id}`}>
-          <p className="text-xs font-bold uppercase tracking-widest text-ink-700">Module {Number(module.id)}</p>
-          <h3 id={`module-${module.id}`} className="mt-2 font-serif text-2xl font-semibold">{module.title}</h3>
-          <p className="mt-3 leading-relaxed text-ink-700">{module.description}</p>
-          <ol start={module.lessons[0].number} className="mt-4 list-decimal space-y-2 pl-6 marker:text-ink-700">
-            {module.lessons.map(lesson => <li key={lesson.number} className="pl-1">
+      <h2 id="course-outline" className="font-serif text-3xl font-semibold">Start with these course topics</h2>
+      <p className="mt-3 max-w-3xl leading-relaxed text-ink-700">Lessons are numbered in one sequence on YouTube. This guide highlights where to start. The exercise links open browser labs you can try alongside the videos.</p>
+      <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {courseTopics.map(topic => <article key={topic.id} className={panel} aria-labelledby={`course-topic-${topic.id}`}>
+          <h3 id={`course-topic-${topic.id}`} className="font-serif text-2xl font-semibold">{topic.title}</h3>
+          <p className="mt-3 leading-relaxed text-ink-700">{topic.description}</p>
+          <ol start={topic.lessons[0].number} className="mt-4 list-decimal space-y-2 pl-6 marker:text-ink-700">
+            {topic.lessons.map(lesson => <li key={lesson.number} className="pl-1">
               <span className="font-semibold">{lesson.title}</span>
               {"href" in lesson && <div><a className={link + " text-sm"} href={lesson.href}>{lesson.exercise}</a></div>}
             </li>)}
           </ol>
         </article>)}
+        <article className={panel} aria-labelledby="course-topic-tool-workflows">
+          <p className="text-xs font-bold uppercase tracking-widest text-ink-700">Lessons 12–19</p>
+          <h3 id="course-topic-tool-workflows" className="mt-2 font-serif text-2xl font-semibold">Test tool calls and guardrails</h3>
+          <p className="mt-3 leading-relaxed text-ink-700">
+            Check tool arguments and results, follow decisions through traces, and verify that permissions, approvals, and retries keep the workflow within its limits.
+          </p>
+        </article>
       </div>
     </Section>
 

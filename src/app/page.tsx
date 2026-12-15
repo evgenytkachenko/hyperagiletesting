@@ -11,12 +11,12 @@ import { Headshot } from "@/components/Headshot";
 import { VortexMotif } from "@/components/VortexMotif";
 import { JsonLd } from "@/components/JsonLd";
 import { bookJsonLd } from "@/lib/jsonld";
-import { aiTrustCourse, book, ctaLabels, author } from "@/lib/config";
+import { book, ctaLabels, author } from "@/lib/config";
 
 export const metadata = buildMetadata({
   title: "Hyper-Agile Testing | Build Confidence in What You Release",
   socialTitle: "Hyper-Agile Testing | Build Confidence in What You Release",
-  description: "Hands-on quality engineering labs, the Hyper-Agile Testing book and method, and reusable tools for teams making software release decisions.",
+  description: "Learn modern quality engineering and AI trust engineering through hands-on labs, a free course, and the Hyper-Agile Testing framework.",
   path: "/",
 });
 
@@ -67,8 +67,8 @@ export default function Home() {
                 Learn how to design better tests, evaluate AI systems, and make release decisions you can explain. Practice with labs you can run yourself.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-                <a href="/practice" className="inline-flex min-h-11 items-center rounded-md bg-gold-400 px-4 py-2 font-semibold text-charcoal-950 hover:bg-gold-300">Explore Practice</a>
-                <Link href="/skills" className={linkClassOnDark}>Explore AI skills</Link>
+                <a href="#learning-paths" className="inline-flex min-h-11 items-center rounded-md bg-gold-400 px-4 py-2 font-semibold text-charcoal-950 hover:bg-gold-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400">Choose a learning path</a>
+                <Link href="/practice" className={linkClassOnDark}>Browse practice resources</Link>
                 <Link href="/book" className={linkClassOnDark}>Explore the book</Link>
 
               </div>
@@ -106,32 +106,38 @@ export default function Home() {
         </Container>
       </section>
 
-      <Section id="ai-trust-engineering" size="compact" tone="paper" className="border-b border-paper-line" ariaLabelledby="ai-trust-course-heading">
-        <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-ink-700">
-              Free YouTube course · New lessons added as they’re released
+      <Section id="ai-trust-engineering" size="compact" tone="paper" className="border-b border-paper-line" ariaLabelledby="learning-paths">
+        <h2 id="learning-paths" className="scroll-mt-24 font-serif text-3xl font-semibold text-ink-900 sm:text-4xl">
+          Where do you want to start?
+        </h2>
+        <p className="mt-3 max-w-prose text-ink-700">
+          Start with one hands-on exercise, then follow the path that fits your work.
+        </p>
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <article aria-labelledby="modern-qe-path" className="min-w-0 rounded-lg border border-paper-line bg-white p-5 sm:p-6">
+            <h3 id="modern-qe-path" className="font-serif text-2xl font-semibold text-ink-900">
+              Modern Quality Engineering
+            </h3>
+            <p className="mt-3 max-w-prose leading-relaxed text-ink-700">
+              Design tests that catch real defects, decide what to automate, and bring stronger evidence to release reviews.
             </p>
-            <h2 id="ai-trust-course-heading" className="mt-2 font-serif text-3xl font-semibold text-ink-900">
+            <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <Link href="/tools/test-design-lab" className={`inline-flex min-h-11 items-center ${linkClass}`}>Try the test design lab</Link>
+              <a href="/academy#automation" className={`inline-flex min-h-11 items-center ${linkClass}`}>Follow the test and automation path</a>
+            </div>
+          </article>
+          <article aria-labelledby="ai-trust-path" className="min-w-0 rounded-lg border border-paper-line bg-white p-5 sm:p-6">
+            <h3 id="ai-trust-path" className="font-serif text-2xl font-semibold text-ink-900">
               AI Trust Engineering
-            </h2>
-            <p className="mt-3 max-w-2xl text-pretty leading-relaxed text-ink-700">
-              Build confidence in the AI agents you ship. Start with practical evals,
-              then explore guardrails that limit what agents can do and safety and
-              governance practices that help teams decide when human review is needed.
+            </h3>
+            <p className="mt-3 max-w-prose leading-relaxed text-ink-700">
+              Run your first eval, see how an AI judge can get a grade wrong, and test the limits on what an agent can do.
             </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:flex-col lg:items-start">
-            <a
-              href={aiTrustCourse.youtubeUrl}
-              className="inline-flex min-h-11 items-center rounded-lg bg-charcoal-950 px-5 py-3 font-semibold text-paper hover:bg-charcoal-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink-900"
-            >
-              Watch the course on YouTube <span aria-hidden="true" className="ml-2">→</span>
-            </a>
-            <a href={aiTrustCourse.localSetupUrl} className={linkClass}>
-              Run Trust Calendar locally
-            </a>
-          </div>
+            <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <Link href="/courses" className={`inline-flex min-h-11 items-center ${linkClass}`}>Explore the free AI course</Link>
+              <a href="/labs/trust-calendar#L01" className={`inline-flex min-h-11 items-center ${linkClass}`}>Try your first AI eval</a>
+            </div>
+          </article>
         </div>
       </Section>
 
