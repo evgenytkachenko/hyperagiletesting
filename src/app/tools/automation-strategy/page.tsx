@@ -24,6 +24,7 @@ export default function AutomationStrategyPage() {
     <Section tone="paper" ariaLabelledby="portfolio-options">
       <h2 id="portfolio-options" className="font-serif text-3xl font-semibold">Build a test portfolio</h2>
       <Planner/>
+      <p className="mt-6">Once the test portfolio is clear, <a href="/tools/automation-economics" className="font-semibold underline">estimate the effort and economics of automation</a>.</p>
     </Section>
   </>;
 }

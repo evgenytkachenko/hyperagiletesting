@@ -68,6 +68,7 @@ export default function Home() {
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
                 <a href="/practice" className="inline-flex min-h-11 items-center rounded-md bg-gold-400 px-4 py-2 font-semibold text-charcoal-950 hover:bg-gold-300">Explore Practice</a>
+                <Link href="/skills" className={linkClassOnDark}>Explore AI skills</Link>
                 <Link href="/book" className={linkClassOnDark}>Explore the book</Link>
 
               </div>

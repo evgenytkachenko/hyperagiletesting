@@ -35,6 +35,10 @@ export default function Labs(){
     <p>Inspect the records, predict what a check will find and decide which change to hold. Take your decision notes into a team review.</p>
     <div className={s.libraryGrid}>
       <article className={s.card}>
+        <div><span className={s.kicker}>Terminal interruption</span><h3>One sale, two charges?</h3><p>Choose a crash checkpoint and compare blind replay with transaction-ID reconciliation.</p></div>
+        <Link href="/tools/pos-recovery">Run the POS recovery simulation</Link>
+      </article>
+      <article className={s.card}>
         <div><span className={s.kicker}>Inventory replay</span><h3>Was stock counted twice?</h3>
           <p>A file and an API report eight jackets each. Compare the event IDs and check how many units the store can sell.</p></div>
         <Link href="/labs/retail/inventory">Investigate the restock</Link>

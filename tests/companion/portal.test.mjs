@@ -36,7 +36,7 @@ test('marketing tag never injects on companion canonical routes or aliases', () 
     }, window: {gtag: () => {}}, gtag: () => {} });
     return n;
   }
-  for (const route of [...routes, '/practice', '/labs', '/tools', '/courses', '/missions', '/missions/twenty-minute-release']) {
+  for (const route of [...routes, '/practice', '/labs', '/tools', '/courses', '/missions', '/missions/twenty-minute-release', '/skills', '/skills/pos-transaction-recovery-tester', '/research', '/projects', '/tools/pos-recovery', '/tools/retry-evidence', '/tools/automation-economics']) {
     for (const path of [route, route + '/', route + '.html']) assert.equal(requested(path), 0, path);
   }
   assert.equal(requested('/book'), 1, 'Keep existing marketing behavior on the book page');
@@ -55,7 +55,7 @@ test('Practice replaces standalone practice sections in the primary navigation',
   const practice = read('src/app/practice/page.tsx');
   assert.ok(labRouteAliases.includes('practice'));
   assert.ok(read('src/app/sitemap.ts').includes('"/practice"'));
-  for (const old of ['/companion', '/labs', '/missions', '/in-practice', '/tools', '/courses']) {
+  for (const old of ['/companion', '/labs', '/missions', '/in-practice', '/tools', '/courses', '/skills', '/research']) {
     assert.ok(practice.includes('href: "'+old+'"'), old);
     assert.ok(read('src/app'+old+'/page.tsx').length > 0, old);
   }

@@ -7,6 +7,12 @@ the **Hyper-Agile Quality Engineering™** framework introduced in the book.
 Built with Next.js (App Router), TypeScript, and Tailwind CSS v4. Every route
 is statically rendered.
 
+## Developer resources
+
+Explore the [public project directory](https://hyperagiletesting.com/projects) for the existing source repositories behind the framework, operational quality examples, Trust Calendar and Judge Lab. Each repository has its own setup instructions and usage terms.
+
+Within this repository, the release evidence benchmark and scorer live in `research/release-evidence/`; browser tools live in `src/app/tools/`; the marketplace catalog lives in `src/app/skills/`. Run `npm run test:tools` for the deterministic checks. The benchmark uses labeled synthetic cases, not measured model performance.
+
 ## Install and run locally
 
 ```bash

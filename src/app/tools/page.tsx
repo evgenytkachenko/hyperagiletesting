@@ -41,9 +41,12 @@ const paths = [
   detail: "Turn a requirement into a small suite that catches real failures. Then decide which checks belong in each stage of CI.",
   links: [
    ["Reproduce a checkout retry failure","/companion/checkout#run-checkout"],
+   ["Simulate a POS transaction interruption","/tools/pos-recovery"],
    ["Try the Test Design Lab","/tools/test-design-lab"],
    ["Find the assumption behind a green test","/tools/green-test-trap"],
    ["Plan a test automation strategy","/tools/automation-strategy"],
+   ["Estimate automation payback and effort","/tools/automation-economics"],
+   ["Analyze first failures and retry recovery","/tools/retry-evidence"],
    ["Track tool releases and upgrade checks","/signals"],
   ],
  },
@@ -52,6 +55,7 @@ const paths = [
   detail: "Compare what the model understood with what the product did. Use both to explain what the evidence supports.",
   links: [
    ["Run a guided AI eval project","/tools/eval-project"],
+   ["Reproduce the Release Evidence Challenge","/research"],
    ["Run the team AI eval workshop","/tools/eval-workshop"],
    ["Detect a change in an AI judge","/tools/judge-drift"],
    ["Explore the AI Trust Engineering course","/courses"],
@@ -87,6 +91,7 @@ export default function ToolsPage(){
    <p className={s.privacy}>Files stay in your browser. No model calls, accounts, or API keys.</p>
    <p><a href="/companion" className="underline underline-offset-4">Start with a change in the Book Companion →</a> <span aria-hidden="true"> · </span><a href="/companion/field-guide" className="underline underline-offset-4">Look up a term →</a></p>
   </header>
+  <p className="my-5"><a className="font-semibold underline" href="/skills">Explore reusable AI agent skills →</a></p>
   <PathFinder/>
   <section className={s.group} aria-labelledby="paths">
    <h2 id="paths" className="scroll-mt-24">Start with what you need to do</h2>
