@@ -55,6 +55,7 @@ const routes = [
   "/tools/maturity-assessment",
   "/tools/pos-recovery",
   "/tools/retry-evidence",
+  "/tools/automation-economics",
   "/in-practice",
   ...referencePatterns.map((pattern) => `/in-practice/${pattern.slug}`),
   "/speaking",
