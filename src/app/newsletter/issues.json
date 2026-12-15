@@ -24,5 +24,25 @@
         "label": "Reproduce the benchmark"
       }
     ]
+  },
+  {
+    "id": "002-faster-feedback",
+    "title": "Faster feedback, with the important checks intact",
+    "date": "2026-12-15",
+    "summary": "A checkout suite takes 42 minutes. An AI pilot helps on both requests. Neither number tells you by itself whether to move ahead. First decide which failures would make you hold the release or pause the rollout.",
+    "sections": [
+      {
+        "title": "Keep the test that would catch the defect",
+        "body": "Say your checkout suite takes 42 minutes and you want useful feedback in 12. Start with a defect you know matters, like charging the wrong tax. If a faster calculation test catches it, keep that check near the change. Keep a browser test for the part that needs the browser, such as confirming the final total the customer sees. Run the old and new suites on the same changes and a known tax defect before moving any checks.",
+        "href": "/tools/automation-strategy#regression-rehearsal",
+        "label": "Plan a faster regression suite"
+      },
+      {
+        "title": "Decide what would make you pause an AI rollout",
+        "body": "In a fictional calendar pilot, the assistant found a useful time on both requests and made one booking without approval. Pause the pilot when that required control fails. Before restarting, add a regression test that verifies a booking without approval is blocked, and check which bookings were affected.",
+        "href": "/courses#rollout-rehearsal",
+        "label": "Rehearse an AI rollout decision"
+      }
+    ]
   }
 ]
