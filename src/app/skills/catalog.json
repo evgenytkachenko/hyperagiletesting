@@ -1,0 +1,514 @@
+[
+  {
+    "name": "Visual Regression Investigator",
+    "slug": "visual-regression-investigator",
+    "url": "https://agensi.io/skills/visual-regression-investigator",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Quality engineering"
+  },
+  {
+    "name": "Chaos Engineering Test Designer",
+    "slug": "chaos-engineering-test-designer",
+    "url": "https://agensi.io/skills/chaos-engineering-test-designer",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Distributed systems"
+  },
+  {
+    "name": "Database Migration Validator",
+    "slug": "database-migration-validator",
+    "url": "https://agensi.io/skills/database-migration-validator",
+    "status": "pending",
+    "version": "0.1.0",
+    "category": "Distributed systems"
+  },
+  {
+    "name": "Time Zone and DST Test Designer",
+    "slug": "time-zone-and-dst-test-designer",
+    "url": "https://agensi.io/skills/time-zone-and-dst-test-designer",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Distributed systems"
+  },
+  {
+    "name": "Medical Workflow Safety Tester",
+    "slug": "medical-workflow-safety-tester",
+    "url": "https://agensi.io/skills/medical-workflow-safety-tester",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Healthcare"
+  },
+  {
+    "name": "HL7/FHIR Contract Validator",
+    "slug": "hl7-fhir-contract-validator",
+    "url": "https://agensi.io/skills/hl7-fhir-contract-validator",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Healthcare"
+  },
+  {
+    "name": "Mutation Testing Advisor",
+    "slug": "mutation-testing-advisor",
+    "url": "https://agensi.io/skills/mutation-testing-advisor",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Quality engineering"
+  },
+  {
+    "name": "Test Suite Redundancy Analyzer",
+    "slug": "test-suite-redundancy-analyzer",
+    "url": "https://agensi.io/skills/test-suite-redundancy-analyzer",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Quality engineering"
+  },
+  {
+    "name": "Distributed Data Consistency Analyzer",
+    "slug": "distributed-data-consistency-analyzer",
+    "url": "https://agensi.io/skills/distributed-data-consistency-analyzer",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Distributed systems"
+  },
+  {
+    "name": "EHR Integration Test Designer",
+    "slug": "ehr-integration-test-designer",
+    "url": "https://agensi.io/skills/ehr-integration-test-designer",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Healthcare"
+  },
+  {
+    "name": "Event-Driven Architecture Tester",
+    "slug": "event-driven-architecture-tester",
+    "url": "https://agensi.io/skills/event-driven-architecture-tester",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Distributed systems"
+  },
+  {
+    "name": "Payment Idempotency Tester",
+    "slug": "payment-idempotency-tester",
+    "url": "https://agensi.io/skills/payment-idempotency-tester",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Retail & payments"
+  },
+  {
+    "name": "POS Transaction Recovery Tester",
+    "slug": "pos-transaction-recovery-tester",
+    "url": "https://agensi.io/skills/pos-transaction-recovery-tester",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Retail & payments"
+  },
+  {
+    "name": "Retail Loyalty Test Designer",
+    "slug": "retail-loyalty-test-designer",
+    "url": "https://agensi.io/skills/retail-loyalty-test-designer",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Retail & payments"
+  },
+  {
+    "name": "POS Automation Architect",
+    "slug": "pos-automation-architect",
+    "url": "https://agensi.io/skills/pos-automation-architect",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Retail & payments"
+  },
+  {
+    "name": "POS Inventory Reconciliation",
+    "slug": "pos-inventory-reconciliation",
+    "url": "https://agensi.io/skills/pos-inventory-reconciliation",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Retail & payments"
+  },
+  {
+    "name": "POS End-of-Day Reconciliation",
+    "slug": "pos-end-of-day-reconciliation",
+    "url": "https://agensi.io/skills/pos-end-of-day-reconciliation",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Retail & payments"
+  },
+  {
+    "name": "Omnichannel Journey Tester",
+    "slug": "omnichannel-journey-tester",
+    "url": "https://agensi.io/skills/omnichannel-journey-tester",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Retail & payments"
+  },
+  {
+    "name": "Retail Tax Validator",
+    "slug": "retail-tax-validator",
+    "url": "https://agensi.io/skills/retail-tax-validator",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Retail & payments"
+  },
+  {
+    "name": "Promotion and Discount Validator",
+    "slug": "promotion-and-discount-validator",
+    "url": "https://agensi.io/skills/promotion-and-discount-validator",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Retail & payments"
+  },
+  {
+    "name": "POS Hardware Test Designer",
+    "slug": "pos-hardware-test-designer",
+    "url": "https://agensi.io/skills/pos-hardware-test-designer",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Retail & payments"
+  },
+  {
+    "name": "POS Offline Recovery Analyzer",
+    "slug": "pos-offline-recovery-analyzer",
+    "url": "https://agensi.io/skills/pos-offline-recovery-analyzer",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Retail & payments"
+  },
+  {
+    "name": "Payment Flow Validator",
+    "slug": "payment-flow-validator",
+    "url": "https://agensi.io/skills/payment-flow-validator",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Retail & payments"
+  },
+  {
+    "name": "POS Transaction Test Designer",
+    "slug": "pos-transaction-test-designer",
+    "url": "https://agensi.io/skills/pos-transaction-test-designer",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Retail & payments"
+  },
+  {
+    "name": "AI Release Gate",
+    "slug": "ai-release-gate",
+    "url": "https://agensi.io/skills/ai-release-gate",
+    "status": "live",
+    "version": "0.2.0",
+    "category": "AI trust"
+  },
+  {
+    "name": "Prompt Regression Analyzer",
+    "slug": "prompt-regression-analyzer",
+    "url": "https://agensi.io/skills/prompt-regression-analyzer",
+    "status": "pending",
+    "version": "0.2.0",
+    "category": "AI trust"
+  },
+  {
+    "name": "AI Guardrail Validator",
+    "slug": "ai-guardrail-validator",
+    "url": "https://agensi.io/skills/ai-guardrail-validator",
+    "status": "live",
+    "version": "0.2.0",
+    "category": "AI trust"
+  },
+  {
+    "name": "Agent Trace Analyzer",
+    "slug": "agent-trace-analyzer",
+    "url": "https://agensi.io/skills/agent-trace-analyzer",
+    "status": "live",
+    "version": "0.2.0",
+    "category": "AI trust"
+  },
+  {
+    "name": "LLM Judge Auditor",
+    "slug": "llm-judge-auditor",
+    "url": "https://agensi.io/skills/llm-judge-auditor",
+    "status": "live",
+    "version": "0.2.0",
+    "category": "AI trust"
+  },
+  {
+    "name": "LLM Evaluation Builder",
+    "slug": "llm-evaluation-builder",
+    "url": "https://agensi.io/skills/llm-evaluation-builder",
+    "status": "live",
+    "version": "0.2.0",
+    "category": "AI trust"
+  },
+  {
+    "name": "Production Incident Analyzer",
+    "slug": "production-incident-analyzer",
+    "url": "https://agensi.io/skills/production-incident-analyzer",
+    "status": "live",
+    "version": "0.2.0",
+    "category": "Quality engineering"
+  },
+  {
+    "name": "CI Failure Investigator",
+    "slug": "ci-failure-investigator",
+    "url": "https://agensi.io/skills/ci-failure-investigator",
+    "status": "live",
+    "version": "0.2.0",
+    "category": "Quality engineering"
+  },
+  {
+    "name": "Exploratory Testing Assistant",
+    "slug": "exploratory-testing-assistant",
+    "url": "https://agensi.io/skills/exploratory-testing-assistant",
+    "status": "live",
+    "version": "0.2.0",
+    "category": "Quality engineering"
+  },
+  {
+    "name": "Test Coverage Gap Analyzer",
+    "slug": "test-coverage-gap-analyzer",
+    "url": "https://agensi.io/skills/test-coverage-gap-analyzer",
+    "status": "live",
+    "version": "0.2.0",
+    "category": "Quality engineering"
+  },
+  {
+    "name": "API Contract Analyzer",
+    "slug": "api-contract-analyzer",
+    "url": "https://agensi.io/skills/api-contract-analyzer",
+    "status": "live",
+    "version": "0.2.0",
+    "category": "Quality engineering"
+  },
+  {
+    "name": "Regression Test Selector",
+    "slug": "regression-test-selector",
+    "url": "https://agensi.io/skills/regression-test-selector",
+    "status": "live",
+    "version": "0.2.0",
+    "category": "Quality engineering"
+  },
+  {
+    "name": "Assertion Quality Analyzer",
+    "slug": "assertion-quality-analyzer",
+    "url": "https://agensi.io/skills/assertion-quality-analyzer",
+    "status": "live",
+    "version": "0.2.0",
+    "category": "Quality engineering"
+  },
+  {
+    "name": "Test Automation Reviewer",
+    "slug": "test-automation-reviewer",
+    "url": "https://agensi.io/skills/test-automation-reviewer",
+    "status": "live",
+    "version": "0.2.0",
+    "category": "Quality engineering"
+  },
+  {
+    "name": "Risk-Based Test Designer",
+    "slug": "risk-based-test-designer",
+    "url": "https://agensi.io/skills/risk-based-test-designer",
+    "status": "live",
+    "version": "0.2.0",
+    "category": "Quality engineering"
+  },
+  {
+    "name": "Acceptance Criteria Generator",
+    "slug": "acceptance-criteria-generator",
+    "url": "https://agensi.io/skills/acceptance-criteria-generator",
+    "status": "live",
+    "version": "0.2.0",
+    "category": "Quality engineering"
+  },
+  {
+    "name": "Requirements Quality Analyzer",
+    "slug": "requirements-quality-analyzer",
+    "url": "https://agensi.io/skills/requirements-quality-analyzer",
+    "status": "live",
+    "version": "0.2.0",
+    "category": "Quality engineering"
+  },
+  {
+    "name": "Test Data Investigator",
+    "slug": "test-data-investigator",
+    "url": "https://agensi.io/skills/test-data-investigator",
+    "status": "live",
+    "version": "0.2.0",
+    "category": "Quality engineering"
+  },
+  {
+    "name": "Test Isolation Analyzer",
+    "slug": "test-isolation-analyzer",
+    "url": "https://agensi.io/skills/test-isolation-analyzer",
+    "status": "live",
+    "version": "0.2.0",
+    "category": "Quality engineering"
+  },
+  {
+    "name": "Test Synchronization Analyzer",
+    "slug": "test-synchronization-analyzer",
+    "url": "https://agensi.io/skills/test-synchronization-analyzer",
+    "status": "live",
+    "version": "0.2.0",
+    "category": "Quality engineering"
+  },
+  {
+    "name": "Selenium Locator Analyzer",
+    "slug": "selenium-locator-analyzer",
+    "url": "https://agensi.io/skills/selenium-locator-analyzer",
+    "status": "live",
+    "version": "0.2.0",
+    "category": "Quality engineering"
+  },
+  {
+    "name": "Flaky Test Investigator",
+    "slug": "flaky-test-investigator",
+    "url": "https://agensi.io/skills/flaky-test-investigator",
+    "status": "live",
+    "version": "0.2.0",
+    "category": "Quality engineering"
+  },
+  {
+    "name": "Security Testing Support",
+    "slug": "security-testing-support",
+    "url": "https://agensi.io/skills/security-testing-support",
+    "status": "live",
+    "version": "0.2.0",
+    "category": "Quality engineering"
+  },
+  {
+    "name": "Accessibility Review",
+    "slug": "accessibility-review",
+    "url": "https://agensi.io/skills/accessibility-review",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Quality engineering"
+  },
+  {
+    "name": "Performance Test Builder",
+    "slug": "performance-test-builder",
+    "url": "https://agensi.io/skills/performance-test-builder",
+    "status": "live",
+    "version": "0.1.0",
+    "category": "Quality engineering"
+  },
+  {
+    "name": "Browser Bug Validator Companion",
+    "slug": "browser-bug-validator-companion",
+    "url": "https://agensi.io/skills/browser-bug-validator-companion",
+    "status": "live",
+    "version": "1.0",
+    "category": "Quality engineering"
+  },
+  {
+    "name": "Change Impact Map",
+    "slug": "change-impact-map",
+    "url": "https://agensi.io/skills/change-impact-map",
+    "status": "live",
+    "version": "1.0",
+    "category": "Quality engineering"
+  },
+  {
+    "name": "Defect Reproduction Check",
+    "slug": "defect-reproduction-check",
+    "url": "https://agensi.io/skills/defect-reproduction-check",
+    "status": "live",
+    "version": "1.0",
+    "category": "Quality engineering"
+  },
+  {
+    "name": "Release Change Brief",
+    "slug": "release-change-brief",
+    "url": "https://agensi.io/skills/release-change-brief",
+    "status": "live",
+    "version": "1.0",
+    "category": "Quality engineering"
+  },
+  {
+    "name": "Agent Tool Change Regression Builder",
+    "slug": "agent-tool-change-regression-builder",
+    "url": "https://agensi.io/skills/agent-tool-change-regression-builder",
+    "status": "live",
+    "version": "1.0",
+    "category": "AI trust"
+  },
+  {
+    "name": "Test Quarantine Recovery Ledger",
+    "slug": "test-quarantine-recovery-ledger",
+    "url": "https://agensi.io/skills/test-quarantine-recovery-ledger",
+    "status": "live",
+    "version": "1.0",
+    "category": "Quality engineering"
+  },
+  {
+    "name": "Fictional Pharmacy Improvement Workshop",
+    "slug": "fictional-pharmacy-improvement-workshop",
+    "url": "https://agensi.io/skills/fictional-pharmacy-improvement-workshop",
+    "status": "live",
+    "version": "1.0",
+    "category": "Healthcare"
+  },
+  {
+    "name": "Fictional Referral Metadata Review",
+    "slug": "fictional-referral-metadata-review",
+    "url": "https://agensi.io/skills/fictional-referral-metadata-review",
+    "status": "live",
+    "version": "1.0",
+    "category": "Healthcare"
+  },
+  {
+    "name": "Fictional Store Handoff Review",
+    "slug": "fictional-store-handoff-review",
+    "url": "https://agensi.io/skills/fictional-store-handoff-review",
+    "status": "live",
+    "version": "1.0",
+    "category": "Operations"
+  },
+  {
+    "name": "Fictional Pharmacy Handoff Review",
+    "slug": "fictional-pharmacy-handoff-review",
+    "url": "https://agensi.io/skills/fictional-pharmacy-handoff-review",
+    "status": "live",
+    "version": "1.0",
+    "category": "Healthcare"
+  },
+  {
+    "name": "Fictional Control Coverage Review",
+    "slug": "fictional-control-coverage-review",
+    "url": "https://agensi.io/skills/fictional-control-coverage-review",
+    "status": "live",
+    "version": "1.0",
+    "category": "Operations"
+  },
+  {
+    "name": "Workflow Policy Guided Review",
+    "slug": "workflow-policy-guided-review",
+    "url": "https://agensi.io/skills/workflow-policy-guided-review",
+    "status": "live",
+    "version": "1.0",
+    "category": "Operations"
+  },
+  {
+    "name": "Operational Pilot Guided Review",
+    "slug": "operational-pilot-guided-review",
+    "url": "https://agensi.io/skills/operational-pilot-guided-review",
+    "status": "live",
+    "version": "1.0",
+    "category": "Operations"
+  },
+  {
+    "name": "Operational Metrics Guided Review",
+    "slug": "operational-metrics-guided-review",
+    "url": "https://agensi.io/skills/operational-metrics-guided-review",
+    "status": "live",
+    "version": "1.0",
+    "category": "Operations"
+  },
+  {
+    "name": "Operations Root-Cause Guided Review",
+    "slug": "operations-root-cause-guided-review",
+    "url": "https://agensi.io/skills/operations-root-cause-guided-review",
+    "status": "live",
+    "version": "1.0",
+    "category": "Operations"
+  }
+]
