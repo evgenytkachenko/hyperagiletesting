@@ -53,6 +53,7 @@ const paths = [
   detail: "Compare what the model understood with what the product did. Use both to explain what the evidence supports.",
   links: [
    ["Run a guided AI eval project","/tools/eval-project"],
+   ["Reproduce the Release Evidence Challenge","/research"],
    ["Run the team AI eval workshop","/tools/eval-workshop"],
    ["Detect a change in an AI judge","/tools/judge-drift"],
    ["Explore the AI Trust Engineering course","/courses"],
