@@ -103,6 +103,7 @@ export const primaryNav: NavItem[] = [
   { label: "Book", href: "/book" },
   { label: "Framework", href: "/framework" },
   { label: "Practice", href: "/practice" },
+  { label: "Skills", href: "/skills" },
   { label: "Speaking", href: "/speaking" },
   { label: "About", href: "/about" },
 ];
