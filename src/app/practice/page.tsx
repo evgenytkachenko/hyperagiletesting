@@ -49,6 +49,7 @@ const paths = [
       { title: "Open the Book Companion", href: "/companion" },
       { title: "Get the companion templates", href: "/companion#templates" },
       { title: "Browse the quality tools", href: "/tools" },
+      { title: "Explore reusable agent skills", href: "/skills" },
     ],
   },
 ] as const;
