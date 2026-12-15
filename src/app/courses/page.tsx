@@ -81,7 +81,7 @@ export default function Courses() {
 
     <Section tone="paper" size="compact" ariaLabelledby="course-format">
       <h2 id="course-format" className="font-serif text-3xl font-semibold">How the course works</h2>
-      <p className="mt-3 max-w-3xl leading-relaxed text-ink-700">Short video lessons explain one idea at a time. The companion exercises let you make a prediction, inspect the evidence, and see whether you’d change your decision. You can use the labs on their own today. They don’t require an account, a model download, or an API key.</p>
+      <p className="mt-3 max-w-3xl leading-relaxed text-ink-700">Short video lessons explain one idea at a time. The companion exercises let you make a prediction, inspect the evidence, and see whether you’d change your decision. The browser labs work on their own and require no account, model download, or API key. The optional Judge Lab runs locally with Python and Ollama.</p>
     </Section>
 
     <Section tone="dim" size="compact" ariaLabelledby="agent-mission">
@@ -93,7 +93,7 @@ export default function Courses() {
 
     <Section tone="dim" size="compact" ariaLabelledby="course-outline">
       <h2 id="course-outline" className="font-serif text-3xl font-semibold">Start with these course topics</h2>
-      <p className="mt-3 max-w-3xl leading-relaxed text-ink-700">Lessons are numbered in one sequence on YouTube. This guide highlights where to start. The exercise links open browser labs you can try alongside the videos.</p>
+      <p className="mt-3 max-w-3xl leading-relaxed text-ink-700">Lessons are numbered in one sequence on YouTube. This guide highlights where to start. Look for exercises alongside the relevant lessons, including an optional local lab after Lesson 10.</p>
       <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {courseTopics.map(topic => <article key={topic.id} className={panel} aria-labelledby={`course-topic-${topic.id}`}>
           <h3 id={`course-topic-${topic.id}`} className="font-serif text-2xl font-semibold">{topic.title}</h3>
@@ -102,6 +102,10 @@ export default function Courses() {
             {topic.lessons.map(lesson => <li key={lesson.number} className="pl-1">
               <span className="font-semibold">{lesson.title}</span>
               {"href" in lesson && <div><a className={link + " text-sm"} href={lesson.href}>{lesson.exercise}</a></div>}
+              {lesson.number === 10 && <div className="mt-2">
+                <a className={link + " text-sm"} href="https://github.com/evgenytkachenko/judge-course-lab/blob/main/labs/judge-calibration.md">Calibrate an AI judge with examples</a>
+                <p className="text-sm leading-relaxed text-ink-700">Optional written lab · Runs locally with Python and Ollama. Compare two prompts on the same four test cases.</p>
+              </div>}
             </li>)}
           </ol>
         </article>)}
