@@ -96,14 +96,13 @@ export type NavItem = {
 
 /** Landing page and existing destinations that belong to Practice. */
 export const practiceSections = [
-  "/practice", "/casebook", "/companion", "/in-practice", "/labs", "/missions", "/tools", "/courses",
+  "/practice", "/casebook", "/companion", "/in-practice", "/labs", "/missions", "/tools", "/courses", "/skills",
 ] as const;
 
 export const primaryNav: NavItem[] = [
   { label: "Book", href: "/book" },
   { label: "Framework", href: "/framework" },
   { label: "Practice", href: "/practice" },
-  { label: "Skills", href: "/skills" },
   { label: "Speaking", href: "/speaking" },
   { label: "About", href: "/about" },
 ];
@@ -120,6 +119,7 @@ export const footerGroups: { heading: string; items: NavItem[] }[] = [
     items: [
       { label: "Book", href: "/book" },
       { label: "Practice", href: "/practice" },
+      { label: "AI Agent Skills", href: "/skills" },
       { label: "Incident Casebook", href: "/casebook" },
       { label: "Quality Signals", href: "/signals" },
       { label: "Speaking", href: "/speaking" },
