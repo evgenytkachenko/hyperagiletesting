@@ -116,9 +116,9 @@ export default function Courses() {
     </Section>
 
     <Section tone="paper" size="compact" ariaLabelledby="rollout-rehearsal">
-      <div id="rollout-rehearsal" className="scroll-mt-24">
+      <div>
         <p className="text-xs font-bold uppercase tracking-widest text-ink-700">Team exercise · 10 minutes</p>
-        <h2 className="mt-3 font-serif text-3xl font-semibold">Would you stop this AI rollout?</h2>
+        <h2 id="rollout-rehearsal" className="mt-3 scroll-mt-24 font-serif text-3xl font-semibold">Would you stop this AI rollout?</h2>
         <p className="mt-3 max-w-3xl leading-relaxed text-ink-700">
           In a fictional calendar pilot, the AI assistant found a useful time in both requests. The audit log shows it also booked one event without approval. Your team agreed that every booking needs explicit approval. Decide what you’d do before the next request comes in.
         </p>
