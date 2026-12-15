@@ -63,7 +63,7 @@ export default function Courses() {
           <a href="/practice#try-a-lab" className="mb-3 inline-flex min-h-11 items-center text-sm font-semibold text-gold-300 underline underline-offset-4">← Practice</a>
           <p className="text-xs font-bold uppercase tracking-widest text-gold-400">Course and practice labs</p>
           <h1 id="course-title" className="mt-4 text-pretty font-serif text-4xl font-semibold sm:text-6xl">Become an AI Trust Engineer</h1>
-          <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-mist-300">Build confidence in the AI agents you ship. Start by evaluating what a system understood and what it did. The course will build toward guardrails, agent safety, and governance: what an agent can do, when a person should step in, and what evidence supports a release.</p>
+          <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-mist-300">Build confidence in the AI agents you ship. Start by evaluating what a system understood and what it did. Then test the safeguards that limit what an agent can do, decide when a person should step in, and collect the evidence that supports a release.</p>
           <p className="mt-3 max-w-2xl leading-relaxed text-mist-300">For quality engineers, developers, and leads who need to evaluate AI features and agent workflows.</p>
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
             <a className="inline-flex min-h-11 items-center rounded-md bg-gold-400 px-4 py-2 font-semibold text-charcoal-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400" href={aiTrustCourse.youtubeUrl}>Watch the course on YouTube</a>
@@ -105,6 +105,13 @@ export default function Courses() {
             </li>)}
           </ol>
         </article>)}
+        <article className={panel} aria-labelledby="course-topic-tool-workflows">
+          <p className="text-xs font-bold uppercase tracking-widest text-ink-700">Lessons 12–19</p>
+          <h3 id="course-topic-tool-workflows" className="mt-2 font-serif text-2xl font-semibold">Test tool calls and guardrails</h3>
+          <p className="mt-3 leading-relaxed text-ink-700">
+            Check tool arguments and results, follow decisions through traces, and verify that permissions, approvals, and retries keep the workflow within its limits.
+          </p>
+        </article>
       </div>
     </Section>
 
