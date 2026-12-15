@@ -56,7 +56,7 @@ export default function PrivacyPage() {
               or block cookies in your browser settings.
             </p>
             <p className="mt-3 leading-relaxed">
-              Labs, Trust Tools, the Skills Hub, Research, and the Book Companion do not load the Google tag.
+              Labs, Trust Tools, the Skills Hub, Research, Projects, and the Book Companion do not load the Google tag.
               Imported files and validation-planner inputs are processed in the
               browser and are not uploaded.
             </p>
@@ -165,7 +165,7 @@ export default function PrivacyPage() {
             </h2>
             <p className="mt-3 leading-relaxed">
               This site links to external services, including Amazon (for
-              book purchases) and{" "}
+              book purchases), GitHub (source code), Agensi (agent skills), and{" "}
               <a href={carunel.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-gold-600">
                 Carunel LLC
               </a>{" "}
