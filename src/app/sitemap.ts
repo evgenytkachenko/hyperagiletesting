@@ -41,6 +41,7 @@ const routes = [
   "/labs/retail/inventory",
   "/labs/retail/renewal",
   "/labs/retail/terminal",
+  "/labs/retail/split-tender-return",
   "/tools",
   "/tools/release-workspace",
   "/tools/qe-simulator",
