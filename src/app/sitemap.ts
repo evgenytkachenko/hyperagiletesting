@@ -40,6 +40,7 @@ const routes = [
   "/labs/vanishing-delivery",
   "/labs/retail/inventory",
   "/labs/retail/renewal",
+  "/labs/retail/terminal",
   "/tools",
   "/tools/release-workspace",
   "/tools/qe-simulator",
