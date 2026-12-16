@@ -19,6 +19,7 @@ const paths = [
     start: { title: "The Vanishing Delivery", href: "/labs/vanishing-delivery", detail: "Operate a driver’s handheld and a dispatch board. Reproduce a sync bug and export a regression test." },
     more: [
       { title: "One receipt, two charges?", href: "/labs/retail/terminal" },
+      { title: "Right total, wrong refund?", href: "/labs/retail/split-tender-return" },
       { title: "Was stock counted twice?", href: "/labs/retail/inventory" },
       { title: "One renewal, two shipments?", href: "/labs/retail/renewal" },
       { title: "Run your first AI eval", href: "/labs/trust-calendar#L01" },

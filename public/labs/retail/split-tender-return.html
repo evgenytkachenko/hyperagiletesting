@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Split-Tender Return Simulator | Hyper-Agile Testing</title>
+<meta name="description" content="Compare retail receipts with the payment ledger to catch a refund routed to the wrong payment method.">
+<link rel="canonical" href="https://hyperagiletesting.com/labs/retail/split-tender-return">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","url":"https://hyperagiletesting.com/","name":"Hyper-Agile Testing"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hyperagiletesting.com/"},{"@type":"ListItem","position":2,"name":"Practice","item":"https://hyperagiletesting.com/practice"},{"@type":"ListItem","position":3,"name":"Split-Tender Return Simulator","item":"https://hyperagiletesting.com/labs/retail/split-tender-return"}]}]}</script>
+<style>
+:root{color-scheme:dark;--bg:#10171b;--panel:#182329;--line:#3a4b52;--muted:#b6c7ce;--mint:#a8f5d0;--amber:#ffda97;--pink:#ffbbb3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f3f8f8;font:1rem/1.53 system-ui,sans-serif}main{max-width:65rem;margin:auto;padding:clamp(1rem,4vw,3.5rem)}h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,5.5vw,3.8rem);line-height:1.06;margin:.55rem 0 .8rem;letter-spacing:-.035em}h2{font-size:1.22rem}h3{font-size:1rem}.kicker,.label{font:700 .78rem/1.35 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mint)}p.intro{max-width:56ch;color:var(--muted)}.panel,.example{border:1px solid var(--line);background:var(--panel);border-radius:.85rem;padding:1rem}.example{border-left:4px solid var(--mint);margin:1.4rem 0 1.7rem}.example p{margin-top:.35rem}.panel p{color:var(--muted);margin:.25rem 0 .7rem}.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.9rem 0}.controls{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.65rem 0 0}.controls label{font-weight:700}button,select{font:inherit;border:1px solid #6a838b;border-radius:.45rem;padding:.5rem .7rem;background:#223137;color:#f3f8f8;min-height:44px;max-width:100%}button{cursor:pointer}button.primary{background:var(--mint);color:#12231d;border-color:var(--mint);font-weight:700}button:disabled{opacity:.5;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:3px}dl{margin:.65rem 0 0}dl>div{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-top:1px solid var(--line)}dd{margin:0;text-align:right;font-weight:650}ol,ul{padding-left:1.3rem}.events{margin:.5rem 0 0}.events li{margin:.22rem 0}.ledger{font: .9rem/1.6 ui-monospace,monospace;margin:.5rem 0 0;color:var(--muted)}.verdict{border-left:4px solid var(--line);margin-bottom:.85rem}.verdict[data-result=PASS]{border-left-color:var(--mint)}.verdict[data-result=FAIL]{border-left-color:var(--pink)}.verdict p{margin-bottom:0}footer{margin-top:1.5rem;color:var(--muted);font-size:.9rem}@media(max-width:630px){.grid{grid-template-columns:1fr}.controls label{width:100%}}
+
+table{width:100%;border-collapse:collapse;margin-top:.65rem;font-variant-numeric:tabular-nums}caption{text-align:left;margin-bottom:.4rem;color:var(--muted)}th,td{padding:.48rem .32rem;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}tfoot th,tfoot td{font-weight:750}.verdict[data-result=INCOMPLETE]{border-left-color:var(--amber)}.findings:empty{display:none}a{color:var(--mint)}.shopping{margin-top:.7rem}.note{font-size:.92rem}</style>
+</head><body><main>
+<header><span class="kicker">Hyper-Agile Testing / Retail QE Kit</span><h1>The refund total was right. The split wasn’t.</h1><p class="intro">A fictional store sale paid with a card and store credit. Compare what the register says it refunded with where the money actually went.</p></header>
+<section class="example" aria-labelledby="example-title"><h2 id="example-title">The 30-second walkthrough</h2><p>The second return was $30. The store’s test plan expected $20 back to the card and $10 back to store credit. The register printed a $30 receipt, but the ledger shows all $30 went to the card. Across both returns, the $70 total still matches. Checking each payment method catches the mistake.</p></section>
+<section class="panel" aria-labelledby="simulate"><h2 id="simulate">Run the refund check</h2><p class="shopping">Original purchase: $100. The customer paid $60 by card and $40 in store credit.</p><div class="controls"><label for="scenario">Scenario</label><select id="scenario"><option value="correct">Correct refund split</option><option value="wrong" selected>Right total, wrong payment method</option><option value="incomplete">Incomplete payment records</option></select><button id="run" type="button" class="primary">Run check</button><button id="reset" type="button">Reset</button></div><noscript><p>Enable JavaScript to run the check. The walkthrough above is available without it.</p></noscript></section>
+<div class="grid">
+<section class="panel" aria-labelledby="register"><span class="label">What the cashier sees</span><h2 id="register">Register receipts</h2>
+<dl><div><dt>First return</dt><dd>$40.00</dd></div><div><dt>Second return</dt><dd>$30.00</dd></div><div><dt>Total on receipts</dt><dd>$70.00</dd></div></dl>
+<p class="note">The receipts in this simulation show refund totals only.</p></section>
+<section class="panel" aria-labelledby="ledger"><span class="label">Independent record</span><h2 id="ledger">Payment ledger</h2>
+<table><caption id="ledger-note">Run the check to compare expected and posted refunds.</caption><thead><tr><th scope="col">Return</th><th scope="col">Card</th><th scope="col">Store credit</th></tr></thead><tbody id="posted"></tbody><tfoot><tr><th scope="row">Posted total</th><td id="total" colspan="2">Not checked</td></tr></tfoot></table></section>
+</div>
+<section id="verdict" class="panel verdict" aria-labelledby="result" aria-live="polite" aria-atomic="true"><h2 id="result">READY</h2><p id="reason">Choose a scenario to compare the payment records.</p><ul id="findings" class="findings"></ul></section>
+<details class="panel"><summary>See the expected refund breakdown</summary><table><caption>Expected refunds for this fictional test case</caption><thead><tr><th scope="col">Return</th><th scope="col">Card</th><th scope="col">Store credit</th></tr></thead><tbody><tr><th scope="row">First return</th><td>$25.00</td><td>$15.00</td></tr><tr><th scope="row">Second return</th><td>$20.00</td><td>$10.00</td></tr></tbody></table></details>
+<footer><p>Fictional data. Use your own policy to set expected refund splits. No real payment data or external calls.</p><p><a href="/labs/retail/terminal">Retail Terminal Simulator</a> · <a href="/practice#try-a-lab">Back to Practice</a></p></footer>
+</main><script>
+"use strict";
+const ReturnSim=(()=>{
+  const cases=Object.freeze({
+    correct:"Correct refund split",
+    wrong:"Right total, wrong payment method",
+    incomplete:"Incomplete payment records"
+  });
+  const planned=Object.freeze([
+    Object.freeze({returns:"First return",card:2500,credit:1500}),
+    Object.freeze({returns:"Second return",card:2000,credit:1000})
+  ]);
+  function run(scenario) {
+    if(!Object.hasOwn(cases,scenario)) throw new RangeError("Unknown scenario");
+    const posted=planned.map(row=>({...row}));
+    if(scenario==="wrong") Object.assign(posted[1],{card:3000,credit:0});
+    if(scenario==="incomplete") posted.pop();
+    return {posted,complete:scenario!=="incomplete"};
+  }
+  function assess({posted,complete}) {
+    if(!complete) return {result:"INCOMPLETE",reason:"The second return has no processor record in this export. Check the complete ledger before deciding whether the refund was correct."};
+    const findings=[];
+    for(const expected of planned) {
+      const entries=posted.filter(row=>row.returns===expected.returns);
+      if(entries.length!==1){findings.push(expected.returns+" must have one complete ledger entry."); continue;}
+      const [actual]=entries;
+      for(const key of ["card","credit"]) {
+        if(expected[key]!==actual[key]) findings.push({returns:expected.returns,tender:key,expected:expected[key],actual:actual[key]});
+      }
+    }
+    if(posted.some(row=>!planned.some(expected=>expected.returns===row.returns))) findings.push("Unexpected return in processor ledger.");
+    return {result:findings.length?"FAIL":"PASS",findings,reason:findings.length
+      ?"The receipt total alone can’t tell you whether the money went back to the right payment method."
+      :"Both refunds match the planned amounts for the card and store credit."};
+  }
+  function total(rows){return rows.reduce((sum,row)=>sum+row.card+row.credit,0);}
+  return {cases,planned,run,assess,total};
+})();
+if(typeof module!=="undefined") module.exports=ReturnSim;
+
+// Browser controls
+const get=id=>document.getElementById(id);
+const money=cents=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(cents/100);
+const targets={card:"Card",credit:"Store credit"};
+function setResult(result,reason,findings=[]){
+  get("verdict").dataset.result=result;
+  get("result").textContent=result;
+  get("reason").textContent=reason;
+  get("findings").replaceChildren(...findings.map(f=>{
+    const li=document.createElement("li");
+    li.textContent=typeof f==="string"?f:f.returns+", "+targets[f.tender]+": expected "+money(f.expected)+", posted "+money(f.actual)+".";
+    return li;
+  }));
+}
+function appendRow(label,card,credit){
+  const tr=document.createElement("tr"), th=document.createElement("th");
+  th.scope="row"; th.textContent=label; tr.append(th);
+  for(const value of [card,credit]){
+    const td=document.createElement("td");td.textContent=value;tr.append(td);
+  }
+  get("posted").append(tr);
+}
+function reset(){
+  get("posted").replaceChildren();
+  get("ledger-note").textContent="Run the check to see where the refunds went.";
+  get("total").textContent="Not checked";
+  setResult("READY","Choose a scenario to compare the payment records.");
+}
+get("run").addEventListener("click",()=>{
+  const evidence=ReturnSim.run(get("scenario").value);
+  const verdict=ReturnSim.assess(evidence);
+  get("posted").replaceChildren();
+  for(const row of evidence.posted) appendRow(row.returns,money(row.card),money(row.credit));
+  if(!evidence.complete) appendRow("Second return","No record","No record");
+  get("total").textContent=money(ReturnSim.total(evidence.posted))+(evidence.complete?"":" visible (partial)");
+  get("ledger-note").textContent=evidence.complete?"Amounts posted by payment method":"Partial export: the second return is missing";
+  setResult(verdict.result,verdict.reason,verdict.findings);
+});
+get("reset").addEventListener("click",reset);
+get("scenario").addEventListener("change",reset);
+reset();
+</script></body></html>
