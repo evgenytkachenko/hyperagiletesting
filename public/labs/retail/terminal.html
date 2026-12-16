@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Retail Terminal Simulator | Hyper-Agile Testing</title>
+<style>
+:root{color-scheme:dark;--bg:#10171b;--panel:#182329;--line:#3a4b52;--muted:#b6c7ce;--mint:#a8f5d0;--amber:#ffda97;--pink:#ffbbb3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f3f8f8;font:1rem/1.53 system-ui,sans-serif}main{max-width:65rem;margin:auto;padding:clamp(1rem,4vw,3.5rem)}h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,5.5vw,3.8rem);line-height:1.06;margin:.55rem 0 .8rem;letter-spacing:-.035em}h2{font-size:1.22rem}h3{font-size:1rem}.kicker,.label{font:700 .78rem/1.35 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mint)}p.intro{max-width:56ch;color:var(--muted)}.panel,.example{border:1px solid var(--line);background:var(--panel);border-radius:.85rem;padding:1rem}.example{border-left:4px solid var(--mint);margin:1.4rem 0 1.7rem}.example p{margin-top:.35rem}.panel p{color:var(--muted);margin:.25rem 0 .7rem}.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.9rem 0}.controls{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.65rem 0 0}.controls label{font-weight:700}button,select{font:inherit;border:1px solid #6a838b;border-radius:.45rem;padding:.5rem .7rem;background:#223137;color:#f3f8f8;min-height:44px;max-width:100%}button{cursor:pointer}button.primary{background:var(--mint);color:#12231d;border-color:var(--mint);font-weight:700}button:disabled{opacity:.5;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:3px}dl{margin:.65rem 0 0}dl>div{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-top:1px solid var(--line)}dd{margin:0;text-align:right;font-weight:650}ol,ul{padding-left:1.3rem}.events{margin:.5rem 0 0}.events li{margin:.22rem 0}.ledger{font: .9rem/1.6 ui-monospace,monospace;margin:.5rem 0 0;color:var(--muted)}.verdict{border-left:4px solid var(--line);margin-bottom:.85rem}.verdict[data-result=PASS]{border-left-color:var(--mint)}.verdict[data-result=FAIL]{border-left-color:var(--pink)}.verdict p{margin-bottom:0}footer{margin-top:1.5rem;color:var(--muted);font-size:.9rem}@media(max-width:630px){.grid{grid-template-columns:1fr}.controls label{width:100%}}
+</style></head><body><main>
+<header><span class="kicker">Hyper-Agile Testing / Retail QE Kit</span><h1>One receipt. Two charges.</h1><p class="intro">A $48 checkout at a fictional store. See what the register knows when payment confirmation goes missing, and compare it with what the payment processor actually captured.</p></header>
+<section class="example" aria-labelledby="example-title"><h2 id="example-title">The 30-second walkthrough</h2><p>The processor charged $48, but the register timed out. Charging again with a new payment reference created a second $48 capture, even though the register printed one receipt. Checking the original payment first avoids this in the simulation. If status can’t be confirmed, the register holds the sale for review.</p></section>
+<section class="panel" aria-labelledby="simulate"><h2 id="simulate">Run a checkout</h2><div class="controls"><label for="scenario">Scenario</label><select id="scenario"><option value="normal">Normal checkout</option><option value="recover">Lost confirmation · recover</option><option value="retry" selected>Lost confirmation · charge again</option><option value="hold">Payment status unavailable</option></select><button id="run" type="button" class="primary">Run scenario</button><button id="step" type="button">Next step</button><button id="reset" type="button">Reset</button></div><noscript><p>Enable JavaScript to run the simulator. The walkthrough above is available without it.</p></noscript></section>
+<div class="grid">
+<section class="panel" aria-labelledby="lane"><span class="label">What the cashier sees</span><h2 id="lane">Register</h2><dl><div><dt>Payment status</dt><dd id="visible"></dd></div><div><dt>Sale status</dt><dd id="sale"></dd></div><div><dt>Receipts printed</dt><dd id="receipts"></dd></div></dl></section>
+<section class="panel" aria-labelledby="processor"><span class="label">Independent record</span><h2 id="processor">Payment processor</h2><dl><div><dt>Captured payments</dt><dd id="count"></dd></div><div><dt>Total captured</dt><dd id="amount"></dd></div></dl><ul id="ledger" class="ledger" aria-label="Payment references"></ul></section>
+</div>
+<section id="verdict" class="panel verdict" aria-labelledby="result" aria-live="polite" aria-atomic="true"><h2 id="result"></h2><p id="reason"></p></section>
+<section class="panel" aria-labelledby="timeline"><h2 id="timeline">Event timeline</h2><ol class="events" id="events"></ol></section>
+<footer>Fictional data. No real terminals, card details, payments, or external calls. This is a QA teaching model, not a payment integration.</footer>
+</main><script>
+"use strict";
+const TerminalSim = (() => {
+  const plans = Object.freeze({
+    normal: { label:"Normal checkout", steps:["charge","finish"], expected:"PASS" },
+    recover: { label:"Lost confirmation · recover", steps:["timeout","lookup","finish"], expected:"PASS" },
+    retry: { label:"Lost confirmation · charge again", steps:["timeout","retry","finish"], expected:"FAIL" },
+    hold: { label:"Payment status unavailable", steps:["timeout","unavailable","hold"], expected:"PASS" }
+  });
+  for (const p of Object.values(plans)) { Object.freeze(p.steps); Object.freeze(p); }
+  const AMOUNT = 4800;
+  const statusText = {
+    charge:"Processor captured $48.00 and confirmed it to the register.",
+    timeout:"Processor captured $48.00. The register timed out before receiving confirmation.",
+    lookup:"Register checked the original payment reference. The processor confirmed the capture.",
+    retry:"Register sent a new payment reference. The processor captured another $48.00.",
+    unavailable:"Register checked the original reference. Payment status was unavailable.",
+    finish:"Register completed the sale and printed one receipt.",
+    hold:"Register held the sale for review. No second charge was sent and no receipt was printed."
+  };
+  function initial(scenario) {
+    if (!Object.hasOwn(plans, scenario)) throw new RangeError("Unknown scenario");
+    return { scenario, step:0, captures:[], visiblePayment:"Not started", sale:"Open", receipts:0, events:[] };
+  }
+  function step(state) {
+    const action = plans[state.scenario].steps[state.step];
+    if (!action) return state;
+    const s = {...state, captures:[...state.captures], events:[...state.events, statusText[action]], step:state.step+1};
+    switch (action) {
+      case "charge":
+      case "timeout":
+        s.captures.push({reference:"PAY-001", cents:AMOUNT});
+        s.visiblePayment = action === "timeout" ? "Unknown · timed out" : "Confirmed";
+        break;
+      case "lookup":
+        s.visiblePayment = s.captures.some(p=>p.reference==="PAY-001") ? "Confirmed" : "Unknown · no confirmation";
+        break;
+      case "retry":
+        s.captures.push({reference:"PAY-002", cents:AMOUNT});
+        s.visiblePayment = "Confirmed · second attempt";
+        break;
+      case "unavailable":
+        s.visiblePayment = "Unknown · status unavailable";
+        break;
+      case "finish":
+        s.sale = "Completed";
+        s.receipts += 1;
+        break;
+      case "hold":
+        s.sale = "Held for review";
+        break;
+    }
+    return s;
+  }
+  function assess(s) {
+    if(s.step < plans[s.scenario].steps.length) return {result:"IN PROGRESS", reason:"Run the scenario to see its result."};
+    const captured = s.captures.reduce((sum,p)=>sum+p.cents,0);
+    if (s.captures.length !== 1 || captured !== AMOUNT) {
+      return {result:"FAIL", reason:"The processor must show exactly one $48.00 capture. The receipt alone doesn't prove that."};
+    }
+    if(s.visiblePayment.startsWith("Unknown")) {
+      return s.sale==="Held for review" && s.receipts===0
+        ? {result:"PASS", reason:"The register held the sale safely. Checkout remains incomplete; someone must reconcile the payment."}
+        : {result:"FAIL", reason:"A register must hold the sale while payment is unconfirmed."};
+    }
+    return s.visiblePayment.startsWith("Confirmed") && s.sale==="Completed" && s.receipts===1
+      ? {result:"PASS", reason:"The register completed one sale with one receipt and one $48.00 capture."}
+      : {result:"FAIL", reason:"The sale and receipt must match the confirmed payment."};
+  }
+  function run(scenario){ let s=initial(scenario); while (s.step<plans[scenario].steps.length) s=step(s); return s; }
+  return Object.freeze({plans, initial, step, assess, run});
+})();
+if (typeof module !== "undefined") module.exports = TerminalSim;
+
+const get = id => document.getElementById(id);
+const money = cents => new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(cents/100);
+let state = TerminalSim.initial(get("scenario").value);
+function render(){
+  get("visible").textContent=state.visiblePayment;
+  get("sale").textContent=state.sale;
+  get("receipts").textContent=state.receipts;
+  get("count").textContent=state.captures.length;
+  get("amount").textContent=money(state.captures.reduce((sum,p)=>sum+p.cents,0));
+  function fill(id, list){
+    get(id).replaceChildren(...list.map(value=>{const element=document.createElement("li");element.textContent=value;return element;}));
+  }
+  fill("ledger",state.captures.length?state.captures.map(p=>p.reference+" · "+money(p.cents)):["No captures yet"]);
+  fill("events",state.events.length?state.events:["Ready to start."]);
+  const verdict=TerminalSim.assess(state);
+  get("verdict").dataset.result=verdict.result;
+  get("result").textContent=verdict.result;
+  get("reason").textContent=verdict.reason;
+  get("step").disabled = verdict.result!=="IN PROGRESS";
+}
+function reset(){state=TerminalSim.initial(get("scenario").value);render();}
+get("scenario").addEventListener("change",reset);
+get("reset").addEventListener("click",reset);
+get("step").addEventListener("click",()=>{state=TerminalSim.step(state);render();});
+get("run").addEventListener("click",()=>{state=TerminalSim.run(get("scenario").value);render();});
+render();
+</script></body></html>
