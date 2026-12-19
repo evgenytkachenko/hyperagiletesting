@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { buildMetadata } from "@/lib/metadata";
 import { Section } from "@/components/Section";
 import { Container } from "@/components/Container";
@@ -11,7 +12,7 @@ import { Headshot } from "@/components/Headshot";
 import { VortexMotif } from "@/components/VortexMotif";
 import { JsonLd } from "@/components/JsonLd";
 import { bookJsonLd } from "@/lib/jsonld";
-import { book, ctaLabels, author } from "@/lib/config";
+import { aiTrustCourse, book, ctaLabels, author } from "@/lib/config";
 
 export const metadata = buildMetadata({
   title: "Hyper-Agile Testing | Build Confidence in What You Release",
@@ -106,6 +107,31 @@ export default function Home() {
         </Container>
       </section>
 
+      <Section id="featured-course" size="compact" tone="paper" className="border-b border-paper-line" ariaLabelledby="featured-course-heading">
+        <div className="grid items-center gap-6 rounded-xl border border-gold-500/40 bg-charcoal-900 p-5 text-paper sm:gap-8 sm:p-8 md:grid-cols-2 lg:gap-12 lg:p-10">
+          <div className="min-w-0">
+            <p className="text-xs font-bold uppercase tracking-widest text-gold-300">Free YouTube course · 32 lessons</p>
+            <h2 id="featured-course-heading" className="mt-3 text-pretty font-serif text-3xl font-semibold sm:text-4xl lg:text-5xl">
+              {aiTrustCourse.title}
+            </h2>
+            <p className="mt-4 max-w-prose text-pretty leading-relaxed text-mist-300">
+              Learn to test AI features, set limits on what agents can do, and trace failures back to the decision that caused them. Use that evidence to decide what is ready to ship.
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <a href={aiTrustCourse.welcomeUrl} className="inline-flex min-h-11 items-center rounded-md bg-gold-400 px-4 py-2 font-semibold text-charcoal-950 hover:bg-gold-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400">Watch the welcome video</a>
+              <Link href="/courses" className={`inline-flex min-h-11 items-center ${linkClassOnDark}`}>See all 32 lessons</Link>
+            </div>
+          </div>
+          <Image
+            src="/images/ai-trust-engineering-foundations.webp"
+            alt=""
+            width={1200}
+            height={675}
+            className="h-auto w-full rounded-lg border border-charcoal-line"
+          />
+        </div>
+      </Section>
+
       <Section id="ai-trust-engineering" size="compact" tone="paper" className="border-b border-paper-line" ariaLabelledby="learning-paths">
         <h2 id="learning-paths" className="scroll-mt-24 font-serif text-3xl font-semibold text-ink-900 sm:text-4xl">
           Where do you want to start?
@@ -134,7 +160,7 @@ export default function Home() {
               Run your first eval, see how an AI judge can get a grade wrong, and test the limits on what an agent can do.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
-              <Link href="/courses" className={`inline-flex min-h-11 items-center ${linkClass}`}>Explore the free AI course</Link>
+              <Link href="/courses" className={`inline-flex min-h-11 items-center ${linkClass}`}>See the course outline</Link>
               <a href="/labs/trust-calendar#L01" className={`inline-flex min-h-11 items-center ${linkClass}`}>Try your first AI eval</a>
             </div>
           </article>
