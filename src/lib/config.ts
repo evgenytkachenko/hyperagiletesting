@@ -15,8 +15,13 @@ export const siteConfig = {
   googleTagId: "AW-18364813337",
 } as const;
 
+const foundationsPlaylistId = "PLdPIH6V8uS54";
+
 export const aiTrustCourse = {
-  youtubeUrl: "https://www.youtube.com/playlist?list=PLdPIH6V8uS54",
+  playlistId: foundationsPlaylistId,
+  title: "AI Trust Engineering Foundations",
+  welcomeUrl: `https://www.youtube.com/watch?v=gS943PQJYP0&list=${foundationsPlaylistId}`,
+  youtubeUrl: `https://www.youtube.com/playlist?list=${foundationsPlaylistId}`,
   localSetupUrl: "https://github.com/evgenytkachenko/trust-calendar#local-setup",
 } as const;
 
