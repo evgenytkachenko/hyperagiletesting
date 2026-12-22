@@ -119,7 +119,7 @@ export default function Home() {
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
               <a href={aiTrustCourse.welcomeUrl} className="inline-flex min-h-11 items-center rounded-md bg-gold-400 px-4 py-2 font-semibold text-charcoal-950 hover:bg-gold-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400">Watch the welcome video</a>
-              <Link href="/courses" className={`inline-flex min-h-11 items-center ${linkClassOnDark}`}>See all 32 lessons</Link>
+              <a href={aiTrustCourse.youtubeUrl} className={`inline-flex min-h-11 items-center ${linkClassOnDark}`}>See all 32 lessons</a>
             </div>
           </div>
           <Image
