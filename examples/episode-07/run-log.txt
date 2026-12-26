@@ -1,0 +1,10 @@
+Before coupon   3/3 passed
+Before coupon   3/4 passed
+FAIL  $55 order, $10 coupon
+Shipping expected $6, got Free
+After coupon    4/4 passed
+
+Older reply arrives last
+Action          No check   Check version
+Apply coupon    $45        $51
+Remove coupon   $61        $55
